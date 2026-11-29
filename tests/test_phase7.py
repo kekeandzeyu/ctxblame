@@ -17,6 +17,7 @@ from baselines import (Case, effective, masks, one_case, parse_design, parse_sel
                        removal, units)
 from cases6 import phase6_cases  # noqa: E402
 from estimate import action_rows, case_reports, choice_rows, design_matrix, select  # noqa: E402
+from negatives import decision_ok  # noqa: E402
 from score7 import best_by_budget, family, method_budget  # noqa: E402
 
 from ctxblame.pricing import Ledger  # noqa: E402
@@ -201,3 +202,16 @@ def test_parse_self_explain_and_method_names():
     summ = {"gt:q0.5:M64": {"all": {"f1": 0.5}}, "gt:q0.25:M64": {"all": {"f1": 0.6}},
             "cc:M64": {"all": {"f1": 0.4}}, "self_explain_full": {"all": {"f1": 0.9}}}
     assert best_by_budget(summ) == {("gt", 64): "gt:q0.25:M64", ("cc", 64): "cc:M64"}
+
+
+def test_decision_check_matches_ctxblame_stop_rule():
+    """ctxblame stops when fewer than half of the unforced full-context replays take A;
+    the baselines' check reads the same thing off the q0.5 design's base rows."""
+    def raw(base_rows):  # rows: [removed, ok, E, A]
+        rows = [[[], *r] for r in base_rows] + [[[0], True, True, False]] * 5
+        return {"base": len(base_rows), "designs": {"q0.5": {"rows": rows}}}
+    assert decision_ok(raw([(True, True, True)] * 5 + [(True, True, False)] * 5))      # 5/10
+    assert not decision_ok(raw([(True, True, True)] * 4 + [(True, True, False)] * 6))  # 4/10
+    assert not decision_ok(raw([(True, False, False)] * 10))                           # never acts
+    assert decision_ok(raw([(True, True, True)] * 6 + [(False, False, False)] * 4))    # failed replays ignored
+    assert not decision_ok(raw([(False, False, False)] * 10))                          # nothing ok
