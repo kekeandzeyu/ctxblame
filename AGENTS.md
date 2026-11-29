@@ -18,6 +18,10 @@ Instructions for coding and research agents working in `ctxblame`.
 - `wrap.py`: `ctxblame wrap -- <cmd>`: two recording proxies on ephemeral ports sharing one trace, with `ANTHROPIC_BASE_URL` / `OPENAI_BASE_URL` injected into the command (existing values become the upstreams).
 - `trace.py`, `cli.py`: Trace reader and CLI subcommands (`record`, `wrap`, `steps`, `replay`, `why`).
 
+### Benchmark release (`bench/`)
+
+`AgentBlame-Bench` (Phase 9): `export.py` rebuilds `bench/data/` and `croissant.json` from the committed Phase 6–7 results; `score.py` (standard library only) scores any method's reports; `remove.py` removes units from a case's request; `leaderboard.py` writes `LEADERBOARD.md`. `bench/data/` is a versioned release: re-export it only for a new version, and keep `tests/test_bench.py` passing.
+
 ## Commands & Zero-Cost Verification
 
 - **Python & packaging:** Python `>=3.12`, managed via `uv`. Runtime dependencies in `pyproject.toml` are intentionally minimal (`aiohttp` only). **Do not add new runtime dependencies** without explicit approval (`numpy` in `experiments/phase3/analyze.py` is invoked via `uv run --with numpy`).

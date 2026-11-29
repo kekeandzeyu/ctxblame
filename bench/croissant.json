@@ -1,0 +1,352 @@
+{
+ "@context": {
+  "@language": "en",
+  "@vocab": "https://schema.org/",
+  "citeAs": "cr:citeAs",
+  "column": "cr:column",
+  "conformsTo": "dct:conformsTo",
+  "cr": "http://mlcommons.org/croissant/",
+  "rai": "http://mlcommons.org/croissant/RAI/",
+  "data": {
+   "@id": "cr:data",
+   "@type": "@json"
+  },
+  "dataType": {
+   "@id": "cr:dataType",
+   "@type": "@vocab"
+  },
+  "dct": "http://purl.org/dc/terms/",
+  "examples": {
+   "@id": "cr:examples",
+   "@type": "@json"
+  },
+  "extract": "cr:extract",
+  "field": "cr:field",
+  "fileProperty": "cr:fileProperty",
+  "fileObject": "cr:fileObject",
+  "fileSet": "cr:fileSet",
+  "format": "cr:format",
+  "includes": "cr:includes",
+  "isLiveDataset": "cr:isLiveDataset",
+  "jsonPath": "cr:jsonPath",
+  "key": "cr:key",
+  "md5": "cr:md5",
+  "parentField": "cr:parentField",
+  "path": "cr:path",
+  "recordSet": "cr:recordSet",
+  "references": "cr:references",
+  "regex": "cr:regex",
+  "repeated": "cr:repeated",
+  "replace": "cr:replace",
+  "sc": "https://schema.org/",
+  "separator": "cr:separator",
+  "source": "cr:source",
+  "subField": "cr:subField",
+  "transform": "cr:transform",
+  "equivalentProperty": "cr:equivalentProperty",
+  "samplingRate": "cr:samplingRate"
+ },
+ "@type": "sc:Dataset",
+ "conformsTo": "http://mlcommons.org/croissant/1.0",
+ "name": "AgentBlame-Bench",
+ "description": "Counterfactual attribution for LLM agent decisions: which parts of the context made a coding agent choose a tool call. 250 wire-format agent steps with planted context elements; truth measured by replaying every removal of the planted elements 50 times (no attribution method involved); reference results for ctxblame and steelmanned baselines at matched replay budgets.",
+ "version": "1.0.0",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "citeAs": "@misc{agentblamebench2026, title={AgentBlame-Bench: Counterfactual Attribution for LLM Agent Decisions}, author={ctxblame authors}, year={2026}, howpublished={https://github.com/kekeandzeyu/ctxblame}}",
+ "url": "https://github.com/kekeandzeyu/ctxblame",
+ "datePublished": "2026-11-30",
+ "keywords": [
+  "attribution",
+  "LLM agents",
+  "counterfactual",
+  "benchmark"
+ ],
+ "creator": {
+  "@type": "sc:Organization",
+  "name": "ctxblame authors"
+ },
+ "distribution": [
+  {
+   "@type": "cr:FileObject",
+   "@id": "cases-file",
+   "name": "cases-file",
+   "contentUrl": "data/cases.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "a45ad60d6169d904bf09c1f2530917d2df8d1844ffcafda059f7e0a6d190d1a6",
+   "description": "One generated agent step per line: the request, the decision A, the action family E, the removable units and the planted elements."
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "truth-qwen3-14b-file",
+   "name": "truth-qwen3-14b-file",
+   "contentUrl": "data/truth/qwen3-14b.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "a9be24b267d06e823b3b7edd7f47b5a9c130e7b33b5059d6dd8bd98f8340fa78",
+   "description": "Coalition tables and labels for qwen3-14b."
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "truth-llama3.1-8b-file",
+   "name": "truth-llama3.1-8b-file",
+   "contentUrl": "data/truth/llama3.1-8b.jsonl",
+   "encodingFormat": "application/jsonlines",
+   "sha256": "d81326846c993fcefc14d8137e438093844f6b8d8439b4fcd261c7d798a0f280",
+   "description": "Coalition tables and labels for llama3.1-8b."
+  },
+  {
+   "@type": "cr:FileSet",
+   "@id": "reference-files",
+   "name": "reference-files",
+   "encodingFormat": "application/jsonlines",
+   "includes": "data/reference/*/*.jsonl",
+   "description": "Reference reports: ctxblame (3 seeds) and the checked 7.1 baselines (seed 0)."
+  }
+ ],
+ "recordSet": [
+  {
+   "@type": "cr:RecordSet",
+   "@id": "cases",
+   "name": "cases",
+   "key": {
+    "@id": "cases/case"
+   },
+   "description": "The 250 cases (model-independent).",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "cases/case",
+     "name": "case",
+     "description": "Case id.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cases-file"
+      },
+      "extract": {
+       "column": "case"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/design",
+     "name": "design",
+     "description": "Planted design (stratification only).",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cases-file"
+      },
+      "extract": {
+       "column": "design"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cases/format",
+     "name": "format",
+     "description": "Wire format of the request.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "cases-file"
+      },
+      "extract": {
+       "column": "format"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "truth-qwen3-14b",
+   "name": "truth-qwen3-14b",
+   "description": "Measured truth per case for qwen3-14b: every removal of the planted elements replayed n_per_cell times.",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "truth-qwen3-14b/case",
+     "name": "case",
+     "description": "Case id.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "truth-qwen3-14b-file"
+      },
+      "extract": {
+       "column": "case"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "truth-qwen3-14b/model",
+     "name": "model",
+     "description": "Model the cells were measured on.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "truth-qwen3-14b-file"
+      },
+      "extract": {
+       "column": "model"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "truth-qwen3-14b/target",
+     "name": "target",
+     "description": "Key of the decision A.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "truth-qwen3-14b-file"
+      },
+      "extract": {
+       "column": "target"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "truth-qwen3-14b/n_per_cell",
+     "name": "n_per_cell",
+     "description": "Replays per removal.",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "truth-qwen3-14b-file"
+      },
+      "extract": {
+       "column": "n_per_cell"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "truth-llama3.1-8b",
+   "name": "truth-llama3.1-8b",
+   "description": "Measured truth per case for llama3.1-8b: every removal of the planted elements replayed n_per_cell times.",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "truth-llama3.1-8b/case",
+     "name": "case",
+     "description": "Case id.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "truth-llama3.1-8b-file"
+      },
+      "extract": {
+       "column": "case"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "truth-llama3.1-8b/model",
+     "name": "model",
+     "description": "Model the cells were measured on.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "truth-llama3.1-8b-file"
+      },
+      "extract": {
+       "column": "model"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "truth-llama3.1-8b/target",
+     "name": "target",
+     "description": "Key of the decision A.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "truth-llama3.1-8b-file"
+      },
+      "extract": {
+       "column": "target"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "truth-llama3.1-8b/n_per_cell",
+     "name": "n_per_cell",
+     "description": "Replays per removal.",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileObject": {
+       "@id": "truth-llama3.1-8b-file"
+      },
+      "extract": {
+       "column": "n_per_cell"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "reference",
+   "name": "reference",
+   "description": "One attribution report per method, case and seed.",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "reference/method",
+     "name": "method",
+     "description": "Method and budget.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "reference-files"
+      },
+      "extract": {
+       "column": "method"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "reference/case",
+     "name": "case",
+     "description": "Case id.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileSet": {
+       "@id": "reference-files"
+      },
+      "extract": {
+       "column": "case"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "reference/seed",
+     "name": "seed",
+     "description": "Seed.",
+     "dataType": "sc:Integer",
+     "source": {
+      "fileSet": {
+       "@id": "reference-files"
+      },
+      "extract": {
+       "column": "seed"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

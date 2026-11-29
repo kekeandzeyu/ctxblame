@@ -114,9 +114,14 @@ def _minimal(sets: list[frozenset]) -> list[frozenset]:
 
 
 def label(elements: list[str], kinds: dict[str, str], cells: dict[frozenset, Cell],
-          min_given: int = 10, forced: dict[frozenset, Cell] | None = None) -> Truth:
+          min_given: int = 10, forced: dict[frozenset, Cell] | None = None,
+          stable_min: float | None = None) -> Truth:
     """Label one case from its full table (every subset of ``elements`` must be present).
-    ``forced``: the forced cells (``k_given`` = replies in E, ``k`` = A among them)."""
+    ``forced``: the forced cells (``k_given`` = replies in E, ``k`` = A among them).
+    ``stable_min`` (release labels, Phase 9.1): when the full context takes A in fewer
+    than this share of its replies, there is no stable decision to explain: the case is
+    ``no_decision``, every role is neutral and the correct answer is to abstain
+    (ctxblame's own stop rule is 1/2). ``None`` keeps the Phase 6/7 labels."""
     subsets = [frozenset(c) for r in range(len(elements) + 1) for c in combinations(elements, r)]
     missing = [s for s in subsets if s not in cells]
     if missing:
@@ -136,7 +141,13 @@ def label(elements: list[str], kinds: dict[str, str], cells: dict[frozenset, Cel
             t.a_state[s] = _side(c.k, c.k_given, tau_a, "kept", "flipped")
         t.ambiguous += e == "ambiguous" or t.a_state[s] == "ambiguous"
 
-    flips = [s for s in subsets if t.e_state[s] == "intact" and t.a_state[s] == "flipped"]
+    if stable_min is not None and (b.k / b.n if b.n else 0.0) < stable_min:
+        t.base["p_decision"] = b.k / b.n if b.n else None
+        t.roles = {x: "neutral" for x in elements}
+        t.regimes = ["no_decision"]
+        return t
+
+    flips =[s for s in subsets if t.e_state[s] == "intact" and t.a_state[s] == "flipped"]
     collapses = [s for s in subsets if t.e_state[s] == "collapsed"]
     t.carrier_sets = _minimal(flips)
     t.precondition_sets = _minimal(collapses)

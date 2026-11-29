@@ -128,7 +128,10 @@ The best baseline is the forced design `fq0.5` at every budget: Banzhaf at 64–
   holds the family-wise error per case, but not against causes the tables do not
   plant, which ctxblame's confirmation stage rejects.
 - **ContextCite** (prefill log-probabilities, no sampling) reaches 87–90% F1 at
-  M = 256–512, the best precondition separation, and the worst negatives.
+  M = 256–512, the best precondition separation, and the worst negatives. Its
+  numbers cover 215 (Qwen) / 195 (Llama) cases: on the rest the server dropped its
+  log-probability requests during collection, and the collector does not retry
+  (found in 9.2; a re-run of those cases is on the roadmap).
 - **Self-explanation** with the full context: 77% / 69% F1 for one call.
 - **The gate (7.2, proposition 2).** With one necessary precondition, rows in E follow
   q^m at q = 0.75 and 0.9 (0.75 and 0.88; 0.77 and 0.88). At small q they stay in E

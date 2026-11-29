@@ -327,6 +327,69 @@ causes on wild traces, Phase 8) in a way the benchmark does not yet measure.*
 
 **Gate:** wild results reported with CIs; paid spend logged in the ledger.
 
+### Phase 9 — `AgentBlame-Bench` (Datasets & Benchmarks route, decided 2026-11-30)
+
+The contribution is the benchmark: wire-exact agent requests with planted elements,
+truth measured by exhaustive coalition tables (independent of any method), the
+regimes that break attribution methods (OR, AND, precondition gate, `e_coupled`,
+no stable decision), and reference results for ctxblame and steelmanned baselines
+at matched replay budgets. 7.1/7.1b become the paper's main baseline study. 7.2 is
+cut to an analysis section: the group-testing framing and the measured gate curve
+(with the $P(E \mid \text{precondition removed}) > 0$ term), no separation theorem.
+
+- [x] **9.1 Truth labels for release** ($0). A `no_decision` regime: base
+  $P(A) < 1/2$ over the 50 full-context replays (ctxblame's own stop rule). The
+  correct answer there is to abstain; 7.1b showed these were mixed into
+  `negative`. Labels are recomputed from the stored cells; old result directories
+  stay as they are. *Done* (`truth.label(stable_min=0.5)`, opt-in): 31 (Qwen) /
+  45 (Llama) cases are `no_decision`: 21 / 23 former negatives, and 10 / 22 cases
+  with carriers where the full context rarely takes A. Every other case keeps its
+  labels exactly.
+- [x] **9.2 Release package v1** ($0), under `bench/`. *Done*
+  ([bench/README.md](../bench/README.md), [LEADERBOARD.md](../bench/LEADERBOARD.md)):
+  14 MB of data; Croissant validates with `mlcroissant` 1.1.1;
+  `tests/test_bench.py` checks units, labels and the scorer against the experiment
+  code. Found on the way:
+  - ctxblame explains the model's *usual* call when the recorded one is atypical
+    (11–14% of its reports, almost all on `no_decision` cases). score6 counted those
+    causes as answers about A. The release format lets a report declare its
+    `target`; a report about another decision blames nothing for A. ctxblame then
+    abstains on 98–99% of `no_decision` cases, the checked baselines on 77–94%.
+  - ContextCite's 7.1 collection lost 35 / 55 cases to dropped server connections
+    (no retry). Its numbers are on the remaining cases; re-run in the GPU session.
+  - Open: the data license (CC BY 4.0 proposed, the owner decides), and the
+    Hugging Face dataset repository.
+
+  Planned contents, as built:
+  - `cases.jsonl`: the wire-exact request, target and given matchers, the planted
+    elements with their chunk ids and text, the removable units.
+  - `truth/<model>.jsonl`: every cell (n, k_given, k; forced cells), the derived
+    labels, the sampling settings and the vLLM version.
+  - `reference/<model>/<method>.jsonl`: ctxblame (3 seeds) and the checked baselines
+    at M = 64–512, self-explanation.
+  - `score.py`: a standard-library-only scorer for any method's reports, which
+    reproduces the 7.1b numbers exactly (test).
+  - `DATASHEET.md` (Gebru et al.) and Croissant metadata (`croissant.json`), as the
+    D&B track requires. Data license: a decision for the user (Llama 3.1 terms
+    apply to its outputs).
+- [ ] **9.3 Truth reliability** ($0, from the stored cells): label stability under
+  a parametric bootstrap of every cell, N = 25 vs N = 50 subsampling, ambiguous
+  cells per regime, and agreement between the two models' labels per case.
+- [ ] **9.4 Breadth** (GPU, one VM session): 2–3 more open models from other
+  families or sizes that fit one 32 GB GPU. Per model: tables (~1 h), ctxblame
+  3 seeds (~1.2 h), checked baselines at the best designs only (`fq0.5`, `q0.5`;
+  ~2 h).
+- [ ] **9.5 Real steps with measured truth** (GPU): from 8.2's wild steps, choose
+  candidate elements (the union of what ctxblame and the baselines report, plus
+  annotated rule lines) and run coalition tables over them. This answers "synthetic
+  only".
+- [ ] **9.6 Closed API** (paid, needs approval): a small truth subset on one Claude
+  model, with fewer cells or a smaller N, priced before any spend.
+- [ ] **9.7 Paper:** D&B draft from WRITEUP, Phase 6 and Phases 7.1/7.1b.
+
+**Gate:** the package installs and scores offline from a clean checkout, the
+datasheet and Croissant file validate, and the reference numbers reproduce.
+
 ### After the paper — `v0.3` adoption
 
 `ctxblame import` for Claude Code / OpenCode transcripts (best effort, marked
@@ -339,3 +402,8 @@ before any accuracy number can carry an error guarantee. Phases 6 and 7 can
 overlap once the Phase 6 pilot fixes the case format. Phase 8 waits for the
 Phase 7 venue decision, because it is the most expensive and its framing
 depends on it.
+
+*After the venue decision (2026-11-30, D&B):* 9.1 → 9.2 → 9.3 offline first. Then
+one GPU session for 9.4, the 7.3 confirmation run, the ContextCite re-run of the
+cases 7.1 lost (with retries) and 8.2/9.5 together. 9.6 is
+priced and needs approval. 7.3 (the v0.3 engine) runs alongside as engineering.
