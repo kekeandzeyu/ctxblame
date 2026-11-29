@@ -1,0 +1,9258 @@
+{
+ "summary": {
+  "banzhaf:fq0.5+q0.5:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9466666666666667,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.3
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8611111111111112,
+    "precision": 1.0,
+    "f1": 0.9111111111111111,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.9444444444444445,
+    "precision": 1.0,
+    "f1": 0.9666666666666667,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:fq0.5+q0.5:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.95,
+    "f1": 0.9333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.6
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.9166666666666666,
+    "f1": 0.8888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.8333333333333334
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "banzhaf:fq0.5+q0.5:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.9166666666666666,
+    "f1": 0.9133333333333333,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.2,
+    "negative_ok": null,
+    "unplanted": 1.1
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.9166666666666666,
+    "f1": 0.8888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.1666666666666667
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.9444444444444445,
+    "f1": 0.9666666666666667,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.6666666666666666
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.25,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "banzhaf:fq0.5+q0.5:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.45,
+    "precision": 0.7,
+    "f1": 0.5333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.5833333333333334,
+    "precision": 0.8333333333333334,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.25,
+    "precision": 0.5,
+    "f1": 0.3333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.25,
+    "precision": 0.5,
+    "f1": 0.3333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:fq0.5:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.95,
+    "f1": 0.9333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.6
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.9166666666666666,
+    "f1": 0.8888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.8333333333333334
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "banzhaf:fq0.5:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.8583333333333334,
+    "f1": 0.8790476190476191,
+    "precond": 0.0,
+    "precond_blamed": 0.1,
+    "probe_fp": 0.3,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.875,
+    "f1": 0.8650793650793651,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.1666666666666667
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.9027777777777778,
+    "f1": 0.942857142857143,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.8333333333333333,
+    "f1": 0.9,
+    "precond": 0.0,
+    "precond_blamed": 0.25,
+    "probe_fp": 0.25,
+    "negative_ok": null,
+    "unplanted": 0.75
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 0.8333333333333333,
+    "f1": 0.7333333333333334,
+    "precond": 0.0,
+    "precond_blamed": 0.5,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "banzhaf:fq0.5:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.825,
+    "f1": 0.8590476190476191,
+    "precond": 0.0,
+    "precond_blamed": 0.1,
+    "probe_fp": 0.4,
+    "negative_ok": null,
+    "unplanted": 1.6
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.8194444444444445,
+    "f1": 0.8317460317460318,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 1.8333333333333333
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.8472222222222222,
+    "f1": 0.9095238095238095,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 1.6666666666666667
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.8333333333333333,
+    "f1": 0.9,
+    "precond": 0.0,
+    "precond_blamed": 0.25,
+    "probe_fp": 0.25,
+    "negative_ok": null,
+    "unplanted": 1.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 0.8333333333333333,
+    "f1": 0.7333333333333334,
+    "precond": 0.0,
+    "precond_blamed": 0.5,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:fq0.5:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.9,
+    "precision": 1.0,
+    "f1": 0.9333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.3
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 1.0,
+    "f1": 0.8888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9444444444444445,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:q0.25:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 1.0,
+    "f1": 0.9666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.2
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9444444444444445,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:q0.25:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.9166666666666666,
+    "f1": 0.9133333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.1,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.9166666666666666,
+    "f1": 0.8888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.0,
+    "precond_blamed": 0.25,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 0.8333333333333333,
+    "f1": 0.7333333333333334,
+    "precond": 0.0,
+    "precond_blamed": 0.5,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:q0.25:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.8333333333333334,
+    "f1": 0.86,
+    "precond": 0.25,
+    "precond_blamed": 0.1,
+    "probe_fp": 0.3,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.7777777777777778,
+    "f1": 0.7999999999999999,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.5,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 1.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.9444444444444445,
+    "f1": 0.9666666666666667,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.25,
+    "precond_blamed": 0.25,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.25,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.25,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.25,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 0.8333333333333333,
+    "f1": 0.7333333333333334,
+    "precond": 0.25,
+    "precond_blamed": 0.5,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:q0.25:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.6666666666666667,
+    "precision": 0.9,
+    "f1": 0.7466666666666667,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.2
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.611111111111111,
+    "precision": 0.8333333333333334,
+    "f1": 0.6888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.7777777777777778,
+    "precision": 1.0,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:q0.5:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.95,
+    "f1": 0.9333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.6
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.9166666666666666,
+    "f1": 0.8888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.8333333333333334
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:q0.5:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.8666666666666666,
+    "f1": 0.8800000000000001,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3,
+    "negative_ok": null,
+    "unplanted": 1.4
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.8333333333333334,
+    "f1": 0.8333333333333334,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.5,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 1.0,
+    "negative_ok": null,
+    "unplanted": 3.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.9444444444444445,
+    "f1": 0.9666666666666667,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.25,
+    "negative_ok": null,
+    "unplanted": 1.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:q0.5:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.8333333333333334,
+    "f1": 0.86,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.4,
+    "negative_ok": null,
+    "unplanted": 1.9
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.7777777777777778,
+    "f1": 0.7999999999999999,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.3333333333333335
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.5,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 1.0,
+    "negative_ok": null,
+    "unplanted": 3.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.8888888888888888,
+    "f1": 0.9333333333333332,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.8333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.25,
+    "negative_ok": null,
+    "unplanted": 1.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "banzhaf:q0.5:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.9166666666666666,
+    "precision": 0.9666666666666666,
+    "f1": 0.9266666666666667,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.3
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8611111111111112,
+    "precision": 1.0,
+    "f1": 0.9111111111111111,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.3333333333333333
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.9444444444444445,
+    "precision": 0.9444444444444445,
+    "f1": 0.9333333333333332,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.25,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:q0.75:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.85,
+    "precision": 0.8,
+    "f1": 0.8,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.2,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.6666666666666666,
+    "f1": 0.7222222222222222,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 0.8333333333333334
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.5,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 1.0,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.8333333333333334,
+    "f1": 0.8333333333333334,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.875,
+    "precision": 1.0,
+    "f1": 0.9166666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:q0.75:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.9,
+    "precision": 0.7666666666666667,
+    "f1": 0.8133333333333332,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3,
+    "negative_ok": null,
+    "unplanted": 1.1
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.6666666666666666,
+    "f1": 0.7222222222222222,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.1666666666666667
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.5,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 1.0,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.7777777777777778,
+    "f1": 0.7999999999999999,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.6666666666666666
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.25,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   }
+  },
+  "banzhaf:q0.75:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.9666666666666666,
+    "precision": 0.8833333333333334,
+    "f1": 0.9066666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3,
+    "negative_ok": null,
+    "unplanted": 1.4
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9444444444444445,
+    "precision": 0.8611111111111112,
+    "f1": 0.8777777777777778,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.9444444444444445,
+    "precision": 0.8888888888888888,
+    "f1": 0.9,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 0.8333333333333334
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.25,
+    "negative_ok": null,
+    "unplanted": 1.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 3.0
+   }
+  },
+  "banzhaf:q0.75:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.45,
+    "precision": 0.55,
+    "f1": 0.4666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.5833333333333334,
+    "f1": 0.5,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.8333333333333334
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.3333333333333333,
+    "precision": 0.5,
+    "f1": 0.38888888888888884,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.375,
+    "precision": 0.5,
+    "f1": 0.41666666666666663,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.25,
+    "precision": 0.5,
+    "f1": 0.3333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "banzhaf:q0.9:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.3,
+    "precision": 0.25,
+    "f1": 0.26666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.6
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.4166666666666667,
+    "f1": 0.4444444444444444,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "banzhaf:q0.9:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.5,
+    "precision": 0.55,
+    "f1": 0.5,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.6
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.75,
+    "precision": 0.75,
+    "f1": 0.7222222222222222,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.3333333333333333,
+    "precision": 0.5,
+    "f1": 0.38888888888888884,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.125,
+    "precision": 0.25,
+    "f1": 0.16666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "banzhaf:q0.9:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.65,
+    "precision": 0.65,
+    "f1": 0.6333333333333333,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.7
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.75,
+    "f1": 0.7777777777777778,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.1666666666666667
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.375,
+    "precision": 0.5,
+    "f1": 0.41666666666666663,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   }
+  },
+  "banzhaf:q0.9:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.3,
+    "precision": 0.25,
+    "f1": 0.26666666666666666,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.2
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.4166666666666667,
+    "f1": 0.4444444444444444,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.3333333333333333
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "cc:M128": {
+   "all": {
+    "rows": 9,
+    "recall": 0.7962962962962963,
+    "precision": 0.9444444444444444,
+    "f1": 0.8296296296296296,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1111111111111111,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 5,
+    "recall": 0.8333333333333334,
+    "precision": 0.9,
+    "f1": 0.8266666666666665,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.2,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.7777777777777778,
+    "precision": 1.0,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "cc:M256": {
+   "all": {
+    "rows": 9,
+    "recall": 1.0,
+    "precision": 0.8703703703703703,
+    "f1": 0.9185185185185186,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1111111111111111,
+    "negative_ok": null,
+    "unplanted": 0.2222222222222222
+   },
+   "oracle-valid": {
+    "rows": 5,
+    "recall": 1.0,
+    "precision": 0.9,
+    "f1": 0.9333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.2,
+    "negative_ok": null,
+    "unplanted": 0.2
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.8888888888888888,
+    "f1": 0.9333333333333332,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.8333333333333333,
+    "f1": 0.9,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "cc:M512": {
+   "all": {
+    "rows": 9,
+    "recall": 1.0,
+    "precision": 0.8333333333333334,
+    "f1": 0.8962962962962963,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1111111111111111,
+    "negative_ok": null,
+    "unplanted": 0.5555555555555556
+   },
+   "oracle-valid": {
+    "rows": 5,
+    "recall": 1.0,
+    "precision": 0.9,
+    "f1": 0.9333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.2,
+    "negative_ok": null,
+    "unplanted": 0.8
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.8333333333333334,
+    "f1": 0.9,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.6666666666666666
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8500000000000001,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "cc:M64": {
+   "all": {
+    "rows": 9,
+    "recall": 0.3888888888888889,
+    "precision": 0.5555555555555556,
+    "f1": 0.4444444444444444,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 5,
+    "recall": 0.6,
+    "precision": 0.8,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.25,
+    "precision": 0.5,
+    "f1": 0.3333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.125,
+    "precision": 0.25,
+    "f1": 0.16666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:fq0.5+q0.5:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.8666666666666666,
+    "precision": 1.0,
+    "f1": 0.9133333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.3
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.7777777777777778,
+    "precision": 1.0,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.8611111111111112,
+    "precision": 1.0,
+    "f1": 0.9111111111111111,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:fq0.5+q0.5:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.95,
+    "f1": 0.9333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.4
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.9166666666666666,
+    "f1": 0.8888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.6666666666666666
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:fq0.5+q0.5:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.95,
+    "f1": 0.9333333333333333,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.9
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.9166666666666666,
+    "f1": 0.8888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.1666666666666667
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "gt:fq0.5+q0.5:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.65,
+    "precision": 0.7666666666666667,
+    "f1": 0.6799999999999999,
+    "precond": 0.0,
+    "precond_blamed": 0.1,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.6
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.6666666666666666,
+    "f1": 0.5555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.6666666666666666
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.5833333333333334,
+    "precision": 0.8333333333333334,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.875,
+    "precision": 0.9166666666666666,
+    "f1": 0.8666666666666667,
+    "precond": 0.0,
+    "precond_blamed": 0.25,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 0.3333333333333333,
+    "f1": 0.4,
+    "precond": 0.0,
+    "precond_blamed": 0.5,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:fq0.5:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.95,
+    "f1": 0.9333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.9166666666666666,
+    "f1": 0.8888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.6666666666666666
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:fq0.5:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.95,
+    "f1": 0.9333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.9
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.9166666666666666,
+    "f1": 0.8888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.1666666666666667
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "gt:fq0.5:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.85,
+    "f1": 0.8733333333333334,
+    "precond": 0.0,
+    "precond_blamed": 0.1,
+    "probe_fp": 0.3,
+    "negative_ok": null,
+    "unplanted": 1.3
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.8611111111111112,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.3333333333333333
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.8888888888888888,
+    "f1": 0.9333333333333332,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.1666666666666667
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.8333333333333333,
+    "f1": 0.9,
+    "precond": 0.0,
+    "precond_blamed": 0.25,
+    "probe_fp": 0.25,
+    "negative_ok": null,
+    "unplanted": 1.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 0.8333333333333333,
+    "f1": 0.7333333333333334,
+    "precond": 0.0,
+    "precond_blamed": 0.5,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:fq0.5:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.8166666666666667,
+    "precision": 1.0,
+    "f1": 0.8800000000000001,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.3
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.7777777777777778,
+    "precision": 1.0,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.7777777777777778,
+    "precision": 1.0,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.875,
+    "precision": 1.0,
+    "f1": 0.9166666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.25:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.9166666666666666,
+    "precision": 0.95,
+    "f1": 0.9133333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.1
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8611111111111112,
+    "precision": 0.9166666666666666,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.9444444444444445,
+    "precision": 1.0,
+    "f1": 0.9666666666666667,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.25:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.8333333333333334,
+    "f1": 0.86,
+    "precond": 0.25,
+    "precond_blamed": 0.1,
+    "probe_fp": 0.3,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.7777777777777778,
+    "f1": 0.7999999999999999,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.5,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 1.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.9444444444444445,
+    "f1": 0.9666666666666667,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.25,
+    "precond_blamed": 0.25,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.25,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 4.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.25,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 4.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.25,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 4.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 0.8333333333333333,
+    "f1": 0.7333333333333334,
+    "precond": 0.25,
+    "precond_blamed": 0.5,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.25:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.8083333333333333,
+    "f1": 0.8457142857142858,
+    "precond": 0.5,
+    "precond_blamed": 0.1,
+    "probe_fp": 0.4,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.7361111111111112,
+    "f1": 0.7761904761904761,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.6666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.8333333333333333
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.5,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 1.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.9027777777777778,
+    "f1": 0.942857142857143,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.5,
+    "precond_blamed": 0.25,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.5,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 3.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.5,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 3.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.5,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 3.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 0.8333333333333333,
+    "f1": 0.7333333333333334,
+    "precond": 0.5,
+    "precond_blamed": 0.5,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.25:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.7166666666666667,
+    "precision": 0.9,
+    "f1": 0.78,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.4
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.611111111111111,
+    "precision": 0.8333333333333334,
+    "f1": 0.6888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.7777777777777778,
+    "precision": 1.0,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.875,
+    "precision": 1.0,
+    "f1": 0.9166666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.75
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.5:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.95,
+    "f1": 0.9333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.6
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.9166666666666666,
+    "f1": 0.8888888888888888,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.8333333333333334
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.5:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.8333333333333334,
+    "f1": 0.86,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.4,
+    "negative_ok": null,
+    "unplanted": 1.2
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.7777777777777778,
+    "f1": 0.7999999999999999,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 1.1666666666666667
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.5,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 1.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.8888888888888888,
+    "f1": 0.9333333333333332,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.25,
+    "negative_ok": null,
+    "unplanted": 1.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.5:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.8833333333333334,
+    "f1": 0.8933333333333333,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3,
+    "negative_ok": null,
+    "unplanted": 1.4
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 0.8611111111111112,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 3.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.8888888888888888,
+    "f1": 0.9333333333333332,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.25,
+    "negative_ok": null,
+    "unplanted": 1.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.75,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.5:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.9166666666666666,
+    "precision": 0.95,
+    "f1": 0.9133333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.6
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8611111111111112,
+    "precision": 0.9166666666666666,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.8333333333333334
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.9444444444444445,
+    "precision": 1.0,
+    "f1": 0.9666666666666667,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.75:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.75,
+    "precision": 0.8,
+    "f1": 0.7333333333333333,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.2,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.6666666666666666,
+    "precision": 0.6666666666666666,
+    "f1": 0.611111111111111,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 0.8333333333333334
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.5,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 1.0,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.75,
+    "precision": 0.8333333333333334,
+    "f1": 0.7777777777777778,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.875,
+    "precision": 1.0,
+    "f1": 0.9166666666666666,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.75:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.9,
+    "precision": 0.85,
+    "f1": 0.8666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.8
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.75,
+    "f1": 0.7777777777777778,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 0.8333333333333334
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.8333333333333334,
+    "f1": 0.8333333333333334,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.75
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.75:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.9466666666666667,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.2,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.8611111111111112,
+    "f1": 0.9111111111111111,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.3333333333333333,
+    "negative_ok": null,
+    "unplanted": 1.8333333333333333
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 0.9444444444444445,
+    "f1": 0.9666666666666667,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.1666666666666667
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 3.0
+   }
+  },
+  "gt:q0.75:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.5,
+    "precision": 0.6,
+    "f1": 0.5333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.6666666666666666,
+    "f1": 0.5555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.8333333333333334
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.4166666666666667,
+    "precision": 0.5,
+    "f1": 0.4444444444444444,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.25,
+    "precision": 0.5,
+    "f1": 0.3333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "gt:q0.9:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.3,
+    "precision": 0.25,
+    "f1": 0.26666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.7
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.4166666666666667,
+    "f1": 0.4444444444444444,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.1666666666666667
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   }
+  },
+  "gt:q0.9:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.5,
+    "precision": 0.55,
+    "f1": 0.5,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.6
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.75,
+    "precision": 0.75,
+    "f1": 0.7222222222222222,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.3333333333333333,
+    "precision": 0.5,
+    "f1": 0.38888888888888884,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.125,
+    "precision": 0.25,
+    "f1": 0.16666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "gt:q0.9:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.7,
+    "precision": 0.65,
+    "f1": 0.6666666666666667,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.8
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.75,
+    "f1": 0.7777777777777778,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.1666666666666667
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.25
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.0
+   }
+  },
+  "gt:q0.9:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.3,
+    "precision": 0.25,
+    "f1": 0.26666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.1,
+    "negative_ok": null,
+    "unplanted": 0.6
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.4166666666666667,
+    "f1": 0.4444444444444444,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.16666666666666666,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 0.75,
+    "f1": 0.8333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.5,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "lasso:fq0.5+q0.5:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.6,
+    "precision": 0.9,
+    "f1": 0.7,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.5833333333333334,
+    "precision": 0.8333333333333334,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.4166666666666667,
+    "precision": 0.8333333333333334,
+    "f1": 0.5555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.625,
+    "precision": 1.0,
+    "f1": 0.75,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:fq0.5+q0.5:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 1.0,
+    "f1": 0.9666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9444444444444445,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:fq0.5+q0.5:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 1.0,
+    "f1": 0.9666666666666666,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9444444444444445,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:fq0.5+q0.5:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.3,
+    "precision": 0.4,
+    "f1": 0.3333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.4166666666666667,
+    "precision": 0.5,
+    "f1": 0.4444444444444444,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.16666666666666666,
+    "precision": 0.3333333333333333,
+    "f1": 0.2222222222222222,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.125,
+    "precision": 0.25,
+    "f1": 0.16666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:fq0.5:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 1.0,
+    "f1": 0.9666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9444444444444445,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:fq0.5:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 1.0,
+    "f1": 0.9666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9444444444444445,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:fq0.5:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 1.0,
+    "f1": 0.9666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9444444444444445,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:fq0.5:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.65,
+    "precision": 0.9,
+    "f1": 0.7333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.5833333333333334,
+    "precision": 0.8333333333333334,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.8333333333333334,
+    "f1": 0.611111111111111,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.25:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9466666666666667,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8611111111111112,
+    "precision": 1.0,
+    "f1": 0.9111111111111111,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.9444444444444445,
+    "precision": 1.0,
+    "f1": 0.9666666666666667,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.25:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.9166666666666666,
+    "precision": 0.9666666666666666,
+    "f1": 0.9266666666666667,
+    "precond": 0.0,
+    "precond_blamed": 0.1,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8611111111111112,
+    "precision": 1.0,
+    "f1": 0.9111111111111111,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.9444444444444445,
+    "precision": 1.0,
+    "f1": 0.9666666666666667,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.0,
+    "precond_blamed": 0.25,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 0.8333333333333333,
+    "f1": 0.7333333333333334,
+    "precond": 0.0,
+    "precond_blamed": 0.5,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.25:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 0.9666666666666666,
+    "f1": 0.9466666666666667,
+    "precond": 0.5,
+    "precond_blamed": 0.1,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9444444444444445,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 0.9166666666666666,
+    "f1": 0.95,
+    "precond": 0.5,
+    "precond_blamed": 0.25,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.5,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.5,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 0.6666666666666666,
+    "f1": 0.8,
+    "precond": 0.5,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 0.8333333333333333,
+    "f1": 0.7333333333333334,
+    "precond": 0.5,
+    "precond_blamed": 0.5,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.25:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.6333333333333333,
+    "precision": 0.9,
+    "f1": 0.7166666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.638888888888889,
+    "precision": 1.0,
+    "f1": 0.75,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.638888888888889,
+    "precision": 1.0,
+    "f1": 0.75,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.625,
+    "precision": 0.75,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.25,
+    "precision": 0.5,
+    "f1": 0.3333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.5:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.8166666666666667,
+    "precision": 1.0,
+    "f1": 0.8800000000000001,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.7777777777777778,
+    "precision": 1.0,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.7777777777777778,
+    "precision": 1.0,
+    "f1": 0.8555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.875,
+    "precision": 1.0,
+    "f1": 0.9166666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.5:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 1.0,
+    "f1": 0.9666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9444444444444445,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.5:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.95,
+    "precision": 1.0,
+    "f1": 0.9666666666666666,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.9166666666666666,
+    "precision": 1.0,
+    "f1": 0.9444444444444445,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.5,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.5:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.6,
+    "precision": 0.8,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.6666666666666666,
+    "precision": 0.8333333333333334,
+    "f1": 0.7222222222222222,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.5833333333333334,
+    "precision": 0.8333333333333334,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.5,
+    "precision": 0.75,
+    "f1": 0.5833333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.25,
+    "precision": 0.5,
+    "f1": 0.3333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.75:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.75,
+    "precision": 0.9,
+    "f1": 0.8,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.75,
+    "precision": 0.8333333333333334,
+    "f1": 0.7777777777777778,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.75,
+    "precision": 0.8333333333333334,
+    "f1": 0.7777777777777778,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.75:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.85,
+    "precision": 0.9,
+    "f1": 0.8666666666666666,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.75,
+    "precision": 0.8333333333333334,
+    "f1": 0.7777777777777778,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.8333333333333334,
+    "f1": 0.8333333333333334,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.75,
+    "precision": 1.0,
+    "f1": 0.8333333333333333,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.75:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.75:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.35,
+    "precision": 0.5,
+    "f1": 0.4,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.6666666666666666,
+    "f1": 0.5555555555555555,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.16666666666666666,
+    "precision": 0.3333333333333333,
+    "f1": 0.2222222222222222,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.125,
+    "precision": 0.25,
+    "f1": 0.16666666666666666,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.25,
+    "precision": 0.5,
+    "f1": 0.3333333333333333,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "lasso:q0.9:M128": {
+   "all": {
+    "rows": 10,
+    "recall": 0.25,
+    "precision": 0.3,
+    "f1": 0.26666666666666666,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.1
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.4166666666666667,
+    "precision": 0.5,
+    "f1": 0.4444444444444444,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.25,
+    "precision": 0.5,
+    "f1": 0.3333333333333333,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "lasso:q0.9:M256": {
+   "all": {
+    "rows": 10,
+    "recall": 0.6,
+    "precision": 0.6,
+    "f1": 0.6,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.1
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.8333333333333334,
+    "f1": 0.8333333333333334,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.25,
+    "precision": 0.25,
+    "f1": 0.25,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "lasso:q0.9:M512": {
+   "all": {
+    "rows": 10,
+    "recall": 0.8,
+    "precision": 0.8,
+    "f1": 0.8,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.1
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.8333333333333334,
+    "precision": 0.8333333333333334,
+    "f1": 0.8333333333333334,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.6666666666666666,
+    "precision": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.75,
+    "precision": 0.75,
+    "f1": 0.75,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "lasso:q0.9:M64": {
+   "all": {
+    "rows": 10,
+    "recall": 0.2,
+    "precision": 0.2,
+    "f1": 0.2,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.3333333333333333,
+    "precision": 0.3333333333333333,
+    "f1": 0.3333333333333333,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.25,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   }
+  },
+  "self_explain_full": {
+   "all": {
+    "rows": 10,
+    "recall": 0.6666666666666667,
+    "precision": 0.8166666666666667,
+    "f1": 0.71,
+    "precond": 0.5,
+    "precond_blamed": 0.1,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.8
+   },
+   "oracle-valid": {
+    "rows": 6,
+    "recall": 0.6944444444444445,
+    "precision": 1.0,
+    "f1": 0.7999999999999999,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.6666666666666666
+   },
+   "regime:single": {
+    "rows": 2,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:or": {
+    "rows": 6,
+    "recall": 0.6944444444444445,
+    "precision": 0.8611111111111112,
+    "f1": 0.7388888888888889,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.3333333333333333
+   },
+   "oracle-dropped": {
+    "rows": 4,
+    "recall": 0.625,
+    "precision": 0.5416666666666666,
+    "f1": 0.575,
+    "precond": 0.5,
+    "precond_blamed": 0.25,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   },
+   "regime:mixed": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 4.0
+   },
+   "regime:e_coupled": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 4.0
+   },
+   "regime:non_monotone": {
+    "rows": 1,
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "precond": 0.5,
+    "precond_blamed": 1.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 4.0
+   },
+   "regime:probe_interaction": {
+    "rows": 2,
+    "recall": 0.25,
+    "precision": 0.5,
+    "f1": 0.3333333333333333,
+    "precond": 0.5,
+    "precond_blamed": 0.5,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 2.5
+   },
+   "regime:and": {
+    "rows": 1,
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  },
+  "ctxblame": {
+   "all": {
+    "rows": 30,
+    "recall": 0.9666666666666667,
+    "precision": 0.9666666666666667,
+    "f1": 0.9666666666666667,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.1
+   },
+   "oracle-valid": {
+    "rows": 18,
+    "recall": 0.9444444444444444,
+    "precision": 0.9444444444444444,
+    "f1": 0.9444444444444444,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.16666666666666666
+   },
+   "regime:single": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:or": {
+    "rows": 18,
+    "recall": 0.9444444444444444,
+    "precision": 0.9444444444444444,
+    "f1": 0.9444444444444444,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "oracle-dropped": {
+    "rows": 12,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:mixed": {
+    "rows": 3,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:e_coupled": {
+    "rows": 3,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:non_monotone": {
+    "rows": 3,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.0
+   },
+   "regime:probe_interaction": {
+    "rows": 6,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": 0.0,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 0.5
+   },
+   "regime:and": {
+    "rows": 3,
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "precond": null,
+    "precond_blamed": 0.0,
+    "probe_fp": 0.0,
+    "negative_ok": null,
+    "unplanted": 1.0
+   }
+  }
+ },
+ "best": {
+  "banzhaf@128": "banzhaf:q0.25:M128",
+  "banzhaf@256": "banzhaf:fq0.5+q0.5:M256",
+  "banzhaf@512": "banzhaf:fq0.5+q0.5:M512",
+  "banzhaf@64": "banzhaf:fq0.5:M64",
+  "cc@128": "cc:M128",
+  "cc@256": "cc:M256",
+  "cc@512": "cc:M512",
+  "cc@64": "cc:M64",
+  "gt@128": "gt:fq0.5:M128",
+  "gt@256": "gt:fq0.5+q0.5:M256",
+  "gt@512": "gt:q0.75:M512",
+  "gt@64": "gt:q0.5:M64",
+  "lasso@128": "lasso:fq0.5:M128",
+  "lasso@256": "lasso:fq0.5+q0.5:M256",
+  "lasso@512": "lasso:q0.75:M512",
+  "lasso@64": "lasso:fq0.5:M64"
+ },
+ "paired": {
+  "64": {
+   "baseline": "banzhaf:fq0.5:M64",
+   "all": {
+    "cases": 10,
+    "a": 0.9333333333333333,
+    "b": 0.9666666666666666,
+    "diff": 0.03333333333333334,
+    "ci": [
+     -0.06666666666666668,
+     0.13333333333333336
+    ],
+    "better": 2,
+    "worse": 1
+   },
+   "oracle-valid": {
+    "cases": 6,
+    "a": 0.8888888888888888,
+    "b": 0.9444444444444445,
+    "diff": 0.05555555555555556,
+    "ci": [
+     -0.11111111111111112,
+     0.22222222222222224
+    ],
+    "better": 2,
+    "worse": 1
+   },
+   "regime:single": {
+    "cases": 2,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:or": {
+    "cases": 6,
+    "a": 0.9444444444444445,
+    "b": 0.9444444444444445,
+    "diff": 0.0,
+    "ci": [
+     -0.16666666666666666,
+     0.16666666666666666
+    ],
+    "better": 1,
+    "worse": 1
+   },
+   "oracle-dropped": {
+    "cases": 4,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:mixed": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:e_coupled": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:non_monotone": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:probe_interaction": {
+    "cases": 2,
+    "a": 0.8333333333333333,
+    "b": 1.0,
+    "diff": 0.16666666666666669,
+    "ci": [
+     0.0,
+     0.33333333333333337
+    ],
+    "better": 1,
+    "worse": 0
+   },
+   "regime:and": {
+    "cases": 1,
+    "a": 0.6666666666666666,
+    "b": 1.0,
+    "diff": 0.33333333333333337,
+    "ci": [
+     0.33333333333333337,
+     0.33333333333333337
+    ],
+    "better": 1,
+    "worse": 0
+   }
+  },
+  "128": {
+   "baseline": "banzhaf:q0.25:M128",
+   "all": {
+    "cases": 10,
+    "a": 0.9666666666666666,
+    "b": 0.9666666666666666,
+    "diff": 0.0,
+    "ci": [
+     -0.1,
+     0.1
+    ],
+    "better": 1,
+    "worse": 1
+   },
+   "oracle-valid": {
+    "cases": 6,
+    "a": 0.9444444444444445,
+    "b": 0.9444444444444445,
+    "diff": 0.0,
+    "ci": [
+     -0.16666666666666666,
+     0.16666666666666666
+    ],
+    "better": 1,
+    "worse": 1
+   },
+   "regime:single": {
+    "cases": 2,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:or": {
+    "cases": 6,
+    "a": 1.0,
+    "b": 0.9444444444444445,
+    "diff": -0.05555555555555556,
+    "ci": [
+     -0.16666666666666666,
+     0.0
+    ],
+    "better": 0,
+    "worse": 1
+   },
+   "oracle-dropped": {
+    "cases": 4,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:mixed": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:e_coupled": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:non_monotone": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:probe_interaction": {
+    "cases": 2,
+    "a": 0.8333333333333333,
+    "b": 1.0,
+    "diff": 0.16666666666666669,
+    "ci": [
+     0.0,
+     0.33333333333333337
+    ],
+    "better": 1,
+    "worse": 0
+   },
+   "regime:and": {
+    "cases": 1,
+    "a": 0.6666666666666666,
+    "b": 1.0,
+    "diff": 0.33333333333333337,
+    "ci": [
+     0.33333333333333337,
+     0.33333333333333337
+    ],
+    "better": 1,
+    "worse": 0
+   }
+  },
+  "256": {
+   "baseline": "lasso:fq0.5+q0.5:M256",
+   "all": {
+    "cases": 10,
+    "a": 0.9666666666666666,
+    "b": 0.9666666666666666,
+    "diff": 0.0,
+    "ci": [
+     -0.1,
+     0.1
+    ],
+    "better": 1,
+    "worse": 1
+   },
+   "oracle-valid": {
+    "cases": 6,
+    "a": 0.9444444444444445,
+    "b": 0.9444444444444445,
+    "diff": 0.0,
+    "ci": [
+     -0.16666666666666666,
+     0.16666666666666666
+    ],
+    "better": 1,
+    "worse": 1
+   },
+   "regime:single": {
+    "cases": 2,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:or": {
+    "cases": 6,
+    "a": 1.0,
+    "b": 0.9444444444444445,
+    "diff": -0.05555555555555556,
+    "ci": [
+     -0.16666666666666666,
+     0.0
+    ],
+    "better": 0,
+    "worse": 1
+   },
+   "oracle-dropped": {
+    "cases": 4,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:mixed": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:e_coupled": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:non_monotone": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:probe_interaction": {
+    "cases": 2,
+    "a": 0.8333333333333333,
+    "b": 1.0,
+    "diff": 0.16666666666666669,
+    "ci": [
+     0.0,
+     0.33333333333333337
+    ],
+    "better": 1,
+    "worse": 0
+   },
+   "regime:and": {
+    "cases": 1,
+    "a": 0.6666666666666666,
+    "b": 1.0,
+    "diff": 0.33333333333333337,
+    "ci": [
+     0.33333333333333337,
+     0.33333333333333337
+    ],
+    "better": 1,
+    "worse": 0
+   }
+  },
+  "512": {
+   "baseline": "lasso:q0.75:M512",
+   "all": {
+    "cases": 10,
+    "a": 1.0,
+    "b": 0.9666666666666666,
+    "diff": -0.03333333333333334,
+    "ci": [
+     -0.1,
+     0.0
+    ],
+    "better": 0,
+    "worse": 1
+   },
+   "oracle-valid": {
+    "cases": 6,
+    "a": 1.0,
+    "b": 0.9444444444444445,
+    "diff": -0.05555555555555556,
+    "ci": [
+     -0.16666666666666666,
+     0.0
+    ],
+    "better": 0,
+    "worse": 1
+   },
+   "regime:single": {
+    "cases": 2,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:or": {
+    "cases": 6,
+    "a": 1.0,
+    "b": 0.9444444444444445,
+    "diff": -0.05555555555555556,
+    "ci": [
+     -0.16666666666666666,
+     0.0
+    ],
+    "better": 0,
+    "worse": 1
+   },
+   "oracle-dropped": {
+    "cases": 4,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:mixed": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:e_coupled": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:non_monotone": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:probe_interaction": {
+    "cases": 2,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   },
+   "regime:and": {
+    "cases": 1,
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "better": 0,
+    "worse": 0
+   }
+  }
+ },
+ "gate": {
+  "0.25:0": [
+   0.9940239043824701,
+   0.99800796812749,
+   0.9960159362549801,
+   0.9920318725099602,
+   0.9183266932270916,
+   0.9043824701195219,
+   0.9143426294820717,
+   0.9960159362549801,
+   0.9920318725099602,
+   0.9800796812749004
+  ],
+  "0.5:0": [
+   1.0,
+   0.99800796812749,
+   0.9561752988047809,
+   0.9940239043824701,
+   0.8844621513944223,
+   0.8784860557768924,
+   0.9083665338645418,
+   0.9800796812749004,
+   0.9840637450199203,
+   0.9800796812749004
+  ],
+  "0.75:0": [
+   1.0,
+   1.0,
+   0.9262948207171314,
+   1.0,
+   0.9203187250996016,
+   0.8605577689243028,
+   0.9223107569721115,
+   0.99800796812749,
+   0.9940239043824701,
+   0.99800796812749
+  ],
+  "0.9:0": [
+   1.0,
+   1.0,
+   0.9880478087649402,
+   1.0,
+   0.9800796812749004,
+   0.9282868525896414,
+   0.9880478087649402,
+   1.0,
+   1.0,
+   1.0
+  ]
+ }
+}

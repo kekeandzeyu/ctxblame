@@ -13,6 +13,9 @@
 # default 512), CC (ContextCite prefills, default 512), LIMIT, CONC (requests in flight,
 # default 128), PARALLEL (cases at once, default 8), EXTRA_BODY, TOOL_PARSER, SERVE_ARGS,
 # SKIP_SERVE=1, PORT (default 8000) and CUDA_VISIBLE_DEVICES, as run_p6.sh.
+# FIRST: case designs (cases6) to collect before the rest, e.g. the gate cases
+#   FIRST="precondition_gated e_coupled conflict habit_negative and"; the driver log gets a
+#   "first cases done" line, so they can be scored while the rest runs.
 set -euo pipefail
 : "${TAG:?}" "${MODEL:?}" "${NAME:?}" "${FROM:?}"
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -57,10 +60,14 @@ DARGS=(${DESIGNS:+--designs $DESIGNS})
 for s in $SEEDS; do
   [ -f "$OUT/seed$s/benchmark.json" ] && continue
   t0=$(date +%s)
-  "$PY" experiments/phase7/baselines.py "${COMMON[@]}" --tables "$TABLES" --limit "$LIMIT" --seed "$s" \
-    -m "${M:-512}" --cc-masks "${CC:-512}" "${DARGS[@]}" --concurrency "${CONC:-128}" \
-    --parallel-cases "${PARALLEL:-8}" --budget 1 --ledger "$LOGS/ledger_${TAG}_$s.jsonl" --out "$OUT/seed$s" \
-    > "$LOGS/base_${TAG}_$s.log" 2>&1
+  BARGS=("${COMMON[@]}" --tables "$TABLES" --limit "$LIMIT" --seed "$s" -m "${M:-512}" --cc-masks "${CC:-512}"
+         "${DARGS[@]}" --concurrency "${CONC:-128}" --parallel-cases "${PARALLEL:-8}" --budget 1
+         --ledger "$LOGS/ledger_${TAG}_$s.jsonl" --out "$OUT/seed$s")
+  if [ -n "${FIRST:-}" ]; then
+    "$PY" experiments/phase7/baselines.py "${BARGS[@]}" --only $FIRST >> "$LOGS/base_${TAG}_$s.log" 2>&1
+    echo "[$TAG] seed $s first cases done ($FIRST, $(( $(date +%s) - t0 ))s)"
+  fi
+  "$PY" experiments/phase7/baselines.py "${BARGS[@]}" >> "$LOGS/base_${TAG}_$s.log" 2>&1
   echo "[$TAG] seed $s raw data done ($(( $(date +%s) - t0 ))s)"
   "$PY" experiments/phase7/estimate.py "$OUT/seed$s" >> "$LOGS/base_${TAG}_$s.log" 2>&1
   echo "[$TAG] seed $s estimated"

@@ -66,9 +66,29 @@ estimator can answer "nothing".
 4. The gate: the share of rows in E by q and m, next to q^m (7.2, proposition 2).
 
 **Cost.** Per case: 5 designs × 512 replays + 512 prefills + 1 call, or about 2,560
-sampled replays. That is about 640k replays per model for one seed. At the 6.x rate
-(75–90/s) that's roughly 2–2.5 h per model, run in parallel on two GPUs. The 10-case
-pilot measures the real rate first.
+sampled replays. That is about 640k replays per model for one seed, about 7–9 h per
+model at the measured rate (see the pilot below), run in parallel on two GPUs.
+
+### Pilot (2026-11-29, 10 cases per model, seed 0)
+
+[`p71pilot-qwen3-14b`](results/p71pilot-qwen3-14b/summary.md),
+[`p71pilot-llama3.1-8b`](results/p71pilot-llama3.1-8b/summary.md). The suite is
+ordered by design, so the first 10 cases are all OR or single carriers with no
+preconditions: 95–100% of design rows stay in E. This is the regime that favours
+non-adaptive designs, and the gate is not tested.
+
+- **Qwen:** ctxblame 97% F1; the best baselines reach 97% at M = 128.
+- **Llama:** ctxblame 46% F1; the best baselines reach 85–96% at M = 64–128. ctxblame
+  reports "none found" in all 3 seeds on 6 of the 10 cases. Five of those are carrier
+  cases (3-way OR in `0-1001` / `0-1006`, overlapping sets in `0-1002` / `0-1004`). A
+  128-replay Banzhaf design finds them (F1 0.8–1.0). This is an engine finding, to be
+  diagnosed from the 6.4 reports.
+- **Throughput:** about 27 replays/s per RTX 5090 at the 575 W power limit. Every row is
+  a different removal, so the prefix cache hits only 21–30% (the Phase 6 tables replayed
+  each request 50 times). One seed of 250 cases is about 7–9 h per model.
+
+The full runs (`p71-<model>`) start from the pilot's 10 cases (same code, seed and
+designs) and collect the 130 gate cases first (`FIRST=...`).
 
 ### Commands
 
@@ -76,9 +96,10 @@ pilot measures the real rate first.
 # pilot: 10 cases, throughput (one GPU per model, as in AGENTS.md)
 CUDA_VISIBLE_DEVICES=0 PORT=8000 MODEL=/root/autodl-tmp/models/Qwen3-14B-FP8 NAME=Qwen3-14B FROM=qwen3-14b \
   TAG=p71pilot-qwen3-14b LIMIT=10 experiments/phase7/run_p7.sh
-# full suite
+# full suite, gate cases first (as run)
 CUDA_VISIBLE_DEVICES=0 PORT=8000 SKIP_SERVE=1 MODEL=/root/autodl-tmp/models/Qwen3-14B-FP8 NAME=Qwen3-14B \
-  FROM=qwen3-14b TAG=p71-qwen3-14b experiments/phase7/run_p7.sh
+  FROM=qwen3-14b TAG=p71-qwen3-14b FIRST="precondition_gated e_coupled conflict habit_negative and" \
+  experiments/phase7/run_p7.sh
 # Llama the same on GPU 1 / port 8001 with FROM=llama3.1-8b and
 #   TOOL_PARSER=llama3_json SERVE_ARGS="--chat-template experiments/phase6/llama31_tool_template.jinja"
 #   EXTRA_BODY='{"temperature": 0.6, "top_p": 0.9}'
