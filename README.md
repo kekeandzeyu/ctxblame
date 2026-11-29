@@ -230,11 +230,23 @@ Phase 3 attribution benchmark at **$0 API cost**.
   ```sh
   uv run python experiments/phase3/benchmark.py --dry-run   # offline check ($0)
   ```
+- **Phase 6** ([experiments/phase6](experiments/phase6/README.md)): truth
+  independent of any method. Every removal of a case's planted elements is replayed
+  50 times (250 cases × 2 models, no case dropped).
+- **Phase 7** ([experiments/phase7](experiments/phase7/README.md)): steelmanned
+  baselines at matched replay budgets. **A random-removal design with a standard
+  estimator beats ctxblame's adaptive search**: Lasso at 256 replays scores 95% / 89%
+  F1 (Qwen3-14B / Llama-3.1-8B) against ctxblame's 85% / 70% at 320–370 replays.
+  ctxblame's edge on negatives turned out to be its 10-replay decision check, which
+  any method can use (7.1b).
+- **AgentBlame-Bench v1** ([bench/](bench/README.md)): the Phase 6 cases, truth
+  and reference results as a release, with a standard-library scorer, a datasheet
+  and Croissant metadata. [Leaderboard](bench/LEADERBOARD.md).
 
 ## Related Work & Limitations
 
 ### How `ctxblame` differs from prior work
-- **Logprob-based context attribution ([ContextCite](https://arxiv.org/abs/2409.00729)):** Fits a sparse linear surrogate over random context ablations using token log-probabilities. That works well for single-turn text generation on open-logprob endpoints, whereas `ctxblame` targets **discrete black-box tool decisions** (`/v1/messages` and closed thinking models expose no input/output logprobs), handles **redundant `OR`-carriers** (where single-chunk leave-one-out effects are ~0 because `AGENTS.md`, tool schemas, and earlier turns back each other up), and separates **workflow preconditions from choice carriers** (`--given`). In our benchmark ContextCite does find redundant carriers (its random ablations remove backups together), but it blames workflow preconditions as causes, never answers "nothing in the context", and drops to 29% F1 on real agent traces (ctxblame: 92%).
+- **Logprob-based context attribution ([ContextCite](https://arxiv.org/abs/2409.00729)):** Fits a sparse linear surrogate over random context ablations using token log-probabilities. That works well for single-turn text generation on open-logprob endpoints, whereas `ctxblame` targets **discrete black-box tool decisions** (`/v1/messages` and closed thinking models expose no input/output logprobs), handles **redundant `OR`-carriers** (where single-chunk leave-one-out effects are ~0 because `AGENTS.md`, tool schemas, and earlier turns back each other up), and separates **workflow preconditions from choice carriers** (`--given`). In the Phase 3 benchmark a simple ContextCite (whole tool call scored, fixed selection threshold) blamed workflow preconditions as causes, never answered "nothing in the context", and dropped to 29% F1 on real agent traces (ctxblame: 92%). Steelmanned in Phase 7 (contrastive scoring given the action, a permutation null, ctxblame's decision check), it reaches 86–90% F1 at 256 prefills on AgentBlame-Bench, above ctxblame's 70–85%, and separates preconditions better; random-removal designs with a Lasso or Banzhaf estimator do better still.
 - **Trajectory-level auditing (Counterfactual Trace Auditing, LangSmith / Braintrust playgrounds):** Whole-run audits re-execute entire multi-step sessions with or without a skill, while UI playgrounds rely on manual prompt editing. `ctxblame` automates exact **single-step request blame** with statistical stopping rules and KV-cache-aware search.
 
 ### Scope & practical limits
@@ -248,7 +260,8 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the audit, the theory plan and the ex
 
 - **Phase 5, engine correctness:** split `<system-reminder>` blocks inside user turns into removable chunks, keep searching past diffuse preconditions, audit every reported cause on fresh replays (intersection-union + Holm), pin Anthropic `cache_control` breakpoints.
 - **Phase 6, ground truth independent of the method:** exhaustive $2^m$ removal tables per case (no oracle dropping), neutral probe lines, matched `tool_choice` interventions for rules that both trigger and steer the action. *Done:* 250 cases × 2 models. ctxblame scores 95% / 85% F1 on the cases `v0.2`'s oracle kept and 71% / 44% on the ones it dropped (Qwen3-14B / Llama-3.1-8B). With the action forced (6.4, v0.2.2), F1 on rules that trigger and steer rises from 53% to 62% (Qwen) and from 46% to 56% (Llama).
-- **Phase 7, steelmanned baselines and theory:** contrastive ContextCite, black-box group testing over keep-probabilities, full-context self-explanation; a group-testing formulation with the precondition gate as the separating structure.
+- **Phase 7, steelmanned baselines:** *done.* Non-adaptive random-removal designs beat the adaptive search at matched budgets (see Experiments). The `v0.3` engine (7.3) keeps the replay infrastructure and certification and replaces the search with a random design and an estimator.
+- **Phase 9, AgentBlame-Bench:** the paper's contribution is the benchmark (Datasets & Benchmarks track): v1 release in [bench/](bench/README.md), then more models, real steps with measured truth, and one approved closed-API subset.
 - **Phase 8, external validity:** `ctxblame wrap` (*done*), wire-captured steps from real harnesses on SWE-bench, `ctxblame verify` fix study, one approved closed-API run. `ctxblame import` (best effort, marked reconstructed) follows in `v0.3`.
 
 ## Tests
