@@ -1,7 +1,9 @@
 # Phase 7 — Steelmanned baselines
 
-Status: **7.1 code ready, offline-tested; the GPU run is pending.** The plan and the
-gate are in [docs/ROADMAP.md](../../docs/ROADMAP.md#phase-7--steelmanned-baselines-and-theory-0).
+Status: **7.1 done (2026-11-29), one baseline seed per model.** A tuned non-adaptive
+design matches or beats ctxblame at the same replay budget; see
+[the full run](#full-run-2026-11-29-250-cases-per-model-seed-0). The plan and the gate
+are in [docs/ROADMAP.md](../../docs/ROADMAP.md#phase-7--steelmanned-baselines-and-theory-0).
 
 ## 7.1 Baselines at matched replay budgets
 
@@ -89,6 +91,61 @@ non-adaptive designs, and the gate is not tested.
 
 The full runs (`p71-<model>`) start from the pilot's 10 cases (same code, seed and
 designs) and collect the 130 gate cases first (`FIRST=...`).
+
+### Full run (2026-11-29, 250 cases per model, seed 0)
+
+[`p71-qwen3-14b`](results/p71-qwen3-14b/summary.md),
+[`p71-llama3.1-8b`](results/p71-llama3.1-8b/summary.md). ctxblame is the 6.4 run
+(`p64c-<model>`, 3 seeds) on the same truth and scorer. The best baseline at each
+budget is chosen on these same cases, which favours the baselines.
+
+**F1 over all cases, ctxblame against the best baseline at each budget** (paired over
+cases with a planted cause, 95% bootstrap interval):
+
+| | ctxblame | M = 64 | M = 128 | M = 256 | M = 512 |
+|---|---:|---:|---:|---:|---:|
+| Qwen3-14B (211 cases) | 83% (319 replays) | 87% (−3.6 [−8.2, +1.1]) | 93% (−9.1 [−13.6, −4.8]) | 95% (−11.7 [−15.7, −7.5]) | 96% (−12.2 [−16.4, −7.9]) |
+| Llama-3.1-8B (209 cases) | 66% (370 replays) | 74% (−8.3 [−13.7, −3.0]) | 86% (−20.2 [−25.2, −15.1]) | 90% (−24.3 [−29.4, −19.1]) | 90% (−25.0 [−30.2, −19.8]) |
+
+The best baseline is the forced design `fq0.5` at every budget: Banzhaf at 64–128
+(gt for Llama at 128), Lasso at 256–512.
+
+- **Choice carriers.** On the oracle-valid cases ctxblame ties at M = 128 on Qwen
+  (93% vs 94%) and wins only at M = 64 (+5.2 pp [+1.7, +8.6]). On Llama it loses from
+  M = 128 on (−6 to −10 pp). The gap is on the oracle-dropped cases (−27 pp Qwen,
+  −42 pp Llama at M = 256), `e_coupled` (−28 pp both) and OR backups (−21 / −29 pp).
+  The roadmap's decisive comparison comes out against the adaptive search.
+- **Preconditions.** The forced design cannot see them (0% separated). Spending half
+  the rows on `q0.5` fixes that: `fq0.5+q0.5` and ContextCite separate 72–88% (Qwen)
+  and 84–90% (Llama) at M = 256–512, against ctxblame's 54% / 70%. The gate handling
+  is not an advantage either.
+- **Where ctxblame wins.** It answers "nothing" on 80% (Qwen) / 95% (Llama) of the
+  negatives. The best baselines manage 33–62% from M = 128 on, ContextCite 27–46%, and
+  self-explanation 44% / 11%. It also blames table-neutral probes in only 1–2% of
+  rows, as Lasso does (0–4%); Banzhaf and gt blame them in 8–15%. The permutation null
+  holds the family-wise error per case, but not against causes the tables do not
+  plant, which ctxblame's confirmation stage rejects.
+- **ContextCite** (prefill log-probabilities, no sampling) reaches 87–90% F1 at
+  M = 256–512, the best precondition separation, and the worst negatives.
+- **Self-explanation** with the full context: 77% / 69% F1 for one call.
+- **The gate (7.2, proposition 2).** With one necessary precondition, rows in E follow
+  q^m at q = 0.75 and 0.9 (0.75 and 0.88; 0.77 and 0.88). At small q they stay in E
+  more often than q^m says (q = 0.25: 0.52 Qwen, 0.69 Llama, against 0.25), because
+  removing a "necessary" precondition lowers P(E) without zeroing it. The waste the
+  proposition predicts is real but smaller, and the forced design avoids it entirely.
+
+**What this means for v0.3.** The search costs accuracy: a forced random design with
+a Lasso ranking finds more of the planted causes with fewer replays. What ctxblame
+adds is the certification: a calibrated "nothing" and few false causes. The candidate
+for v0.3 is the hybrid: a forced design (about 128 rows) plus `q0.5` rows for
+preconditions, ranked by Lasso, then ctxblame's confirmation and audit on fresh draws
+(see the roadmap).
+
+**Run notes.** Raw collection took 8.8 h (Qwen) and 9.9 h (Llama), one RTX 5090 each.
+The first estimate run thrashed: both models estimated at once, and every one of about
+420 workers started its own BLAS thread pool (8k threads on 208 cores). It was stopped
+after 90 minutes. `estimate.py` now pins BLAS to one thread per worker, and the rerun
+took about a minute per model on the same data.
 
 ### Commands
 

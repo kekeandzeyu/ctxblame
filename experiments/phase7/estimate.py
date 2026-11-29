@@ -34,13 +34,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import zlib
 from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
 from pathlib import Path
 
-import numpy as np
+# One BLAS thread per worker: the pool already uses every core. Unset, each of the
+# ~200 workers on a 208-core box started its own BLAS pool, and two concurrent runs
+# (8k threads) took over 90 minutes for a 6-minute job.
+for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")
+
+import numpy as np  # noqa: E402
 
 BUDGETS = (64, 128, 256, 512)
 ESTIMATORS = ("banzhaf", "lasso", "gt")
