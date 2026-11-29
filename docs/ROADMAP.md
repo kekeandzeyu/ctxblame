@@ -247,9 +247,19 @@ with `v0.2`.
     about 320–370 replays (−12 / −24 pp, CI excluding 0). On oracle-valid cases it
     ties on Qwen and wins by 10 pp on Llama. The gate is no advantage either: half the
     rows at $q = 1/2$ separate preconditions in 72–90% of cases, against ctxblame's
-    54% / 70%. ctxblame keeps the certification: 80% / 95% of negatives answered
-    "nothing", against 33–62% for the best baselines.
-    - Next: 7.3 below, the v0.3 candidate.
+    54% / 70%. ctxblame answered "nothing" on 80% / 95% of negatives, against
+    33–62% for the best baselines.
+    - **7.1b (offline, $0): that edge is ctxblame's 10-replay decision check, not
+      the search.** Most of the failed negatives are failed plants: the model does
+      not take A in the full context, so there is nothing to explain. On the real
+      negatives (`habit_negative`) the baselines are about as good as ctxblame
+      already. Given the same check on the base rows they already spend, the
+      baselines answer "nothing" on 100% / 92–97% of negatives and still lead on F1 by
+      9–11 / 15–18 pp. Neither an effect-size floor nor a non-adaptive confirmation
+      on near-full-context rows does as well.
+    - What ctxblame keeps is unmeasured by the benchmark: each cause is a tested
+      removal set with an audited error rate.
+    - Next: 7.3 below.
   - As built:
     - Budgets: $M = 512$ added, since ctxblame's median spend on the suite is about
       295 replays.
@@ -280,15 +290,19 @@ with `v0.2`.
   preconditions, rank units by Lasso, and run ctxblame's existing confirmation and
   audit on fresh draws over the top candidates. The ranking step can be tuned
   offline on the 7.1 raw data ($0); the confirmation needs fresh replays (one GPU run).
-  **Gate:** F1 within 2 pp of the best 7.1 baseline and negatives within 5 pp of
-  ctxblame's, at $M \le 256$ plus the audit replays.
+  After 7.1b this is an engineering step (a better v0.3 tool), not a research
+  separation: the opponent is the baseline with the decision check.
+  **Gate:** F1 within 2 pp of the best checked baseline at the same $M \le 256$, with
+  every reported cause certified, and negatives no worse than the checked baseline's.
 
 **Gate:** baseline table on Phase 6 suite; propositions written with proofs and
 matched by the measured curves. **Venue decision here:** if the gate separation
 holds against tuned group testing → main track (method + theory); otherwise →
 NeurIPS Datasets & Benchmarks with `AgentBlame-Bench` as the contribution.
-*After 7.1 the separation does not hold for the v0.2 search; the main-track route
-now depends on 7.3.*
+*After 7.1 and 7.1b the separation does not hold: a checked non-adaptive design
+matches or beats the v0.2 search on every measured axis. The default route is now
+Datasets & Benchmarks, unless certification can be shown to matter (e.g. false
+causes on wild traces, Phase 8) in a way the benchmark does not yet measure.*
 
 ### Phase 8 — External validity: wild traces and one closed API
 

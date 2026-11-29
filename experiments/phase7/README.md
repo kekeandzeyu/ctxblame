@@ -2,7 +2,9 @@
 
 Status: **7.1 done (2026-11-29), one baseline seed per model.** A tuned non-adaptive
 design matches or beats ctxblame at the same replay budget; see
-[the full run](#full-run-2026-11-29-250-cases-per-model-seed-0). The plan and the gate
+[the full run](#full-run-2026-11-29-250-cases-per-model-seed-0). ctxblame's apparent
+edge on negatives is its decision check, which the baselines can use for free; see
+[7.1b](#71b-the-negatives-offline-0). The plan and the gate
 are in [docs/ROADMAP.md](../../docs/ROADMAP.md#phase-7--steelmanned-baselines-and-theory-0).
 
 ## 7.1 Baselines at matched replay budgets
@@ -135,11 +137,63 @@ The best baseline is the forced design `fq0.5` at every budget: Banzhaf at 64–
   proposition predicts is real but smaller, and the forced design avoids it entirely.
 
 **What this means for v0.3.** The search costs accuracy: a forced random design with
-a Lasso ranking finds more of the planted causes with fewer replays. What ctxblame
-adds is the certification: a calibrated "nothing" and few false causes. The candidate
-for v0.3 is the hybrid: a forced design (about 128 rows) plus `q0.5` rows for
-preconditions, ranked by Lasso, then ctxblame's confirmation and audit on fresh draws
-(see the roadmap).
+a Lasso ranking finds more of the planted causes with fewer replays. The negatives
+looked like ctxblame's remaining edge; 7.1b below shows they are not.
+
+### 7.1b The negatives (offline, $0)
+
+[`p71b-negatives.md`](results/p71b-negatives.md) (`negatives.py`), and the 7.1
+reports rescored with ctxblame's decision check:
+[`p71b-qwen3-14b`](results/p71b-qwen3-14b/summary.md),
+[`p71b-llama3.1-8b`](results/p71b-llama3.1-8b/summary.md).
+
+**The negative cases are two kinds.**
+- *Real negatives* (13 per model, all `habit_negative`): the model takes A in the
+  full context and no planted line matters. The baselines are about as good as
+  ctxblame. Wrong (a planted element reported as a cause): ctxblame 0 / 0 (Qwen /
+  Llama), Lasso and Banzhaf 0 / 2–3, ContextCite 1 / 0.
+- *Failed plants* (21 Qwen, 23 Llama: `single`, `and`, `conflict` ... designs whose
+  plant did not take): the model does not take A in the full context, so there is
+  no decision to explain. ctxblame is wrong on 6.7 / 1.7, the baselines on 13–19.
+  The elements they report have no effect in the table (median +0.00) but +0.29 in
+  the design rows: some random subcontexts do produce A, and the estimators credit
+  whatever promotes it there.
+
+ctxblame's edge is its decision check (`blame.py`): it replays the full context 10
+times and stops when fewer than half take A. The baselines already spend those
+replays (each design's 10 base rows), so the check is free for them too.
+
+**With the check** (a case that fails it gets "nothing"; 27 / 44 cases fail):
+
+| | negatives correct | F1 all | ctxblame − best baseline, M = 128 | M = 256 |
+|---|---:|---:|---:|---:|
+| Qwen: ctxblame | 80% | 83% | | |
+| Qwen: Banzhaf / gt / Lasso, forced, M = 128–256 | 100% | 91–95% | −8.7 pp [−13.2, −4.4] | −11.3 pp [−15.3, −7.0] |
+| Llama: ctxblame | 95% | 66% | | |
+| Llama: Banzhaf / gt / Lasso, forced, M = 128–256 | 92–97% | 77–84% | −14.6 pp [−19.2, −10.0] | −18.3 pp [−23.1, −13.6] |
+
+ContextCite with the check: negatives 97–100%, F1 76–90%. The baselines now match or
+beat ctxblame on negatives too. Their F1 falls a little on
+Llama, where the check also stops some cases that have planted carriers, as it stops
+ctxblame. Neutral-probe blame is unchanged (Lasso 0–2%, ctxblame 1–2%).
+
+**What did not work** (part B of the report; budget held fixed): an effect-size floor
+on the Banzhaf effect trades F1 for negatives (Lasso, M = 256, floor 0.3: negatives
+62% → 76%, F1 95% → 92% on Qwen). Confirming candidates on unforced q = 0.75 / 0.9
+rows, a non-adaptive stand-in for ctxblame's confirmation at near-full context, gets
+negatives up to 97% but F1 falls to 44–84%, worst on OR (8–77%), because removing
+one backup at near-full context changes nothing.
+
+**Forcing is not the reason either.** The best unforced design beats ctxblame too
+(F1 88% / 78% at M = 128, against 83% / 66%). Forcing E adds 1–7 pp at M ≤ 128 and
+about 1 pp at M = 512.
+
+**Conclusion.** On this suite, a non-adaptive random design with a standard
+estimator and ctxblame's 10-replay decision check matches or beats ctxblame on every
+measured axis: carriers, preconditions, negatives and neutral probes, at 128–256
+replays against ctxblame's 320–370. What ctxblame still has, but the benchmark does
+not measure, is certification: each reported cause is a set whose removal was tested
+and audited on fresh draws, with a stated error rate.
 
 **Run notes.** Raw collection took 8.8 h (Qwen) and 9.9 h (Llama), one RTX 5090 each.
 The first estimate run thrashed: both models estimated at once, and every one of about
