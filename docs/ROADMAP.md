@@ -231,7 +231,7 @@ with `v0.2`.
 
 ### Phase 7 — Steelmanned baselines and theory ($0)
 
-- [ ] **7.1 Baselines at matched replay budgets** ($M \in \{64, 128, 256\}$):
+- [x] **7.1 Baselines at matched replay budgets** ($M \in \{64, 128, 256\}$):
   - *ContextCite-contrastive*: target-span log-likelihood given the tool-call
     prefix (conditional on $E$), with a permutation-null threshold so it can
     answer "nothing".
@@ -240,6 +240,26 @@ with `v0.2`.
     decisive comparison: if a tuned non-adaptive design matches ctxblame on
     choice carriers, the contribution is the gate handling, not the search.
   - *Self-explain-full*: no 320-char truncation, $(A, E)$ stated in the prompt.
+  - *Done (2026-11-29), 250 cases × 2 models, one baseline seed*
+    ([experiments/phase7](../experiments/phase7/README.md#full-run-2026-11-29-250-cases-per-model-seed-0)).
+    **The decisive comparison goes against the search.** The forced design with Lasso
+    at $M = 256$ scores 95% / 90% F1 (Qwen / Llama) against ctxblame's 83% / 66% at
+    about 320–370 replays (−12 / −24 pp, CI excluding 0). On oracle-valid cases it
+    ties on Qwen and wins by 10 pp on Llama. The gate is no advantage either: half the
+    rows at $q = 1/2$ separate preconditions in 72–90% of cases, against ctxblame's
+    54% / 70%. ctxblame keeps the certification: 80% / 95% of negatives answered
+    "nothing", against 33–62% for the best baselines.
+    - Next: 7.3 below, the v0.3 candidate.
+  - As built:
+    - Budgets: $M = 512$ added, since ctxblame's median spend on the suite is about
+      295 replays.
+    - Keep-probabilities: $q \in \{1/4, 1/2, 3/4, 0.9\}$, which covers $1/k$ read
+      either as a keep or as a removal probability.
+    - A forced design (`fq0.5`, $E$ forced by `tool_choice`) as the strongest
+      non-adaptive opponent.
+    - Units: lines plus whole tool-call pairs, as ctxblame.
+    - Every estimator uses a max-statistic permutation null, so each can answer
+      "nothing".
 - [ ] **7.2 Theory section:**
   1. Noisy group-testing formulation and the $\Omega(k \log(d/k))$ lower bound;
      delta debugging / binary splitting meets it adaptively.
@@ -251,10 +271,24 @@ with `v0.2`.
      (from Phase 6 tables) as a measurable "noisy model" property that predicts
      when monotone search assumptions break.
 
+  7.1 measured proposition 2: with $m = 1$ the share of rows in $E$ follows $q^m$ at
+  $q \ge 3/4$. At $q = 1/4$ it is 0.52–0.69, not 0.25, because a "necessary"
+  precondition lowers $P(E)$ without zeroing it. The proposition needs a
+  $P(E \mid \text{precondition removed}) > 0$ term.
+- [ ] **7.3 Hybrid: random design → certification** (from 7.1). Replace the
+  adaptive search with a forced Bernoulli($1/2$) design plus $q = 1/2$ rows for
+  preconditions, rank units by Lasso, and run ctxblame's existing confirmation and
+  audit on fresh draws over the top candidates. The ranking step can be tuned
+  offline on the 7.1 raw data ($0); the confirmation needs fresh replays (one GPU run).
+  **Gate:** F1 within 2 pp of the best 7.1 baseline and negatives within 5 pp of
+  ctxblame's, at $M \le 256$ plus the audit replays.
+
 **Gate:** baseline table on Phase 6 suite; propositions written with proofs and
 matched by the measured curves. **Venue decision here:** if the gate separation
 holds against tuned group testing → main track (method + theory); otherwise →
 NeurIPS Datasets & Benchmarks with `AgentBlame-Bench` as the contribution.
+*After 7.1 the separation does not hold for the v0.2 search; the main-track route
+now depends on 7.3.*
 
 ### Phase 8 — External validity: wild traces and one closed API
 
