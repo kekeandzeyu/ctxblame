@@ -215,3 +215,17 @@ def test_decision_check_matches_ctxblame_stop_rule():
     assert not decision_ok(raw([(True, False, False)] * 10))                           # never acts
     assert decision_ok(raw([(True, True, True)] * 6 + [(False, False, False)] * 4))    # failed replays ignored
     assert not decision_ok(raw([(False, False, False)] * 10))                          # nothing ok
+
+
+def test_hybrid_ranking_helpers():
+    """7.3 offline: an element counts once, at its first unit; recall@k over truth elements."""
+    from hybrid import element_order, rank, recall_at
+    order = np.array([3, 0, 1, 2, 4])
+    els = ["c1", "c1", None, "c2", "p1"]  # units 0, 1 are c1; unit 3 is c2
+    ranked = element_order(order, els)
+    assert ranked == ["c2", "c1", None, "p1"]
+    assert recall_at(ranked, {"c1", "c2"}, 1) == 0.5 and recall_at(ranked, {"c1", "c2"}, 2) == 1.0
+    assert recall_at(ranked, set(), 2) is None
+    X = np.array([[1, 0], [0, 1], [1, 1], [0, 0]] * 5, dtype=float)
+    y = X[:, 1].copy()  # removing unit 1 is what hurts
+    assert list(rank("banzhaf", X, y))[0] == 1 and list(rank("lasso", X, y))[0] == 1
