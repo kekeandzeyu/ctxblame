@@ -198,6 +198,36 @@ replays against ctxblame's 320–370. What ctxblame still has, but the benchmark
 not measure, is certification: each reported cause is a set whose removal was tested
 and audited on fresh draws, with a stated error rate.
 
+### 7.3, offline part: ranking for certification ($0)
+
+[`p73-ranking.md`](results/p73-ranking.md) (`hybrid.py`), on the release truth
+(`no_decision` cases left out). The v0.3 plan is that a random design ranks the
+units and ctxblame's confirmation and audit certify sets among the top k. Here,
+the share of each case's true carriers with a unit among the top k units (of about
+34), with Lasso:
+
+| design rows (choice) | model | k = 2 | k = 4 | k = 6 | k = 8 |
+|---|---|---:|---:|---:|---:|
+| 64 forced | Qwen | 88% | 95% | 97% | 97% |
+| 128 forced | Qwen | 91% | 98% | 98% | 99% |
+| 64 forced | Llama | 78% | 88% | 92% | 93% |
+| 128 forced | Llama | 84% | 93% | 96% | 97% |
+
+- `single` and `precondition_gated` carriers are top-ranked at k = 1–3; OR backups
+  need k = 3–4; `mixed` and `e_coupled` on Llama need k = 8–12 (81–87% at k = 8).
+- Preconditions, ranked on 64 unforced q = 1/2 rows: 89–90% within the top 6
+  (Lasso; Banzhaf is a little better on Llama at small k).
+- Banzhaf ranks about as well as Lasso.
+
+**Budget estimate.** ctxblame's own logs (6.4 run): 30 search tests per report at
+9–11 replays each, and an audit of 21–29 fresh replays per finding. Certifying
+about 6 candidates should take 10–15 tests (about 100–150 replays) plus about 25
+audit replays. With 64 forced and 64 unforced ranking rows and the 10-replay
+decision check, that is about 265–315 replays per case, against ctxblame's 320–370
+today, starting from candidates that contain 92–97% of the true carriers. Whether
+the certification keeps them (OR members, `e_coupled`) is what the GPU run has to
+show.
+
 **Run notes.** Raw collection took 8.8 h (Qwen) and 9.9 h (Llama), one RTX 5090 each.
 The first estimate run thrashed: both models estimated at once, and every one of about
 420 workers started its own BLAS thread pool (8k threads on 208 cores). It was stopped

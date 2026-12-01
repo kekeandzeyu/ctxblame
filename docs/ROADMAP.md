@@ -294,6 +294,14 @@ with `v0.2`.
   separation: the opponent is the baseline with the decision check.
   **Gate:** F1 within 2 pp of the best checked baseline at the same $M \le 256$, with
   every reported cause certified, and negatives no worse than the checked baseline's.
+  *Offline part done* ([p73-ranking](../experiments/phase7/README.md#73-offline-part-ranking-for-certification-0)):
+  64–128 forced rows put 92–98% of the true carriers in the top 6 of ~34 units,
+  and 64 unforced rows 89–90% of the preconditions. Estimated total with
+  certification: about 265–315 replays per case. The gate above sets $M \le 256$,
+  which a certified hybrid cannot meet; make it "at most ctxblame's current spend"
+  and compare with the checked baselines at the same total. Next: the engine
+  change (`--design random`: ranking rows, then the existing confirmation and audit
+  over the top k), offline-tested, then one GPU run.
 
 **Gate:** baseline table on Phase 6 suite; propositions written with proofs and
 matched by the measured curves. **Venue decision here:** if the gate separation
