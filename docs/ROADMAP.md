@@ -372,11 +372,21 @@ cut to an analysis section: the group-testing framing and the measured gate curv
   - `DATASHEET.md` (Gebru et al.) and Croissant metadata (`croissant.json`), as the
     D&B track requires. Data license: a decision for the user (Llama 3.1 terms
     apply to its outputs).
-- [ ] **9.3 Truth reliability** ($0, from the stored cells): label stability under
+- [x] **9.3 Truth reliability** ($0, from the stored cells): label stability under
   a parametric bootstrap of every cell, N = 25 vs N = 50 subsampling, ambiguous
   cells per regime, and agreement between the two models' labels per case.
+  *Done* ([experiments/phase9](../experiments/phase9/README.md)):
+  - Labels agree with resampled truths on 94% (Qwen) / 84% (Llama) of draws, and
+    85% / 64% of cases are stable in ≥ 90% of draws. `probe_interaction`,
+    `non_monotone`, `mixed` and `e_coupled` are the fragile regimes.
+  - Truth noise moves reference F1 by 1–3 points; the 7.1 gaps hold.
+  - N = 25 costs 1–4 points of label agreement and nothing in the scores, so 9.4
+    tables use N = 25 (half the cost).
+  - The two models' labels agree on 54% of the cases both decide: truth is per model.
+  - Release v1.1 adds a per-case `stability` field and stable-subset scores.
 - [ ] **9.4 Breadth** (GPU, one VM session): 2–3 more open models from other
-  families or sizes that fit one 32 GB GPU. Per model: tables (~1 h), ctxblame
+  families or sizes that fit one 32 GB GPU. Per model: tables (~1 h at N = 50,
+  ~30 min at N = 25, which 9.3 shows is enough), ctxblame
   3 seeds (~1.2 h), checked baselines at the best designs only (`fq0.5`, `q0.5`;
   ~2 h).
 - [ ] **9.5 Real steps with measured truth** (GPU): from 8.2's wild steps, choose
