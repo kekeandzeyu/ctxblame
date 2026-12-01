@@ -429,7 +429,8 @@ def dry_run(cases: list[BenchCase]) -> int:
 
 
 async def main_async(args) -> int:
-    cases = [c for c in all_cases(args.suite, args.gen_n, args.gen_seed) if not args.only or any(o in c.name or o in c.category for o in args.only)]
+    cases = [c for c in all_cases(args.suite, args.gen_n, args.gen_seed, args.wild_steps)
+             if not args.only or any(o in c.name or o in c.category for o in args.only)]
     if args.valid_from:
         valid = set(json.loads(args.valid_from.read_text())["valid"])
         dropped = [c.name for c in cases if c.name not in valid]
@@ -540,7 +541,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=0, help="seed for random controls and contextcite masks")
     ap.add_argument("--cc-ablations", type=int, default=64, help="random ablations for the contextcite baseline")
     ap.add_argument("--only", nargs="*", help="filter cases by substring match on name or category")
-    ap.add_argument("--suite", choices=("core", "gen", "gen-open", "gen-long", "real", "phase6", "all"),
+    ap.add_argument("--wild-steps", type=Path, default=None, help="--suite wild: steps.json from experiments/phase8")
+    ap.add_argument("--suite", choices=("core", "gen", "gen-open", "gen-long", "real", "phase6", "wild", "all"),
                     default="core",
                     help="core = 12 hand-written cases, gen = generated cases (gen_cases.py), all = both")
     ap.add_argument("--gen-n", type=int, default=64, help="number of generated cases")

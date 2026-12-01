@@ -49,6 +49,8 @@ def carrier_chunks(chunks: list[Chunk], spec: str) -> list[Chunk]:
     if spec.startswith("pair:"):
         return [c for c in chunks if c.id == spec]
     flat = [k for c in chunks for k in (c.children or [])] + list(chunks)
+    if spec.startswith("id:"):  # an exact unit id (9.5 candidate elements built from reported units)
+        return [c for c in flat if c.id == spec[3:]][:1]
     hits = [c for c in flat if is_carrier({"id": c.id, "text": c.text}, [spec])]
     if not hits:
         return []

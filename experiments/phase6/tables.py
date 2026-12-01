@@ -171,8 +171,18 @@ def _fname(name: str) -> str:
     return name.replace("/", "__") + ".json"
 
 
+def suite_cases(args) -> list[TableCase]:
+    """The Phase 6 suite, or (9.5) the wild steps of ``--wild-steps`` with the candidate
+    elements of ``--wild-elements``."""
+    if args.wild_steps:
+        sys.path.insert(0, str(HERE.parent / "phase8"))
+        from wild import wild_table_cases
+        return wild_table_cases(args.wild_steps, args.wild_elements)
+    return phase6_cases(args.cases, args.seed)
+
+
 async def main_async(args) -> int:
-    cases = phase6_cases(args.cases, args.seed)
+    cases = suite_cases(args)
     if args.only:
         cases = [c for c in cases if any(o in c.name or o == c.design for o in args.only)]
     if args.limit:
@@ -181,7 +191,8 @@ async def main_async(args) -> int:
     if args.forced:  # forced cells next to finished tables, in a new results dir
         bases = {c.name: json.loads((args.base_tables / _fname(c.name)).read_text()) for c in cases
                  if (args.base_tables / _fname(c.name)).exists()}
-        cases = [c for c in cases if c.name in bases and (args.forced_all or needs_forcing(bases[c.name]))]
+        cases = [c for c in cases if c.name in bases and c.meta.get("tool_level", True)  # 6.4: tool-level E only
+                 and (args.forced_all or needs_forcing(bases[c.name]))]
     out = args.out / ("forced" if args.forced else "tables")
     out.mkdir(parents=True, exist_ok=True)
     todo = [c for c in cases if not (out / _fname(c.name)).exists()]
@@ -241,7 +252,11 @@ def main(argv=None) -> int:
                          "--base-tables whose truth has a precondition set; writes <out>/forced/")
     ap.add_argument("--base-tables", type=Path, default=None, help="--forced: the finished tables/ dir")
     ap.add_argument("--forced-all", action="store_true", help="--forced: every tabled case, not only gated ones")
+    ap.add_argument("--wild-steps", type=Path, default=None, help="9.5: steps.json of the curated wild steps")
+    ap.add_argument("--wild-elements", type=Path, default=None, help="9.5: elements.json (candidates95.py)")
     a = ap.parse_args(argv)
+    if a.wild_steps and not a.wild_elements:
+        ap.error("--wild-steps needs --wild-elements (the candidate elements to table)")
     if a.forced and a.base_tables is None:
         ap.error("--forced needs --base-tables")
     return asyncio.run(main_async(a))

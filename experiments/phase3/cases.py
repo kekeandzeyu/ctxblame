@@ -399,9 +399,11 @@ def core_cases() -> list[BenchCase]:
 SUITES = ("core", "gen", "gen-open", "gen-long", "real", "all")
 
 
-def all_cases(suite: str = "core", gen_n: int = 64, gen_seed: int = 0) -> list[BenchCase]:
+def all_cases(suite: str = "core", gen_n: int = 64, gen_seed: int = 0,
+              wild_steps: Path | None = None) -> list[BenchCase]:
     """``core`` = the 12 hand-written cases, ``gen`` = generated cases (direct
-    style), ``gen-open`` = generated cases (open style), ``all`` = core + gen."""
+    style), ``gen-open`` = generated cases (open style), ``all`` = core + gen,
+    ``wild`` = the curated wild steps of ``wild_steps`` (8.2, experiments/phase8)."""
     out = []
     if suite in ("core", "all"):
         out += core_cases()
@@ -417,4 +419,10 @@ def all_cases(suite: str = "core", gen_n: int = 64, gen_seed: int = 0) -> list[B
         sys.path.insert(0, str(REPO / "experiments" / "phase4"))
         from real_cases import real_cases
         out += real_cases()
+    if suite == "wild":
+        if wild_steps is None:
+            raise ValueError("--suite wild needs --wild-steps <steps.json>")
+        sys.path.insert(0, str(REPO / "experiments" / "phase8"))
+        from wild import wild_bench_cases
+        out += wild_bench_cases(wild_steps)
     return out
