@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "phase6"))
 
-from truth import Cell, label  # noqa: E402
+from truth import Cell, _minimal, label  # noqa: E402
 
 
 def table(elements, p_e, p_a, n=50):
@@ -55,6 +55,21 @@ def test_negative_and_ambiguous_cells():
     # a removal right at the A threshold is ambiguous, not a carrier
     t = label(["a"], K, table(["a"], lambda s: 0.95, lambda s: 0.45 if s else 0.9))
     assert t.carrier_sets == [] and t.ambiguous == 1
+
+
+def test_minimal_deduplicates_identical_sets_across_unforced_and_forced():
+    assert _minimal([frozenset({"c1"}), frozenset({"c1"})]) == [frozenset({"c1"})]
+    assert _minimal([frozenset({"c1", "c2"}), frozenset({"c1", "c2"}), frozenset({"c1", "c2", "p1"})]) == [
+        frozenset({"c1", "c2"})
+    ]
+    # A single carrier flipping both unforced and forced stays `single`, never `and`
+    els = ["c1", "pre"]
+    k = {"c1": "carrier", "pre": "precondition"}
+    unforced = table(els, lambda s: 0.05 if "pre" in s else 0.95, lambda s: 0.05 if "c1" in s else 0.9)
+    forced = table(els, lambda s: 1.0, lambda s: 0.05 if "c1" in s else 0.9)
+    t = label(els, k, unforced, forced=forced)
+    assert t.carrier_sets == [frozenset({"c1"})]
+    assert "single" in t.regimes and "and" not in t.regimes
 
 
 def test_incomplete_table_is_refused():

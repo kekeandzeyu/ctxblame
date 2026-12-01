@@ -49,8 +49,8 @@
  "@type": "sc:Dataset",
  "conformsTo": "http://mlcommons.org/croissant/1.0",
  "name": "AgentBlame-Bench",
- "description": "Counterfactual attribution for LLM agent decisions: which parts of the context made a coding agent choose a tool call. 250 wire-format agent steps with planted context elements; truth measured by replaying every removal of the planted elements 50 times (no attribution method involved); reference results for ctxblame and steelmanned baselines at matched replay budgets.",
- "version": "1.1.0",
+ "description": "Counterfactual attribution for LLM agent decisions: which parts of the context made a coding agent choose a tool call. 250 wire-format agent steps with planted context elements; truth measured by replaying every removal of the planted elements 50 times (no attribution method involved); reference results for ctxblame and steelmanned baselines at matched replay budgets. License: MIT for code; CC BY 4.0 for prompt templates and annotations; Built with Llama \u2014 integer transition counts (n, k_given, k) measured on Llama-3.1-8B-Instruct are subject to the Llama 3.1 Community License (no model-generated text is distributed).",
+ "version": "1.1.1",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "citeAs": "@misc{agentblamebench2026, title={AgentBlame-Bench: Counterfactual Attribution for LLM Agent Decisions}, author={ctxblame authors}, year={2026}, howpublished={https://github.com/kekeandzeyu/ctxblame}}",
  "url": "https://github.com/kekeandzeyu/ctxblame",
@@ -81,7 +81,7 @@
    "name": "truth-qwen3-14b-file",
    "contentUrl": "data/truth/qwen3-14b.jsonl",
    "encodingFormat": "application/jsonlines",
-   "sha256": "66bbba66b9bc417dfa55a9f9de36bb58dc958f2ec0c01c12cf7694fffac73f26",
+   "sha256": "8cfb537e286060684c2e83155d923d8bcb9d48ead253bbee69901c389707159d",
    "description": "Coalition tables and labels for qwen3-14b."
   },
   {
@@ -90,8 +90,8 @@
    "name": "truth-llama3.1-8b-file",
    "contentUrl": "data/truth/llama3.1-8b.jsonl",
    "encodingFormat": "application/jsonlines",
-   "sha256": "5c7d09214fdc888a9e1a61bd4afe0e9202ee62f57d582b5fa2ef5a5b44702ab5",
-   "description": "Coalition tables and labels for llama3.1-8b."
+   "sha256": "2fae9a3d8007b122788186ed993d4d2c3d4747a67bc00fea9d6b6a364b340d4e",
+   "description": "Coalition tables and labels for llama3.1-8b. Built with Llama: integer transition counts (n, k_given, k) measured on Meta Llama-3.1-8B-Instruct are subject to the Llama 3.1 Community License (no model-generated text is distributed)."
   },
   {
    "@type": "cr:FileSet",

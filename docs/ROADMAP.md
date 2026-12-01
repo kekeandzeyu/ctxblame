@@ -320,23 +320,34 @@ with `v0.2`.
   - Next: 7.4 Boolean bundle partitioning below, then the end-to-end GPU confirmation
     (`run_p73.sh`, 3 seeds × 2 models), making `--design random` the v0.3 default and adding
     it to the leaderboard.
-- [ ] **7.4 Boolean `AND`/`OR` bundle partitioning for `--design random`** ($0 offline +
-  optional ≤ 20 confirmation replays).
-  *Motivation (measured 2026-12-01 on `bench/data/`):* 1D marginal estimators (`Lasso`,
-  `Banzhaf`, and ungrouped `design.py`) output a flat score per unit and cannot distinguish
-  redundant `OR` backups (`[['c1', 'c2']]`) from independent `AND` causes (`[['c1'], ['c2']]`):
+- [x] **7.4 Boolean `AND`/`OR` bundle partitioning for `--design random`** ($0 offline +
+  optional ≤ 20 sparse-subcell confirmation replays).
+  *Motivation (measured 2026-12-01 on deduplicated `bench/data/` v1.1.1):* 1D marginal
+  estimators (`Lasso`, `Banzhaf`, and ungrouped `design.py`) output a flat score per unit
+  and cannot distinguish redundant `OR` backups (`[['c1', 'c2']]`) from independent `AND`
+  causes (`[['c1'], ['c2']]`):
   - Wrapped as a single bundle (`export.py`), `lasso:fq0.5:M256` recovers `OR` sets
-    (`94% / 83%` `Set-Exact` on Qwen / Llama) but collapses on `AND` (`54% / 22%`, and `0%`
-    whenever `len(carrier_sets) >= 2`) and `mixed` (`33% / 7%`), where `ctxblame` scores
-    `86% / 59%` and `53% / 17%`.
-  - Emitted as separate singletons (`design.py`), individual bundles fail to flip `OR`
-    cases (`0%` single-bundle sufficiency).
-  *Plan:* Partition the certified candidate units (`k ≤ 4`) into minimal `AND` vs `OR`
-  bundles using held-out co-removal outcomes (plus at most ≤ 20 direct confirmation replays
-  when held-out subcells are too sparse).
-  **Gate:** `Set-Exact` beats `lasso:fq0.5:M256` on `AND` and `mixed` (≥ 80% on Qwen `AND`)
-  on `sim73.py` / `7.1` replays while staying within 1 pp of `7.3`'s `Element-F1` and
-  preserving `α = 0.05` FWER under the null.
+    (`92% / 84%` `Set-Exact` on Qwen / Llama) but collapses to **`0.0% / 0.0%`** on
+    deduplicated `AND` (`n = 9 / 24`), `mixed` (`n = 25 / 42`), and `multi_set`
+    (`n = 34 / 66`), where `ctxblame v0.2.2` scores `70% / 44%` (`and`), `29% / 13%`
+    (`mixed`), and `40% / 24%` (`multi_set`).
+  - Emitted as separate singletons (`7.3` `design.py`), individual bundles score `0.0%`
+    `Set-Exact` on `OR` cases.
+  *Done (2026-12-01, `src/ctxblame/design.py:partition_bundles` + `run_design`):*
+  Union-preserving minimal-set partitioning over already-certified units `U_cert` (`k ≤ 4`)
+  from held-out subcells (`test_rows`), with parent/child pair collapse and at most `≤ 20`
+  fresh confirmation replays when a singleton subcell has `< 4` held-out rows (`+0.2`
+  replays/case on average). Preserves `Element-F1` (`0.0 pp` delta vs `7.3`) and null
+  FWER (`3.3% ≤ 5.0%` over 1,000 runs at `α = 0.05`).
+  - `sim73.py` (3 seeds × 250 cases): `random` (`fq3+q1`) reaches `83.8% / 64.9%` `Set-Exact`
+    (`89.0% / 75.7%` `Set-F1`), `90.2%` Qwen `or`, `77.8% / 56.9%` `and`, and `31.4% / 28.3%`
+    `multi_set`; `random-forced-only` reaches `86.1% / 69.1%` `Set-Exact`, `92.9%` Qwen `or`,
+    `74.1% / 63.9%` `and`, and `41.2% / 33.3%` `multi_set`.
+  - `7.1` replays (`certify73.py`, seed 0, 0 extra replays): `split:fq3+q1:k4:M256` reaches
+    `86.7% / 75.0%` `Set-F1` (beating both `ctxblame v0.2.2` and `lasso:fq0.5:M256`), `83.5%`
+    Qwen `or`, `44.4% / 68.1%` Qwen `and` (`Set-Exact / Set-F1`), and `97.5% / 96.6%` of the
+    union-preserving oracle `Set-Exact` ceiling of `U_cert` at `M = 256` (`77.2% / 59.9%`
+    overall; `79.1% / 62.5%` for `fq:k4:M256`; `83.5% / 66.1%` at `M = 512`).
 
 **Gate:** baseline table on Phase 6 suite; propositions written with proofs and
 matched by the measured curves. **Venue & thesis decision (revised 2026-12-01):**
@@ -346,11 +357,11 @@ matched by the measured curves. **Venue & thesis decision (revised 2026-12-01):*
      `Element-F1` at lower replay cost because `tool_choice` eliminates forceable
      precondition gates and `ddmin` breaks on the `11%` non-monotone cases (`7.1`–`7.2`).
   2. *Combinatorial structure & statistical certification (Route B):* 1D linear surrogates
-     are blind to Boolean `AND` vs `OR` minimal carrier sets (`54% / 22%` `Set-Exact` on
-     `AND`, `0%` on multi-set cases) and lack finite-sample post-selection error guarantees,
-     while `self_explain_full` hallucinates `1.02 / 0.63` unplanted units per case.
-     `ctxblame v0.3` (`7.3` + `7.4`) unifies randomized design, sample-split Fisher/Holm
-     FWER certification, and Boolean bundle partitioning.
+     are blind to Boolean `AND` vs `OR` minimal carrier sets (`0.0%` `Set-Exact` on all
+     deduplicated `AND`, `mixed`, and `multi_set` cases) and lack finite-sample post-selection
+     error guarantees, while `self_explain_full` hallucinates `1.02 / 0.63` unplanted units
+     per case (`69% / 71%` `Strict-Prec`). `ctxblame v0.3` (`7.3` + `7.4`) unifies randomized
+     design, sample-split Fisher/Holm FWER certification, and Boolean bundle partitioning.
 - **Preprint & venue target:** Post a public **arXiv** preprint first (`cs.AI` / `cs.SE` /
   `cs.CL`), then submit to arXiv-compatible venues without pre-submission preprint freezes:
   **COLM 2027** (primary spring target) and **NeurIPS 2027 Datasets & Benchmarks** (or
@@ -450,21 +461,25 @@ group-testing and non-monotonicity diagnostics (`7.2`), wild steps with measured
     leaderboard has a stable-subset F1 column. Cases, cells, labels and reference
     reports are unchanged. On stable cases, ctxblame minus `lasso:fq0.5:M256` shrinks
     to −5.5 / −10.0 pp.*
-- [ ] **9.3b Dual-level scorer, `unplanted` specificity, and license ($0, offline):**
-  - Upgrade `bench/score.py` and `bench/leaderboard.py` (keeping `Element-F1` identical
-    for backward compatibility with `v1.1` tests) to add:
-    1. **`Set-Exact` and `Fix-Rate`** over `truth["carrier_sets"]` and the stored $2^m$
-       cells so `AND` vs `OR` recovery and single-bundle sufficiency are scored directly;
-    2. **`unplanted members`** (already computed in `score.py`, previously omitted from
-       `LEADERBOARD.md`) plus strict unit precision counting unplanted causes, exposing
-       noisy methods (`self_explain_full`: `1.02` unplanted/case on Qwen vs `0.06–0.09`
-       for `Lasso`/`ctxblame`).
-  - Add HTTP retry logic to `experiments/phase7/baselines.py` (`ContextCite` prefill
-    client) ahead of the GPU session.
-  - Record license in `bench/DATASHEET.md` and `croissant.json`: code `MIT`; benchmark
-    cases/annotations `CC BY 4.0` with a standard Llama 3.1 Community License attribution
-    notice for the Llama-3.1-8B integer transition counts `(n, k_given, k)` (no model
-    text is distributed).
+- [x] **9.3b Dual-level scorer, `v1.1.1` erratum, `unplanted` specificity, and license ($0, offline):**
+  - Erratum release `AgentBlame-Bench v1.1.1`: fixed `_minimal` deduplication across
+    unforced + forced flips in `experiments/phase6/truth.py` (previously duplicated minimal
+    carrier sets caused 15/12 `single` and 17/3 `or` cases to be labelled `and`/`mixed`),
+    recomputed `stability_v1_1_1.json` (`214 / 161` stable cases; overall `Element-F1`
+    unchanged at `85.1% / 70.4%` for `ctxblame` and `95.5% / 88.8%` for `lasso:fq0.5:M256`).
+  - Upgraded `bench/score.py` and `bench/leaderboard.py` (keeping existing `Element-F1`
+    metrics backward-compatible) to add:
+    1. **`Set-F1` and `Set-Exact`** over deduplicated `truth["carrier_sets"]` plus a derived
+       `multi_set` (`and` ∪ `mixed`) regime group so `AND` vs `OR` recovery is scored directly;
+    2. **`unplanted members`** and **`Strict-Prec`** (counting unplanted units as false
+       positives) surfaced in `LEADERBOARD.md`, exposing noisy methods (`self_explain_full`:
+       `1.02 / 0.63` unplanted/case, `69% / 71%` `Strict-Prec` vs `0.09 / 0.02` for `ctxblame`).
+  - Added HTTP retry/backoff logic (with unit tests) to `experiments/phase7/baselines.py`
+    (`ContextCite` prefill client) ahead of the GPU session.
+  - Finalized license in `bench/DATASHEET.md` and `bench/croissant.json`: code `MIT`;
+    benchmark prompt templates/annotations `CC BY 4.0`, plus a standard Llama 3.1 Community
+    License (`Built with Llama`) attribution notice covering the Llama-3.1-8B integer
+    transition counts `(n, k_given, k)` (no model text is distributed).
 - [ ] **9.4 Cross-family breadth** (single GPU session, ~3.5 h on 1× RTX 5090):
   - Re-run only the missing `35` (Qwen) and `55` (Llama) `ContextCite` cases with retries
     (~20 min) so `LEADERBOARD.md` has complete `250/250` coverage.

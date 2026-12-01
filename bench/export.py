@@ -41,8 +41,8 @@ from importlib.metadata import version  # noqa: E402
 P6 = ROOT / "experiments" / "phase6" / "results"
 P7 = ROOT / "experiments" / "phase7" / "results"
 STABLE_MIN = 0.5
-VERSION = "1.1"
-STABILITY = ROOT / "experiments" / "phase9" / "results" / "stability.json"
+VERSION = "1.1.1"
+STABILITY = ROOT / "experiments" / "phase9" / "results" / "stability_v1_1_1.json"
 STABLE_SHARE = 0.9  # a case is "stable" when its labels survive >= 90% of the resampled truths (9.3)
 
 MODELS = {
@@ -206,9 +206,12 @@ def croissant(out: Path, meta: dict) -> dict:
                               field("cases", "cases-file", "format", "sc:Text", "Wire format of the request.")]}]
     for model in meta["models"]:
         fid = f"truth-{model}-file"
+        extra_notice = (" Built with Llama: integer transition counts (n, k_given, k) measured on "
+                        "Meta Llama-3.1-8B-Instruct are subject to the Llama 3.1 Community License "
+                        "(no model-generated text is distributed)." if model == "llama3.1-8b" else "")
         dist.append({"@type": "cr:FileObject", "@id": fid, "name": fid, "contentUrl": f"data/truth/{model}.jsonl",
                      "encodingFormat": "application/jsonlines", "sha256": _sha256(out / "truth" / f"{model}.jsonl"),
-                     "description": f"Coalition tables and labels for {model}."})
+                     "description": f"Coalition tables and labels for {model}.{extra_notice}"})
         rs = f"truth-{model}"
         record_sets.append({"@type": "cr:RecordSet", "@id": rs, "name": rs,
                             "description": f"Measured truth per case for {model}: every removal of the planted "
@@ -235,20 +238,24 @@ def croissant(out: Path, meta: dict) -> dict:
                        "coding agent choose a tool call. 250 wire-format agent steps with planted context "
                        "elements; truth measured by replaying every removal of the planted elements 50 times "
                        "(no attribution method involved); reference results for ctxblame and steelmanned "
-                       "baselines at matched replay budgets.",
-        "version": VERSION + ".0", "license": LICENSE, "citeAs": CITE, "url": "https://github.com/kekeandzeyu/ctxblame",
+                       "baselines at matched replay budgets. License: MIT for code; CC BY 4.0 for prompt "
+                       "templates and annotations; Built with Llama — integer transition counts (n, k_given, k) "
+                       "measured on Llama-3.1-8B-Instruct are subject to the Llama 3.1 Community License "
+                       "(no model-generated text is distributed).",
+        "version": VERSION, "license": LICENSE, "citeAs": CITE, "url": "https://github.com/kekeandzeyu/ctxblame",
         "datePublished": "2026-12-01", "keywords": ["attribution", "LLM agents", "counterfactual", "benchmark"],
         "creator": {"@type": "sc:Organization", "name": "ctxblame authors"},
         "distribution": dist, "recordSet": record_sets,
     }
 
 
-LICENSE = "https://creativecommons.org/licenses/by/4.0/"  # proposed; pending the owner's decision (DATASHEET.md)
+LICENSE = "https://creativecommons.org/licenses/by/4.0/"  # CC BY 4.0 for data; MIT for code; Llama 3.1 notice in description/DATASHEET.md
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=ROOT / "bench" / "data")
+    ap.add_argument("--stability", type=Path, default=STABILITY)
     a = ap.parse_args(argv)
     a.out.mkdir(parents=True, exist_ok=True)
     raws = {}
@@ -256,7 +263,7 @@ def main(argv=None) -> int:
         r = json.loads(p.read_text())
         raws[r["case"]] = {"units": r["units"], "parent": r["parent"]}
     cases = export_cases(a.out, raws)
-    stability = json.loads(STABILITY.read_text())
+    stability = json.loads(a.stability.read_text())
     meta = {
         "name": "AgentBlame-Bench", "version": VERSION, "cases": len(cases),
         "generator": "experiments/phase6/cases6.py phase6_cases(n=250, seed=0)",

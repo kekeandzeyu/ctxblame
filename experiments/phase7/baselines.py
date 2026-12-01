@@ -38,7 +38,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from aiohttp import ClientSession, ClientTimeout
+from aiohttp import ClientError, ClientSession, ClientTimeout
 
 HERE = Path(__file__).parent
 REPO = HERE.parents[1]
@@ -50,7 +50,7 @@ from ctxblame.blame import Chunk, apply_chunks, chunk_request, force_tool_choice
 from ctxblame.formats import ToolCall, extract_decision  # noqa: E402
 from ctxblame.match import Matcher  # noqa: E402
 from ctxblame.pricing import Ledger  # noqa: E402
-from ctxblame.replay import (Replayer, build_headers, estimate_cost, parse_extra_body,  # noqa: E402
+from ctxblame.replay import (RETRY_STATUS, Replayer, build_headers, estimate_cost, parse_extra_body,  # noqa: E402
                              resolve_api_key, sample_decision, with_model_override)
 from ctxblame.trace import matcher_for  # noqa: E402
 
@@ -198,12 +198,47 @@ def _root(base: str) -> str:
     return base[:-3] if base.endswith("/v1") else base
 
 
-async def _post(session: ClientSession, url: str, req: dict) -> dict:
-    async with session.post(url, json=req) as r:
-        j = await r.json()
-        if r.status != 200:
-            raise RuntimeError(f"{url.rsplit('/', 1)[-1]} {r.status}: {str(j)[:300]}")
-        return j
+class _PostRetry(Exception):
+    def __init__(self, msg: str, retry_after: str | None = None) -> None:
+        super().__init__(msg)
+        self.retry_after = retry_after
+
+
+def _retry_delay(attempt: int, retry_after: str | None, backoff_base: float, backoff_cap: float) -> float:
+    if retry_after is not None:
+        try:
+            return max(0.0, float(retry_after))
+        except ValueError:
+            pass
+    if backoff_base <= 0.0:
+        return 0.0
+    return min(backoff_cap, backoff_base * (2 ** attempt) + random.random() * backoff_base)
+
+
+async def _post(session: ClientSession, url: str, req: dict, *, retries: int = 5,
+                backoff_base: float = 0.5, backoff_cap: float = 30.0) -> dict:
+    """POST JSON with exponential backoff + jitter on dropped connections and retryable HTTP errors."""
+    endpoint = url.rsplit("/", 1)[-1]
+    attempts = max(1, retries)
+    for attempt in range(attempts):
+        try:
+            async with session.post(url, json=req) as r:
+                raw = await r.read()
+                if r.status in RETRY_STATUS:
+                    raise _PostRetry(f"{endpoint} HTTP {r.status}: {raw[:200].decode('utf-8', 'replace')}",
+                                     r.headers.get("retry-after"))
+                if r.status != 200:
+                    raise RuntimeError(f"{endpoint} {r.status}: {raw[:300].decode('utf-8', 'replace')}")
+                try:
+                    return json.loads(raw)
+                except json.JSONDecodeError as e:
+                    raise _PostRetry(f"{endpoint} truncated/invalid JSON: {e}") from e
+        except (_PostRetry, ClientError, asyncio.TimeoutError, OSError) as e:
+            if attempt == attempts - 1:
+                raise RuntimeError(f"{endpoint} gave up after {attempts} attempts: {e}") from e
+            delay = _retry_delay(attempt, getattr(e, "retry_after", None), backoff_base, backoff_cap)
+            await asyncio.sleep(delay)
+    raise AssertionError("unreachable")
 
 
 async def tokenize(session, base: str, model: str, messages: list, tools, gen_prompt: bool, extra: dict) -> list[int]:

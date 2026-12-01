@@ -258,3 +258,73 @@ def test_sim73_runs_both_engines_and_a_baseline_on_the_simulated_model():
     assert out["adaptive"]["report"]["result"] == "causes"
     base = sim73.one(("qwen3-14b", name, "lasso:fq0.5:M256", 0))["report"]
     assert base["replays"] == 266 and base["causes"]
+
+
+def test_contextcite_post_retries_transient_errors_and_fails_fast_on_4xx(monkeypatch):
+    from aiohttp import ServerDisconnectedError
+    import baselines
+
+    sleeps = []
+
+    async def fake_sleep(dt):
+        sleeps.append(dt)
+
+    monkeypatch.setattr(baselines.asyncio, "sleep", fake_sleep)
+
+    class FakeResp:
+        def __init__(self, status: int, body: bytes, headers=None):
+            self.status, self._body, self.headers = status, body, headers or {}
+
+        async def read(self):
+            return self._body
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *exc):
+            return False
+
+    class FakeSession:
+        def __init__(self, plan):
+            self.plan = list(plan)
+            self.calls = 0
+
+        def post(self, url, json=None):
+            self.calls += 1
+            step = self.plan.pop(0)
+            if isinstance(step, BaseException):
+                raise step
+            return step
+
+    # Transient failures (disconnect, timeout, HTTP 503 with Retry-After, truncated JSON) -> succeeds
+    sess = FakeSession([
+        ServerDisconnectedError("dropped"),
+        asyncio.TimeoutError(),
+        FakeResp(503, b"busy", {"retry-after": "1.5"}),
+        FakeResp(200, b'{"tokens": [1, 2'),
+        FakeResp(200, b'{"tokens": [1, 2, 3]}'),
+    ])
+    got = asyncio.run(baselines._post(sess, "http://vllm/tokenize", {"model": "m"}, retries=5, backoff_base=0.5))
+    assert got == {"tokens": [1, 2, 3]} and sess.calls == 5 and len(sleeps) == 4 and sleeps[2] == 1.5
+
+    # Fatal 400 fails immediately without retrying
+    sleeps.clear()
+    sess_400 = FakeSession([FakeResp(400, b"bad request")])
+    try:
+        asyncio.run(baselines._post(sess_400, "http://vllm/tokenize", {"model": "m"}, retries=5, backoff_base=0.5))
+    except RuntimeError as e:
+        assert "400" in str(e)
+    else:
+        raise AssertionError("expected RuntimeError on HTTP 400")
+    assert sess_400.calls == 1 and sleeps == []
+
+    # Exhausted retries raise RuntimeError
+    sleeps.clear()
+    sess_fail = FakeSession([ServerDisconnectedError("drop")] * 3)
+    try:
+        asyncio.run(baselines._post(sess_fail, "http://vllm/completions", {"model": "m"}, retries=3, backoff_base=0.1))
+    except RuntimeError as e:
+        assert "gave up after 3 attempts" in str(e)
+    else:
+        raise AssertionError("expected RuntimeError when retries exhausted")
+    assert sess_fail.calls == 3 and len(sleeps) == 2

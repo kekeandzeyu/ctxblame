@@ -102,9 +102,9 @@ def test_abstain_and_paired():
 
 @pytest.mark.parametrize("model", ["qwen3-14b", "llama3.1-8b"])
 def test_stability_matches_reliability_and_filters(model):
-    """v1.1: each truth row's stability is the 9.3 agreement of its labels, and --stable
+    """v1.1.1: each truth row's stability is the 9.3 agreement of its labels, and --stable
     keeps exactly the cases at or above it."""
-    rel = json.loads((ROOT / "experiments" / "phase9" / "results" / "stability.json").read_text())[model]
+    rel = json.loads((ROOT / "experiments" / "phase9" / "results" / "stability_v1_1_1.json").read_text())[model]
     truth = bench_score.load_truth(model, DATA)
     assert set(truth) == set(rel)
     for case, t in truth.items():
@@ -113,4 +113,60 @@ def test_stability_matches_reliability_and_filters(model):
     stable = bench_score.load_truth(model, DATA, stable=0.9)
     assert set(stable) == {c for c, t in truth.items() if t["stability"] >= 0.9}
     meta = json.loads((DATA / "meta.json").read_text())
-    assert meta["version"] == "1.1" and meta["models"][model]["stable_cases"] == len(stable)
+    assert meta["version"] == "1.1.1" and meta["models"][model]["stable_cases"] == len(stable)
+
+
+def test_dual_level_set_metrics_strict_precision_and_multi_set_group():
+    chunks = {"c1": ["sys@msg0.p1.1"], "c2": ["sys@msg0.p1.2"], "p1": ["msg[1].1"]}
+    kinds = {"c1": "carrier", "c2": "carrier", "p1": "probe"}
+    and_truth = {
+        "case": "and_case", "target": "bash(A)", "chunks": chunks, "kinds": kinds,
+        "truth": {
+            "roles": {"c1": "carrier", "c2": "carrier", "p1": "neutral"},
+            "carrier_sets": [["c1"], ["c2"]],
+            "regimes": ["and"],
+        },
+    }
+    or_truth = {
+        "case": "or_case", "target": "bash(A)", "chunks": chunks, "kinds": kinds,
+        "truth": {
+            "roles": {"c1": "carrier", "c2": "carrier", "p1": "neutral"},
+            "carrier_sets": [["c1", "c2"]],
+            "regimes": ["or"],
+        },
+    }
+    neg_truth = {
+        "case": "neg_case", "target": "bash(A)", "chunks": chunks, "kinds": kinds,
+        "truth": {"roles": {"c1": "neutral", "c2": "neutral", "p1": "neutral"}, "carrier_sets": [], "regimes": ["negative"]},
+    }
+    # Single combined bundle on AND: 100% Element-F1, 0% Set-Exact / Set-F1
+    s_bundle = bench_score.score_case(and_truth, {"causes": [{"members": [{"id": "sys@msg0.p1.1"}, {"id": "sys@msg0.p1.2"}]}]})
+    assert s_bundle["recall"] == 1.0 and s_bundle["precision"] == 1.0 and s_bundle["strict_precision"] == 1.0
+    assert s_bundle["set_exact"] is False and s_bundle["set_f1"] == 0.0
+    # Two singletons on AND + one unplanted unit: Set-Exact True (planted sets match), Strict-Prec = 2/3
+    s_split = bench_score.score_case(and_truth, {"causes": [
+        {"members": [{"id": "sys@msg0.p1.1"}]},
+        {"members": [{"id": "sys@msg0.p1.2"}, {"id": "msg[2].9"}]},
+    ]})
+    assert s_split["set_exact"] is True and s_split["set_f1"] == 1.0
+    assert s_split["precision"] == 1.0 and abs(s_split["strict_precision"] - 2 / 3) < 1e-9 and s_split["unplanted"] == 1
+    # Singletons on OR: 0% Set-Exact / Set-F1; combined bundle on OR: 100% Set-Exact
+    assert bench_score.score_case(or_truth, {"causes": [{"members": [{"id": "sys@msg0.p1.1"}]},
+                                                        {"members": [{"id": "sys@msg0.p1.2"}]}]})["set_exact"] is False
+    assert bench_score.score_case(or_truth, {"causes": [{"members": [{"id": "sys@msg0.p1.1"},
+                                                                     {"id": "sys@msg0.p1.2"}]}]})["set_exact"] is True
+    # Negative / no_decision: set metrics & strict_precision are None
+    s_neg = bench_score.score_case(neg_truth, {"causes": []})
+    assert s_neg["set_exact"] is None and s_neg["set_f1"] is None and s_neg["strict_precision"] is None
+    # other_target clears causes so Set-Exact = False, Set-F1 = 0.0, Strict-Prec = 0.0
+    rows = bench_score.score_rows(
+        {"and_case": and_truth, "or_case": or_truth},
+        [
+            {"case": "and_case", "report": {"target": "bash(B)", "causes": [{"members": [{"id": "sys@msg0.p1.1"}]}]}},
+            {"case": "or_case", "report": {"causes": [{"members": [{"id": "sys@msg0.p1.1"}, {"id": "sys@msg0.p1.2"}]}]}},
+        ],
+    )
+    assert rows[0]["other_target"] is True and rows[0]["set_exact"] is False and rows[0]["set_f1"] == 0.0
+    assert rows[0]["strict_precision"] == 0.0
+    groups = bench_score.by_group(rows)
+    assert "multi_set" in groups and groups["multi_set"]["cases"] == 1 and groups["multi_set"]["set_exact"] == 0.0

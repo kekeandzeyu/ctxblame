@@ -10,8 +10,8 @@ from aiohttp import web
 
 from ctxblame import cli
 from ctxblame.blame import chunk_request
-from ctxblame.design import (banzhaf, design_units, effective, lasso, masks, outcome_rows, rank, removal_ids,
-                             split_certify)
+from ctxblame.design import (MAX_PARTITION_PROBES, banzhaf, design_units, effective, lasso, masks, outcome_rows,
+                             partition_bundles, rank, removal_ids, run_design, split_certify)
 
 from test_blame_cli import PLANT, _make_pnpm_model, _make_step5_like_model, _step5_trace, make_model
 from test_replay import ServerThread, anthropic_resp, openai_resp
@@ -231,3 +231,96 @@ def test_overlap_search_finds_causes_that_share_a_member(tmp_path, monkeypatch):
     want = sorted([sorted(f"- {lines[i]}" for i in s) for s in ({0, 1}, {1, 2})])
     assert len(sets[False]) == 1 and sets[False][0] in want  # disjoint search: one of the two
     assert sets[True] == want
+
+
+def test_partition_bundles_recovers_or_and_mixed_overlapping_and_preserves_union():
+    d = 12
+    # 1. Empty and singleton
+    assert partition_bundles([], [])[0] == []
+    assert partition_bundles([3], [])[0] == [[3]]
+
+    # 2. OR pair {0, 1}
+    rows_or = _rows(128, d, lambda g, r: {0, 1} <= g, random.Random(10))
+    b_or, _ = partition_bundles([0, 1], rows_or)
+    assert b_or == [[0, 1]]
+
+    # 3. AND pair {0}, {1}
+    rows_and = _rows(128, d, lambda g, r: 0 in g or 1 in g, random.Random(11))
+    b_and, _ = partition_bundles([0, 1], rows_and)
+    assert b_and == [[0], [1]]
+
+    # 4. Mixed: {0} AND ({1, 2} OR)
+    rows_mix = _rows(256, d, lambda g, r: 0 in g or {1, 2} <= g, random.Random(12))
+    b_mix, _ = partition_bundles([0, 1, 2], rows_mix)
+    assert b_mix == [[0], [1, 2]]
+
+    # 5. Overlapping minimal sets: {0, 1} and {1, 2}
+    rows_ov = _rows(256, d, lambda g, r: {0, 1} <= g or {1, 2} <= g, random.Random(13))
+    b_ov, _ = partition_bundles([0, 1, 2], rows_ov)
+    assert b_ov == [[0, 1], [1, 2]]
+
+    # 6. Parent + child collapse: unit 1 is a child of pair unit 0, unit 2 is a separate AND carrier
+    parent = [-1, 0, -1] + [-1] * (d - 3)
+    rows_pc = []
+    rng = random.Random(14)
+    for _ in range(128):
+        raw = {i for i in range(d) if rng.random() < 0.5}
+        eff = set(raw) | ({1} if 0 in raw else set())
+        flip = 0 in eff or 2 in eff
+        rows_pc.append((eff, True, True, not flip))
+    b_pc, _ = partition_bundles([0, 1, 2], rows_pc, parent=parent)
+    assert b_pc == [[0, 1], [2]]
+    assert {u for grp in b_pc for u in grp} == {0, 1, 2}
+
+    # 7. Sparse subcells with fresh singleton_probes override + union invariance
+    sparse_rows = [(set(), True, True, True)] * 4  # no removals observed in held-out rows
+    b_fallback, _ = partition_bundles([0, 1], sparse_rows)
+    assert b_fallback == [[0, 1]]  # conservative fallback preserves union
+    b_probed, _ = partition_bundles([0, 1], sparse_rows, singleton_probes={0: (5, 5), 1: (5, 5)})
+    assert b_probed == [[0], [1]]
+
+
+def test_run_design_partitions_and_caps_sparse_probes_at_20():
+    import asyncio
+    from ctxblame.blame import Chunk
+
+    coarse = [Chunk(f"u{i}", "system", f"u{i}", f"rule {i}", [], 10, children=[]) for i in range(8)]
+
+    class FakeTester:
+        given_matcher = None
+        given_target = None
+        force_tool = None
+        baseline_rate = 1.0
+
+        def __init__(self, flip_fn):
+            self.flip_fn = flip_fn
+            self.calls = []
+
+        async def rows(self, plan, forced=False):
+            self.calls.append((len(plan), forced))
+            return [(True, True, not self.flip_fn(r)) for r in plan]
+
+    # AND model on 64 rows: u0 and u1 both flip alone -> two singleton bundles
+    t_and = FakeTester(lambda r: "u0" in r or "u1" in r)
+    res_and = asyncio.run(run_design(t_and, coarse, rows=64, q=0.5, k=4, seed=0))
+    assert sorted(res_and.info["cause_bundles"]) == [["u0"], ["u1"]]
+    assert res_and.info["partition_probes"] <= MAX_PARTITION_PROBES
+
+    # OR model on 96 rows: only {u0, u1} together flips -> one OR bundle
+    t_or = FakeTester(lambda r: {"u0", "u1"} <= r)
+    res_or = asyncio.run(run_design(t_or, coarse, rows=96, q=0.5, k=4, seed=1))
+    assert res_or.info["cause_bundles"] == [["u0", "u1"]]
+    assert res_or.info["partition_probes"] <= MAX_PARTITION_PROBES
+
+    # Null model: zero false-certificate inflation from partitioning (500 seeds <= 0.05)
+    false = 0
+    for seed in range(500):
+        rng = random.Random(1000 + seed)
+        rows = _rows(128, 20, lambda g, rr: rr.random() < 0.3, rng)
+        claims, _ = split_certify([("choice", False, rows[:64], rows[64:]),
+                                   ("action", False, rows[:64], rows[64:])], 20, k=4)
+        u_cert = [c.unit for c in claims if c.certified and c.what == "choice"]
+        bundles, _ = partition_bundles(u_cert, rows[64:])
+        assert {u for grp in bundles for u in grp} == set(u_cert)
+        false += any(c.certified for c in claims)
+    assert false / 500 <= 0.055

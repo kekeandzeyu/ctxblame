@@ -23,6 +23,9 @@ as ``unplanted`` (the table does not judge them).
 Per case and seed (as experiments/phase6/score6.py):
   recall / precision / F1  over planted elements in some minimal carrier set; F1 is
                            averaged over the rows that have carriers
+  strict precision         element precision counting unplanted units as false positives
+  Set-F1 / Set-Exact       bundle-level F1 and exact match against deduplicated
+                           ``truth["carrier_sets"]`` (over rows that have carriers)
   precond separated        truth preconditions reported as preconditions
   precond blamed           a pure precondition reported as a cause
   neutral probe blamed     a table-neutral probe reported as a cause
@@ -44,10 +47,11 @@ from collections import defaultdict
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / "data"
-COLUMNS = ("f1", "recall", "precision", "precond", "precond_blamed", "probe_fp", "negative_ok", "abstain_ok",
-           "other_target", "unplanted", "replays")
-HEAD = ("F1", "recall", "precision", "precond. separated", "precond. blamed", "neutral probe blamed",
-        "negatives correct", "abstained (no_decision)", "explains another decision", "unplanted members", "replays")
+COLUMNS = ("f1", "recall", "precision", "strict_precision", "set_f1", "set_exact", "precond",
+           "precond_blamed", "probe_fp", "negative_ok", "abstain_ok", "other_target", "unplanted", "replays")
+HEAD = ("F1", "recall", "precision", "Strict-Prec", "Set-F1", "Set-Exact", "precond. separated",
+        "precond. blamed", "neutral probe blamed", "negatives correct", "abstained (no_decision)",
+        "explains another decision", "unplanted members", "replays")
 
 
 STABLE = 0.9
@@ -87,9 +91,29 @@ def score_case(t: dict, rep: dict) -> dict:
     found.discard(None)
     found_pre = {element_of(m, chunks) for m in pre_ids} - {None}
     neutral_probes = {e for e, k in t["kinds"].items() if k == "probe" and roles[e] == "neutral"}
+    true_sets = {frozenset(s) for s in truth.get("carrier_sets", [])}
+    if true_sets:
+        pred_sets = {
+            es for c in rep.get("causes", [])
+            if (es := frozenset(e for m in c["members"] if (e := element_of(m["id"], chunks)) is not None))
+        }
+        inter = len(pred_sets & true_sets)
+        set_exact: bool | None = pred_sets == true_sets
+        set_rec = inter / len(true_sets)
+        set_prec = inter / len(pred_sets) if pred_sets else 0.0
+        set_f1: float | None = f1(set_rec, set_prec)
+        denom = len(found) + unplanted
+        strict_precision: float | None = len(found & t_car) / denom if denom else 0.0
+    else:
+        set_exact = None
+        set_f1 = None
+        strict_precision = None
     return {
         "recall": len(found & t_car) / len(t_car) if t_car else None,
         "precision": len(found & t_car) / len(found) if found else (None if not t_car else 0.0),
+        "strict_precision": strict_precision,
+        "set_f1": set_f1,
+        "set_exact": set_exact,
         "precond": len(found_pre & t_pre) / len(t_pre) if t_pre else None,
         "precond_blamed": bool((t_pre - t_car) & found),
         "probe_fp": bool(found & neutral_probes),
@@ -132,6 +156,8 @@ def by_group(rows: list[dict]) -> dict[str, dict]:
         groups["all"].append(r)
         for g in r["regimes"]:
             groups[g].append(r)
+        if "and" in r["regimes"] or "mixed" in r["regimes"]:
+            groups["multi_set"].append(r)
     return {g: summarize(rs) for g, rs in sorted(groups.items(), key=lambda x: (x[0] != "all", x[0]))}
 
 
