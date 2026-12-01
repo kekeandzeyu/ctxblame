@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import asyncio
 import copy
+import itertools
 import json
 import os
 import random
@@ -31,6 +32,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Awaitable, Callable
 
+from . import design
 from .ablate import (AblationError, _cut, _segments, _short, _thinking_text, pin_cache_breakpoints, remove_units,
                      text_fields, validate)
 from .formats import ANTHROPIC, Decision, ToolCall, extract_decision
@@ -774,6 +776,46 @@ class Tester:
         self.log.append({"removed": sorted(removed), "audit": True, "outcome": asdict(out)})
         return out
 
+    async def rows(self, removals: list[frozenset], forced: bool = False) -> list[tuple[bool, bool, bool]]:
+        """One replay per removal (the rows of a random design, ``--design random``):
+        ``(ok, in E, A)`` for each. Without an action family E, every reply is in E.
+        With ``forced``, E is forced and "in E" means the reply used the forced tool.
+        Never cached: the search does not read these replays."""
+        if not removals:
+            return []
+        if forced and not await self.can_force():
+            raise ValueError(self.force_note or "E cannot be forced")
+        if self.ledger.remaining() < self.est * len(removals):
+            raise BudgetStop(f"budget left ${self.ledger.remaining():.3f}")
+        rp = self.replayer()  # one replayer: its semaphore bounds the rows in flight
+
+        async def one(removed: frozenset) -> Sample | None:
+            try:
+                body = self.ablated([self.chunks[i] for i in removed], forced=forced)
+            except AblationError:
+                return None
+            return (await rp.run(body, 1, self.matcher))[0]
+
+        samples = await asyncio.gather(*(one(r) for r in removals))
+        out: list[tuple[bool, bool, bool]] = []
+        for s in samples:
+            if s is None:
+                out.append((False, False, False))
+                continue
+            self.replays += 1
+            for k_u in self.usage:
+                self.usage[k_u] += (s.usage or {}).get(k_u) or 0
+            if not s.ok:
+                out.append((False, False, False))
+                continue
+            e = (self.given_matcher.same(sample_decision(s), self.given_target)
+                 if self.given_matcher is not None and self.given_target is not None else True)
+            out.append((True, bool(e), bool(e and self.matcher.same(None, self.target, s.key, s.keys or [s.key]))))
+        self.log.append({"design": True, "forced": forced, "rows": len(removals),
+                         "ok": sum(o[0] for o in out), "in_e": sum(o[1] for o in out),
+                         "a": sum(o[2] for o in out), "cost": sum(s.cost for s in samples if s is not None)})
+        return out
+
     def p_value(self, o: Outcome, kind: str) -> float:
         return audit_p(o, kind, self.threshold, self.given_threshold or 0.5, self.forced_threshold)
 
@@ -865,10 +907,14 @@ class Cause:
     # True = triggers_and_steers (set when its forced cause is confirmed and audited)
     steers: bool | None = None
     steer_test: Outcome | None = None
+    # --design random: an average effect certified on held-out design rows (design.Claim)
+    effect: dict | None = None
 
     @property
     def relation(self) -> str:
         """AND (individually necessary) vs. OR (minimal hitting set of redundant backups)."""
+        if self.effect is not None:
+            return "average_effect"
         if self.role == "precondition":
             return "and_precondition" if len(self.members) == 1 else "or_preconditions"
         return "and_cause" if len(self.members) == 1 else "or_carriers"
@@ -1260,6 +1306,58 @@ async def audit_findings(findings: list[Cause], auditor, n: int, alpha: float) -
         f.certified = p <= alpha
 
 
+async def _overlapping_causes(causes: list[Cause], pool: list[str], by_id: dict[str, Chunk], test,
+                              room: int, max_members: int, control_pool: list[Chunk],
+                              protected_ids: set[str], rng: random.Random, notes: list[str]) -> list[Cause]:
+    """Minimal flipping sets that share members with the causes found so far.
+
+    The main loop keeps every member of a found cause in the request, so it only
+    finds disjoint causes: with {c1, c2} and {c2, c3} both minimal, the second is never
+    reached once c2 is kept. Any other minimal set must leave out at least one member
+    of each found set (else it would contain a found set and not be minimal), so
+    keeping one member per found set and removing everything else among the searched
+    chunks reaches every one of them (the dual of hitting-set enumeration). Each
+    choice of kept members costs one probe; a probe that flips is delta-debugged, and
+    a new set passes the same specificity gate as any further cause.
+
+    ``causes`` are confirmed and refined (to lines), and ``pool`` holds the searched
+    chunks with the found causes' chunks split into their lines. Returns up to ``room``
+    new causes, unconfirmed."""
+    is_flipped = lambda o: o.flipped  # noqa: E731
+    pool = sorted(set(pool), key=lambda x: getattr(by_id[x], "pos", 0))
+    found = list(causes)
+    new: list[Cause] = []
+    tried: set[frozenset] = set()
+    grew = True
+    while grew and len(new) < room:
+        grew = False
+        for kept in itertools.product(*[c.members for c in found]):
+            key = frozenset(kept)
+            if key in tried:
+                continue
+            tried.add(key)
+            items = [x for x in pool if x not in key]
+            if not items or not (await test(frozenset(items))).flipped:
+                continue
+            s = await ddmin(items, test, pred=is_flipped)
+            s, _ = await _prune_bundle(s, by_id, test, is_flipped, notes)
+            if frozenset(s) in {frozenset(c.members) for c in found} or not (await test(frozenset(s))).flipped:
+                continue
+            size = sum(by_id[c].chars for c in s)
+            gate = [await test(frozenset(), extra=ctl)
+                    for ctl in pick_controls(control_pool, size, set(s) | protected_ids, 2, rng)]
+            if len(s) > max_members or not gate or sum(o.verdict == "kept" for o in gate) < len(gate) / 2:
+                continue
+            c = Cause(list(s))
+            found.append(c)
+            new.append(c)
+            notes.append(f"overlapping cause: {', '.join(s)} (shares members with an earlier cause; found by "
+                         f"keeping {', '.join(kept)})")
+            grew = True
+            break
+    return new
+
+
 async def search(coarse: list[Chunk], test, max_causes: int = 3, refine: bool = True,
                  n_controls: int = 2, rng: random.Random | None = None,
                  control_pool: list[Chunk] = (), max_members: int = 5,
@@ -1269,7 +1367,7 @@ async def search(coarse: list[Chunk], test, max_causes: int = 3, refine: bool = 
                  strict_restore: bool = False, member_controls: int = 0,
                  stabilize: bool = True, stabilizers: list[list[str]] | None = None,
                  audit_n: int = 0, alpha: float = 0.05, uncertified: list[Cause] | None = None,
-                 force: bool = False) -> tuple[Outcome, list[Cause]]:
+                 force: bool = False, overlap: bool = False) -> tuple[Outcome, list[Cause]]:
     """KV-cache-stratified suffix-first search.
 
     Probes suffix tiers before prefix tiers to preserve KV prompt-cache hits,
@@ -1284,6 +1382,9 @@ async def search(coarse: list[Chunk], test, max_causes: int = 3, refine: bool = 
 
     With ``force`` and a tool-level E (``test.force_tool``), each precondition and
     stabilizer is also tested with E forced (6.4): see ``Cause.steers``.
+
+    With ``overlap``, causes that share members with found ones are searched too
+    (``_overlapping_causes``); otherwise every further cause is disjoint from them.
 
     Returns ``(probe_outcome, causes)``; isolated preconditions are appended to
     ``preconditions``, stabilizers to ``stabilizers`` and search explanations to
@@ -1469,8 +1570,11 @@ async def search(coarse: list[Chunk], test, max_causes: int = 3, refine: bool = 
     elif force and (preconds or stabs) and getattr(test, "force_note", ""):
         notes.append(f"E not forced: {test.force_note}")
 
-    for cause in causes:
+    origins: dict[int, list[str]] = {}
+
+    async def confirm(cause: Cause) -> None:
         t_c = _forced_test(test) if cause.forced else test
+        origins[id(cause)] = list(cause.members)
         if refine:
             cause.members = await _refine_members(cause.members, by_id, t_c, is_flipped)
         cause.members, cause.restored = await _prune_bundle(cause.members, by_id, t_c, is_flipped, notes)
@@ -1486,7 +1590,7 @@ async def search(coarse: list[Chunk], test, max_causes: int = 3, refine: bool = 
         if not cause.together.flipped:
             notes.append(f"dropped an unconfirmed finding ({', '.join(cause.members)}): {cause.together} "
                          "after more replays")
-            continue
+            return
         if len(cause.members) > 1:
             for cid in cause.members:
                 cause.alone[cid] = await t_c(frozenset([cid]))
@@ -1494,7 +1598,17 @@ async def search(coarse: list[Chunk], test, max_causes: int = 3, refine: bool = 
         for ctl in pick_controls(control_pool, size, set(cause.members) | protected_ids, n_controls, rng):
             cause.controls.append((" / ".join(_short(c.text, 40) for c in ctl),
                                    await t_c(frozenset(), extra=ctl)))
+    for cause in causes:
+        await confirm(cause)
     causes = [c for c in causes if c.together and c.together.flipped]
+    if overlap and len(causes) < max_causes and any(not c.forced for c in causes):
+        plain = [c for c in causes if not c.forced]
+        split = [x for c in plain for m in origins[id(c)] for x in ([k.id for k in by_id[m].children] or [m])]
+        for cause in await _overlapping_causes(plain, remaining + split, by_id, test, max_causes - len(causes),
+                                               max_members, control_pool, protected_ids, rng, notes):
+            await confirm(cause)
+            if cause.together and cause.together.flipped:
+                causes.append(cause)
     if audit_n:
         await audit_findings(causes + preconds, test, audit_n, alpha)
         for c in causes + preconds:
@@ -1591,6 +1705,24 @@ def add_args(ap) -> None:
     ap.add_argument("--no-force", action="store_true",
                     help="ablation: never force the action family with tool_choice; a precondition is then "
                          "not tested for also steering the choice (v0.2.1 behaviour)")
+    ap.add_argument("--design", choices=("adaptive", "random"), default="adaptive",
+                    help="adaptive: delta-debugging search over all chunks (default). random (7.3, the v0.3 "
+                         "engine): replay a random removal design, rank units by Lasso on half of it and "
+                         "certify the top --top-k on the other half")
+    ap.add_argument("--design-rows", type=int, default=256, metavar="M",
+                    help="--design random: rows, one replay each (3/4 with E forced when it can be; default 256)")
+    ap.add_argument("--keep-prob", type=float, default=0.5, metavar="Q",
+                    help="--design random: probability that a row keeps each unit (default 0.5)")
+    ap.add_argument("--top-k", type=int, default=4, metavar="K",
+                    help="--design random: candidates tested per question (choice, preconditions; default 4)")
+    ap.add_argument("--forced-share", type=float, default=design.FORCED_SHARE, metavar="F",
+                    help="--design random: share of the rows with E forced when it can be (default 0.75; the "
+                         "rest find preconditions; 1 = choice only)")
+    ap.add_argument("--rank", choices=design.RANKERS, default="lasso",
+                    help="--design random: how units are ranked (default lasso)")
+    ap.add_argument("--overlap", action="store_true",
+                    help="adaptive search: also search causes that share members with found ones "
+                         "({c1, c2} and {c2, c3}); off by default (v0.2 behaviour)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--base-url", default=None)
     ap.add_argument("--model", default=None, help="override the model name in the replayed request")
@@ -1621,15 +1753,63 @@ def _serialize_findings(findings: list[Cause], by_id: dict[str, Chunk]) -> list[
              "controls": [{"removed": t, **asdict(o)} for t, o in c.controls],
              "certified": c.certified, "p_value": c.p_value, "p_adjusted": c.p_adjusted,
              "coupled": c.coupled, "forced": c.forced, "steers": c.steers,
-             "steer_test": asdict(c.steer_test) if c.steer_test else None,
+             "steer_test": asdict(c.steer_test) if c.steer_test else None, "effect": c.effect,
              "audit": {k: asdict(v) for k, v in c.audit.items()}} for c in findings]
+
+
+def _effect_s(e: dict, what: str) -> str:
+    """'A in 5/40 held-out rows with it removed vs 80/85 kept' (``Cause.effect``)."""
+    (bad1, n1), (bad0, n0) = e["removed"], e["kept"]
+    return f"{what} in {n1 - bad1}/{n1} held-out rows with it removed vs {n0 - bad0}/{n0} kept"
+
+
+def _design_findings(res: design.DesignResult, preconditions: list[Cause], uncertified: list[Cause],
+                     notes: list[str]) -> list[Cause]:
+    """Causes (returned) and preconditions (appended) from the certified design units.
+
+    A unit certified both ways (removing it stops E, and with E forced it changes the
+    choice) triggers and steers, as 6.4: the precondition gets ``steers`` and the choice
+    claim is ``forced``."""
+    causes: list[Cause] = []
+    choice_ids = {res.units[c.unit].id for c in res.claims if c.what == "choice" and c.certified}
+    for c in res.claims:
+        uid = res.units[c.unit].id
+        (bad1, n1), (bad0, n0) = c.removed, c.kept
+        precondition = c.what == "action"
+        verdict = ("collapsed" if precondition else "flipped") if c.certified else "unclear"
+        removed = (Outcome(n1 - bad1, n1, verdict, k_given=n1 - bad1, n_total=n1, given_verdict=verdict)
+                   if precondition else Outcome(n1 - bad1, n1, verdict))
+        kept = (Outcome(n0 - bad0, n0, "kept", k_given=n0 - bad0, n_total=n0, given_verdict="intact")
+                if precondition else Outcome(n0 - bad0, n0, "kept"))
+        f = Cause([uid], together=removed, role="precondition" if precondition else "cause", removal=[uid],
+                  audit={"together": removed, "kept": kept}, p_value=c.p_value, p_adjusted=c.p_adjusted,
+                  certified=c.certified, forced=c.forced and not precondition,
+                  effect={"what": c.what, "removed": list(c.removed), "kept": list(c.kept), "rise": c.effect,
+                          "rank": c.rank})
+        if precondition and c.certified and uid in choice_ids and any(x.forced for x in res.claims
+                                                                    if x.what == "choice"):
+            f.steers = True
+            notes.append(f"triggers_and_steers: {uid}: removing it stops the action family, and with E forced "
+                         "removing it also changes the choice (both certified on held-out rows)")
+        if not c.certified:
+            uncertified.append(f)
+        elif precondition:
+            preconditions.append(f)
+        else:
+            causes.append(f)
+    for what, ok in res.info["informative"].items():
+        if not ok:
+            notes.append(f"random design: the {'choice' if what == 'choice' else 'action family'} never changed "
+                         f"(or always did) on the ranking half, so no {what} candidates were tested")
+    return causes
 
 
 def _certificate(c: Cause) -> str:
     if c.certified is None:
         return ""
     o = c.audit.get("together")
-    return f"  certified on fresh replays: {o} (p = {c.p_value:.2g}, Holm {c.p_adjusted:.2g})"
+    where = "held-out design rows (Fisher exact)" if c.effect is not None else "fresh replays"
+    return f"  certified on {where}: {o} (p = {c.p_value:.2g}, Holm {c.p_adjusted:.2g})"
 
 
 async def why(step: Step, args, api_key: str, base: str, out=None) -> dict:
@@ -1722,18 +1902,26 @@ async def why(step: Step, args, api_key: str, base: str, out=None) -> dict:
     preconditions: list[Cause] = []
     stabilizers: list[list[str]] = []
     uncertified: list[Cause] = []
+    random_design = getattr(args, "design", "adaptive") == "random"
     try:
-        everything, causes = await search(coarse, test, args.max_causes, not args.no_refine, args.controls,
-                                          random.Random(args.seed), pool, notes=notes,
-                                          preconditions=preconditions,
-                                          stratify=not getattr(args, "no_stratify", False),
-                                          strict_restore=getattr(args, "strict_restore", False),
-                                          member_controls=getattr(args, "member_controls", 0),
-                                          stabilize=not getattr(args, "no_stabilize", False),
-                                          stabilizers=stabilizers,
-                                          audit_n=getattr(args, "audit_n", 0),
-                                          alpha=getattr(args, "alpha", 0.05), uncertified=uncertified,
-                                          force=force)
+        if random_design:
+            res = await design.run_design(test, coarse, args.design_rows, args.keep_prob, args.top_k, args.rank,
+                                          force, args.seed, getattr(args, "alpha", 0.05), args.forced_share)
+            report["design"] = res.info
+            say(f"Design:    {res.info['rows']} rows ({res.info['forced_rows']} with E forced), q = {res.info['q']}; "
+                f"top {res.info['top_k']} of {res.info['units']} units per question ({res.info['rank']}), each "
+                f"certified on the held-out half (Fisher, Holm at {res.info['alpha']})")
+            everything, causes = None, _design_findings(res, preconditions, uncertified, notes)
+        else:
+            everything, causes = await search(
+                coarse, test, args.max_causes, not args.no_refine, args.controls,
+                random.Random(args.seed), pool, notes=notes, preconditions=preconditions,
+                stratify=not getattr(args, "no_stratify", False),
+                strict_restore=getattr(args, "strict_restore", False),
+                member_controls=getattr(args, "member_controls", 0),
+                stabilize=not getattr(args, "no_stabilize", False), stabilizers=stabilizers,
+                audit_n=getattr(args, "audit_n", 0), alpha=getattr(args, "alpha", 0.05),
+                uncertified=uncertified, force=force, overlap=getattr(args, "overlap", False))
         stopped = None
     except BudgetStop as e:
         everything, causes, stopped = None, [], str(e)
@@ -1751,7 +1939,9 @@ async def why(step: Step, args, api_key: str, base: str, out=None) -> dict:
         together = p.together
         what = "Precondition" if p.specific is not False else "Context needed for action family (not specific)"
         g_lbl = given_target or "action family"
-        if len(p.members) == 1:
+        if p.effect is not None:
+            say(f"\n{what} {n} (removing it stops {g_lbl} on average: {_effect_s(p.effect, 'E')}):")
+        elif len(p.members) == 1:
             say(f"\n{what} {n} (removing it stops {g_lbl}: {together}):")
         else:
             say(f"\n{what} {n} (redundant preconditions for {g_lbl}: {together}):")
@@ -1781,7 +1971,9 @@ async def why(step: Step, args, api_key: str, base: str, out=None) -> dict:
         together = c.together
         what = "Cause" if c.specific is not False else "Context it needs (not specific)"
         forced_s = f", with {given_target} forced" if c.forced else ""
-        if len(c.members) == 1:
+        if c.effect is not None:
+            say(f"\n{what} {n} (removing it changes the decision on average{forced_s}: {_effect_s(c.effect, 'A')}):")
+        elif len(c.members) == 1:
             say(f"\n{what} {n} (removing it flips the decision{forced_s}: {together}"
                 f"{_instead_s(together) if c.forced else ''}):")
         else:
@@ -1822,6 +2014,7 @@ async def why(step: Step, args, api_key: str, base: str, out=None) -> dict:
     say(f"\nTests: {len(test.log)}, replays: {test.replays + len(samples)}, cost ${cost:.4f}"
         f"{cache_note} (ledger ${ledger.total:.4f} of ${args.budget:.2f})")
     result = ("causes" if causes else
+              ("preconditions_only" if preconditions else "none_found") if random_design else
               "preconditions_only" if preconditions and everything and not everything.flipped else
               "not_in_context" if everything and everything.verdict == "kept" else
               "none_found")
