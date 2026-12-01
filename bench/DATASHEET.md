@@ -68,6 +68,13 @@ A case can be in several regimes. Thresholds are half the base rates, with 95%
 Wilson intervals; a cell whose interval straddles the threshold is `ambiguous`
 (about 1.2 / 2.0 of ~19 cells per case).
 
+**Label reliability** (Phase 9.3, `experiments/phase9`): relabelled from 200
+posterior redraws of every cell, the labels agree on average on 94% (Qwen) / 84%
+(Llama) of draws; 85% / 64% of cases are stable in at least 90% of draws. The
+fragile regimes are `probe_interaction`, `non_monotone`, `mixed` and `e_coupled`.
+Truth noise moves the reference F1 scores by 1–3 points. The truth is per model: on
+cases both models decide, their regimes agree on 54%.
+
 **Reference results** (`data/reference/<model>/<method>.jsonl`): ctxblame v0.2.2
 (3 seeds) and 76 baseline configurations (Banzhaf, Lasso, a group-testing decoder
 and contrastive ContextCite over five removal designs and budgets of 64–512 replays,
