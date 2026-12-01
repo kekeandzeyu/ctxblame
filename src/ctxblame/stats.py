@@ -1,4 +1,4 @@
-"""Exact binomial tails and Holm's step-down adjustment (for the audit stage)."""
+"""Exact binomial and hypergeometric tails and Holm's step-down adjustment (for the audit stage)."""
 
 from __future__ import annotations
 
@@ -28,6 +28,18 @@ def binom_sf(k: int, n: int, p: float) -> float:
     if p >= 1.0:
         return 1.0
     return min(1.0, sum(math.comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1)))
+
+
+def fisher_greater(a: int, b: int, c: int, d: int) -> float:
+    """One-sided Fisher exact p-value for the 2x2 table [[a, b], [c, d]]: P(X >= a)
+    for X hypergeometric with the table's margins (rows: unit removed / kept; columns:
+    outcome bad / good). Small when "bad" is more frequent with the unit removed."""
+    n1, k, n = a + b, a + c, a + b + c + d
+    if n1 == 0 or k == 0:
+        return 1.0
+    lo, hi = max(0, n1 + k - n), min(n1, k)
+    denom = math.comb(n, n1)
+    return min(1.0, sum(math.comb(k, x) * math.comb(n - k, n1 - x) for x in range(max(a, lo), hi + 1)) / denom)
 
 
 def holm(pvals: list[float]) -> list[float]:

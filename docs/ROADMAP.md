@@ -9,6 +9,10 @@ directories.
 
 ## 1. Where `v0.2.0` stands
 
+*Unreleased (2026-12-01): `ctxblame why --design random`, the v0.3 engine (7.3): a random
+design certified on held-out rows. Tested offline on the 7.1 replays and a simulated model.
+The default stays `adaptive` until the GPU confirmation.*
+
 *`v0.2.2` (2026-11-28) adds the 6.4 forced-action step (Phase 6 below), GPU-checked on
 250 cases × 2 models and the `v0.2` cases.*
 
@@ -270,21 +274,19 @@ with `v0.2`.
     - Units: lines plus whole tool-call pairs, as ctxblame.
     - Every estimator uses a max-statistic permutation null, so each can answer
       "nothing".
-- [ ] **7.2 Theory section:**
-  1. Noisy group-testing formulation and the $\Omega(k \log(d/k))$ lower bound;
-     delta debugging / binary splitting meets it adaptively.
-  2. Gate proposition: non-adaptive Bernoulli($q$) designs waste a $1 - q^m$
-     fraction of tests under $m$ preconditions; adaptive protection removes the
-     $q^{-m}$ factor. Verified empirically on Phase 6 cases by varying $m$.
-  3. Audit theorem for Phase 5.3 (IUT + Holm, fresh draws).
-  4. Diagnostic: total influence of the estimated Boolean function per model
-     (from Phase 6 tables) as a measurable "noisy model" property that predicts
-     when monotone search assumptions break.
-
-  7.1 measured proposition 2: with $m = 1$ the share of rows in $E$ follows $q^m$ at
-  $q \ge 3/4$. At $q = 1/4$ it is 0.52–0.69, not 0.25, because a "necessary"
-  precondition lowers $P(E)$ without zeroing it. The proposition needs a
-  $P(E \mid \text{precondition removed}) > 0$ term.
+- [x] **7.2 Analysis section** (cut from a theory section after the venue decision).
+  *Done (2026-12-01,
+  [experiments/phase7](../experiments/phase7/README.md#72-analysis-0)):*
+  1. Group testing: the k log2(d/k) lower bound holds for every method, and binary
+     splitting meets it adaptively within O(k). Adaptivity buys a constant, not an order.
+  2. The gate, measured on the 7.1 rows: share in E = p0 · Π(q + (1 − q) e). The leak e is
+     context-dependent. A necessary precondition removed alone stops E, but with most of
+     the rest removed the agent acts anyway (e = 3–4% → 44–71% as the row removes more).
+     Forcing E with `tool_choice` puts every row in E, which is why the forced designs
+     win. Adaptive gate protection only pays where E cannot be forced (intent-level E).
+  3. Audit theorem (5.3) and the held-out certification's exactness (7.3).
+  4. Diagnostic: 11% of decided cases have a non-monotone choice function. There
+     ctxblame drops to 54% / 41% F1 while Lasso keeps 96% / 80%.
 - [ ] **7.3 Hybrid: random design → certification** (from 7.1). Replace the
   adaptive search with a forced Bernoulli($1/2$) design plus $q = 1/2$ rows for
   preconditions, rank units by Lasso, and run ctxblame's existing confirmation and
@@ -296,12 +298,27 @@ with `v0.2`.
   every reported cause certified, and negatives no worse than the checked baseline's.
   *Offline part done* ([p73-ranking](../experiments/phase7/README.md#73-offline-part-ranking-for-certification-0)):
   64–128 forced rows put 92–98% of the true carriers in the top 6 of ~34 units,
-  and 64 unforced rows 89–90% of the preconditions. Estimated total with
-  certification: about 265–315 replays per case. The gate above sets $M \le 256$,
-  which a certified hybrid cannot meet; make it "at most ctxblame's current spend"
-  and compare with the checked baselines at the same total. Next: the engine
-  change (`--design random`: ranking rows, then the existing confirmation and audit
-  over the top k), offline-tested, then one GPU run.
+  and 64 unforced rows 89–90% of the preconditions.
+  *Engine done offline (2026-12-01,
+  [experiments/phase7](../experiments/phase7/README.md#73-the-v03-engine-certification-on-held-out-rows-0)):*
+  - Certifying the candidates with the existing search does not work. Tested on a model
+    simulated from the truth tables (`sim73.py`), it ties the adaptive search (91% /
+    75%), far below Lasso on the same simulation (96% / 92%). Two causes: minimal sets
+    that overlap (fixed by `--overlap`, +2 pp), and a minimal-set certificate with too
+    little power for moderate effects.
+  - `ctxblame why --design random` instead certifies the design's own top units on
+    held-out rows. It replays 256 rows (3/4 with E forced), ranks by Lasso on half of
+    them, then runs a Fisher exact test on the other half with Holm over all candidates.
+    The report is family-wise error controlled (3% false certificates under a null at
+    α = 0.05).
+  - On the 7.1 replays (`certify73.py`, the engine's own certification code), at 266
+    replays, against checked `lasso:fq0.5:M256`:
+    - `--forced-share 1`: 95% / 89% F1, −0.8 / −0.2 pp. The gate is met on both models.
+    - The default: 94% / 86%, −1.0 / −2.5 pp. It also separates preconditions in 57% /
+      79% of cases.
+    - Both answer 100% of negatives correctly and beat the adaptive engine by +9 / +16 pp.
+  - Next: the end-to-end GPU confirmation (`run_p73.sh`, 3 seeds × 2 models). Then make
+    `--design random` the v0.3 default and add it to the leaderboard.
 
 **Gate:** baseline table on Phase 6 suite; propositions written with proofs and
 matched by the measured curves. **Venue decision here:** if the gate separation
@@ -311,6 +328,10 @@ NeurIPS Datasets & Benchmarks with `AgentBlame-Bench` as the contribution.
 matches or beats the v0.2 search on every measured axis. The default route is now
 Datasets & Benchmarks, unless certification can be shown to matter (e.g. false
 causes on wild traces, Phase 8) in a way the benchmark does not yet measure.*
+*7.3 (2026-12-01): with held-out certification, certified reports no longer cost F1
+(within 1 pp of the best checked baseline on the 7.1 replays with `--forced-share 1`,
+2.5 pp with precondition separation). ctxblame v0.3 is
+therefore a design plus certification tool, not a search. The paper stays D&B.*
 
 ### Phase 8 — External validity: wild traces and one closed API
 
@@ -391,12 +412,17 @@ cut to an analysis section: the group-testing framing and the measured gate curv
   - N = 25 costs 1–4 points of label agreement and nothing in the scores, so 9.4
     tables use N = 25 (half the cost).
   - The two models' labels agree on 54% of the cases both decide: truth is per model.
-  - Release v1.1 adds a per-case `stability` field and stable-subset scores.
+  - Release v1.1 adds a per-case `stability` field and stable-subset scores. *Done
+    (2026-12-01): 212 (Qwen) / 160 (Llama) stable cases. `score.py --stable`. The
+    leaderboard has a stable-subset F1 column. Cases, cells, labels and reference
+    reports are unchanged. On stable cases, ctxblame minus `lasso:fq0.5:M256` shrinks
+    to −5.5 / −10.0 pp.*
 - [ ] **9.4 Breadth** (GPU, one VM session): 2–3 more open models from other
   families or sizes that fit one 32 GB GPU. Per model: tables (~1 h at N = 50,
   ~30 min at N = 25, which 9.3 shows is enough), ctxblame
   3 seeds (~1.2 h), checked baselines at the best designs only (`fq0.5`, `q0.5`;
-  ~2 h).
+  ~2 h). Ships as release v1.2, with the ContextCite re-run of the cases 7.1 lost and
+  the v0.3 engine (`--design random`) as a reference method.
 - [ ] **9.5 Real steps with measured truth** (GPU): from 8.2's wild steps, choose
   candidate elements (the union of what ctxblame and the baselines report, plus
   annotated rule lines) and run coalition tables over them. This answers "synthetic
@@ -425,3 +451,13 @@ depends on it.
 one GPU session for 9.4, the 7.3 confirmation run, the ContextCite re-run of the
 cases 7.1 lost (with retries) and 8.2/9.5 together. 9.6 is
 priced and needs approval. 7.3 (the v0.3 engine) runs alongside as engineering.
+
+*Offline work done (2026-12-01):* 7.2, the 7.3 engine, and bench v1.1. Next is the GPU
+session:
+1. 7.3 confirmation (`experiments/phase7/run_p73.sh`).
+2. 9.4 models (→ bench v1.2).
+3. The ContextCite re-run.
+4. 8.2/9.5.
+
+The ContextCite re-run still needs retries added to its prefill client. 9.6 and 9.7
+follow.

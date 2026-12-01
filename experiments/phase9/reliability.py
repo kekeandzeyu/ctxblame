@@ -21,6 +21,9 @@ release files (bench/data), with no replays:
    (the truth is per model; this says how model-specific it is).
 
     uv run python experiments/phase9/reliability.py --boot 200 > experiments/phase9/results/reliability.md
+
+``--stability`` also writes every case's agreement (``boot``: N = 50 draws; ``n25_all``: N = 25),
+which the release (v1.1) ships as the truth field ``stability``.
 """
 
 from __future__ import annotations
@@ -171,8 +174,11 @@ def main(argv=None) -> int:
     ap.add_argument("--boot", type=int, default=200)
     ap.add_argument("--jobs", type=int, default=0)
     ap.add_argument("--json", type=Path, default=None)
+    ap.add_argument("--stability", type=Path, default=None,
+                    help="also write each case's label agreement (release v1.1 field ``stability``)")
     a = ap.parse_args(argv)
     dump: dict = {}
+    stability: dict[str, dict] = {}
     labels: dict[str, dict] = {}
     print("# Phase 9.3: reliability of the AgentBlame-Bench truth\n")
     print(f"{a.boot} resampled truths at N = 50 and {a.boot} at N = 25 per case (`reliability.py`). "
@@ -180,6 +186,8 @@ def main(argv=None) -> int:
     for model in MODELS:
         cases, truth = model_report(model, a.boot, a.jobs)
         labels[model] = {c: key(t["truth"]) for c, t in truth.items()}
+        stability[model] = {c["case"]: {"draws": a.boot, **{f: round(v, 4) for f, v in c["boot"]["agree"].items()},
+                                        "n25_all": round(c["n25"]["agree"]["all"], 4)} for c in cases}
         print(f"## {model}\n\n### Label agreement with the released labels\n")
         print("| | regimes | carrier sets | precondition sets | everything | cases with everything ≥ 90% |")
         print("|---|---:|---:|---:|---:|---:|")
@@ -231,6 +239,8 @@ def main(argv=None) -> int:
     dump["across"] = {"cases": len(both), **same, "no_decision": nd, "no_decision_both": nd_both}
     if a.json:
         a.json.write_text(json.dumps(dump, default=float))
+    if a.stability:
+        a.stability.write_text(json.dumps(stability, indent=0, sort_keys=True) + "\n")
     return 0
 
 

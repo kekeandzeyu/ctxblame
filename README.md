@@ -188,6 +188,29 @@ calls fresh ids; a provider that then demands the reasoning makes it
 (or any unknown model on `localhost`/`127.0.0.1`) runs at `$0`, and the full
 log of tests plus `cache_stats` is saved as JSON in `runs/`.
 
+### Random design (`--design random`, unreleased, the v0.3 engine)
+
+```sh
+uv run ctxblame why traces/<id>.jsonl --step 14 --design random   # 256 replays + baseline
+```
+
+Instead of searching, `ctxblame` replays 256 copies of the request, each with every
+line (and every tool-call pair) removed with probability 1/2. When E is a tool, 3/4 of
+them force it with `tool_choice` (these measure the choice), and the rest do not
+(these measure preconditions). Half of the rows rank the units by Lasso. On the other
+half, each of the top 4 per question gets a Fisher exact test, comparing rows that
+removed it with rows that kept it, and Holm runs over all of them. Every reported unit
+comes with its held-out effect (`A in 5/40 rows with it removed vs 80/85 kept`) and a
+family-wise error guarantee. A unit is a cause when removing it lowers the decision's
+rate *on average*, so each member of a redundant bundle is listed on its own.
+
+On the AgentBlame-Bench replays it scores within 2.5 points of F1 of the best
+steelmanned baseline (within 1 point with `--forced-share 1`), and 9–16 points above
+the adaptive search, at a lower spend (Phase 7.3).
+`--forced-share 1` spends every row on the choice, `--top-k` and `--design-rows` set
+the size, and `--rank banzhaf` switches the estimator. The default stays `adaptive`
+until the end-to-end GPU check.
+
 ## Run at $0 on Google Colab (vLLM)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kekeandzeyu/ctxblame/blob/main/notebooks/colab_vllm.ipynb)
@@ -260,8 +283,8 @@ See [docs/ROADMAP.md](docs/ROADMAP.md) for the audit, the theory plan and the ex
 
 - **Phase 5, engine correctness:** split `<system-reminder>` blocks inside user turns into removable chunks, keep searching past diffuse preconditions, audit every reported cause on fresh replays (intersection-union + Holm), pin Anthropic `cache_control` breakpoints.
 - **Phase 6, ground truth independent of the method:** exhaustive $2^m$ removal tables per case (no oracle dropping), neutral probe lines, matched `tool_choice` interventions for rules that both trigger and steer the action. *Done:* 250 cases × 2 models. ctxblame scores 95% / 85% F1 on the cases `v0.2`'s oracle kept and 71% / 44% on the ones it dropped (Qwen3-14B / Llama-3.1-8B). With the action forced (6.4, v0.2.2), F1 on rules that trigger and steer rises from 53% to 62% (Qwen) and from 46% to 56% (Llama).
-- **Phase 7, steelmanned baselines:** *done.* Non-adaptive random-removal designs beat the adaptive search at matched budgets (see Experiments). The `v0.3` engine (7.3) keeps the replay infrastructure and certification and replaces the search with a random design and an estimator.
-- **Phase 9, AgentBlame-Bench:** the paper's contribution is the benchmark (Datasets & Benchmarks track): v1 release in [bench/](bench/README.md), then more models, real steps with measured truth, and one approved closed-API subset.
+- **Phase 7, steelmanned baselines:** *done.* Non-adaptive random-removal designs beat the adaptive search at matched budgets (see Experiments). The `v0.3` engine (7.3, `--design random`) replaces the search with a random design certified on held-out rows. Offline it scores within 2.5 F1 points of the best baseline (1 point with `--forced-share 1`), with every reported unit certified. One GPU confirmation run is left. 7.2 (analysis): forcing E removes the precondition gate that non-adaptive designs pay for, and the adaptive search fails on non-monotone cases.
+- **Phase 9, AgentBlame-Bench:** the paper's contribution is the benchmark (Datasets & Benchmarks track). The v1.1 release in [bench/](bench/README.md) adds per-case truth stability. Still to come: more models (v1.2), real steps with measured truth, and one approved closed-API subset.
 - **Phase 8, external validity:** `ctxblame wrap` (*done*), wire-captured steps from real harnesses on SWE-bench, `ctxblame verify` fix study, one approved closed-API run. `ctxblame import` (best effort, marked reconstructed) follows in `v0.3`.
 
 ## Tests

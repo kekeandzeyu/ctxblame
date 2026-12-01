@@ -1,6 +1,6 @@
 {
  "name": "AgentBlame-Bench",
- "version": "1.0",
+ "version": "1.1",
  "cases": 250,
  "generator": "experiments/phase6/cases6.py phase6_cases(n=250, seed=0)",
  "chunker": "ctxblame 0.2.2 (chunk_request; units as experiments/phase7/baselines.py)",
@@ -9,7 +9,12 @@
   "thresholds": "half the base rates, 95% Wilson intervals (ambiguous when straddling)",
   "min_given": 10,
   "stable_min": 0.5,
-  "forced": "E forced by tool_choice where 6.4 measured it (p64c forced tables)"
+  "forced": "E forced by tool_choice where 6.4 measured it (p64c forced tables)",
+  "stability": {
+   "draws": 200,
+   "stable_share": 0.9,
+   "method": "each cell's counts redrawn from their Jeffreys posterior and the case relabelled (experiments/phase9/reliability.py); stability = share of draws whose regimes, carrier and precondition sets and roles all equal the released labels"
+  }
  },
  "serving": {
   "engine": "vLLM 0.34.0",
@@ -42,7 +47,8 @@
     "precondition_gated": 23,
     "probe_interaction": 26,
     "single": 72
-   }
+   },
+   "stable_cases": 212
   },
   "llama3.1-8b": {
    "weights": "meta-llama/Llama-3.1-8B-Instruct",
@@ -65,7 +71,8 @@
     "precondition_gated": 15,
     "probe_interaction": 30,
     "single": 57
-   }
+   },
+   "stable_cases": 160
   }
  },
  "reference": {

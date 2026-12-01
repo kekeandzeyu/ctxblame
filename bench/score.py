@@ -2,6 +2,7 @@
 
     python bench/score.py --model qwen3-14b my_method.jsonl [more.jsonl ...]
     python bench/score.py --model qwen3-14b --compare A.jsonl B.jsonl     # paired, B - A
+    python bench/score.py --model qwen3-14b --stable mine.jsonl          # stable cases only (v1.1)
 
 A report file has one JSON object per line:
 
@@ -28,6 +29,9 @@ Per case and seed (as experiments/phase6/score6.py):
   negatives correct        regime ``negative``: no planted element reported as a cause
   abstained                regime ``no_decision`` (the full context does not take A
                            in half its replies): no cause reported at all
+
+``--stable [S]`` (v1.1) scores only the cases whose truth ``stability`` is at least S
+(default 0.9): the share of resampled truths whose labels all equal the released ones.
 """
 
 from __future__ import annotations
@@ -46,9 +50,16 @@ HEAD = ("F1", "recall", "precision", "precond. separated", "precond. blamed", "n
         "negatives correct", "abstained (no_decision)", "explains another decision", "unplanted members", "replays")
 
 
-def load_truth(model: str, data: Path = DATA) -> dict[str, dict]:
+STABLE = 0.9
+
+
+def load_truth(model: str, data: Path = DATA, stable: float | None = None) -> dict[str, dict]:
+    """case -> truth row; with ``stable``, only the cases whose ``stability`` is at least that."""
     with (data / "truth" / f"{model}.jsonl").open() as f:
-        return {r["case"]: r for r in map(json.loads, f)}
+        rows = {r["case"]: r for r in map(json.loads, f)}
+    if stable is None:
+        return rows
+    return {c: r for c, r in rows.items() if r.get("stability", 0.0) >= stable}
 
 
 def load_reports(path: Path) -> list[dict]:
@@ -164,12 +175,15 @@ def main(argv=None) -> int:
     ap.add_argument("--data", type=Path, default=DATA)
     ap.add_argument("--by-regime", action="store_true", help="one table per report file, by regime")
     ap.add_argument("--compare", action="store_true", help="exactly two files: paired F1 difference (second - first)")
+    ap.add_argument("--stable", type=float, nargs="?", const=STABLE, default=None, metavar="S",
+                    help=f"only cases whose truth stability is at least S (default {STABLE})")
     ap.add_argument("--json", type=Path, default=None)
     a = ap.parse_args(argv)
-    truth = load_truth(a.model, a.data)
+    truth = load_truth(a.model, a.data, a.stable)
     scored = {p: score_rows(truth, load_reports(p)) for p in a.reports}
     out = {str(p): by_group(rows) for p, rows in scored.items()}
-    print(f"{len(truth)} cases, truth: {a.model}\n")
+    subset = f", stable cases only (stability >= {a.stable})" if a.stable is not None else ""
+    print(f"{len(truth)} cases, truth: {a.model}{subset}\n")
     print("| reports | cases | " + " | ".join(HEAD) + " |\n|---|---:|" + "---:|" * len(HEAD))
     for p, g in out.items():
         s = g.get("all", {})

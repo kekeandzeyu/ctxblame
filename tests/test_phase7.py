@@ -229,3 +229,32 @@ def test_hybrid_ranking_helpers():
     X = np.array([[1, 0], [0, 1], [1, 1], [0, 0]] * 5, dtype=float)
     y = X[:, 1].copy()  # removing unit 1 is what hurts
     assert list(rank("banzhaf", X, y))[0] == 1 and list(rank("lasso", X, y))[0] == 1
+
+
+def test_certify73_reports_use_the_engine_certification():
+    import certify73
+    raw = sorted((ROOT / "experiments/phase7/results/p71-qwen3-14b/seed0/raw").glob("*.json"))[0]
+    reps = certify73.reports(str(raw))
+    methods = {r["method"] for r in reps}
+    assert "split:fq3+q1:k4:M256" in methods and "split:fq:k4:M128" in methods
+    units = set(json.loads(raw.read_text())["units"])
+    for r in reps:
+        ids = {m["id"] for c in r["report"]["causes"] + r["report"]["preconditions"] for m in c["members"]}
+        assert ids <= units and r["report"]["replays"] in (138, 266, 522)
+
+
+def test_sim73_runs_both_engines_and_a_baseline_on_the_simulated_model():
+    import sim73
+    from ctxblame import blame
+    before = blame.Tester
+    name = "p6/0-1040/tox/system+pre"  # c1 a rule line (the choice), pre a tool-call pair (triggers and steers)
+    out = {e: sim73.one(("qwen3-14b", name, e, 0)) for e in ("adaptive", "random")}
+    assert blame.Tester is before  # the simulator's Tester does not leak
+    rnd = out["random"]["report"]
+    assert rnd["result"] == "causes" and rnd["replays"] >= 256
+    t = sim73._TRUTH["qwen3-14b"][name]
+    from score import element_of
+    assert "c1" in {element_of(m["id"], t["chunks"]) for c in rnd["causes"] for m in c["members"]}
+    assert out["adaptive"]["report"]["result"] == "causes"
+    base = sim73.one(("qwen3-14b", name, "lasso:fq0.5:M256", 0))["report"]
+    assert base["replays"] == 266 and base["causes"]

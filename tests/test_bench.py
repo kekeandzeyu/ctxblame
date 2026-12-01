@@ -98,3 +98,19 @@ def test_abstain_and_paired():
     b = [{"case": f"c{i}", "f1": 0.7} for i in range(20)]
     c = bench_score.paired(a, b)
     assert c["cases"] == 20 and abs(c["diff"] - 0.2) < 1e-9 and c["lo"] - 1e-9 <= 0.2 <= c["hi"] + 1e-9
+
+
+@pytest.mark.parametrize("model", ["qwen3-14b", "llama3.1-8b"])
+def test_stability_matches_reliability_and_filters(model):
+    """v1.1: each truth row's stability is the 9.3 agreement of its labels, and --stable
+    keeps exactly the cases at or above it."""
+    rel = json.loads((ROOT / "experiments" / "phase9" / "results" / "stability.json").read_text())[model]
+    truth = bench_score.load_truth(model, DATA)
+    assert set(truth) == set(rel)
+    for case, t in truth.items():
+        assert t["stability"] == rel[case]["all"] and 0.0 <= t["stability"] <= 1.0
+        assert t["stability_detail"]["draws"] == 200 and t["stability_detail"]["n25_all"] == rel[case]["n25_all"]
+    stable = bench_score.load_truth(model, DATA, stable=0.9)
+    assert set(stable) == {c for c, t in truth.items() if t["stability"] >= 0.9}
+    meta = json.loads((DATA / "meta.json").read_text())
+    assert meta["version"] == "1.1" and meta["models"][model]["stable_cases"] == len(stable)

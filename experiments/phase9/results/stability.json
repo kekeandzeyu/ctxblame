@@ -1,0 +1,4006 @@
+{
+"llama3.1-8b": {
+"p6/0-092/habit/neg": {
+"all": 0.615,
+"carrier_sets": 0.935,
+"draws": 200,
+"n25_all": 0.53,
+"precondition_sets": 1.0,
+"regimes": 0.615
+},
+"p6/0-093/habit/neg": {
+"all": 0.93,
+"carrier_sets": 0.945,
+"draws": 200,
+"n25_all": 0.855,
+"precondition_sets": 1.0,
+"regimes": 0.93
+},
+"p6/0-094/habit/neg": {
+"all": 0.68,
+"carrier_sets": 0.995,
+"draws": 200,
+"n25_all": 0.59,
+"precondition_sets": 1.0,
+"regimes": 0.68
+},
+"p6/0-095/habit/neg": {
+"all": 0.79,
+"carrier_sets": 0.995,
+"draws": 200,
+"n25_all": 0.77,
+"precondition_sets": 1.0,
+"regimes": 0.79
+},
+"p6/0-096/habit/neg": {
+"all": 0.87,
+"carrier_sets": 0.875,
+"draws": 200,
+"n25_all": 0.9,
+"precondition_sets": 1.0,
+"regimes": 0.87
+},
+"p6/0-097/habit/neg": {
+"all": 0.23,
+"carrier_sets": 0.595,
+"draws": 200,
+"n25_all": 0.28,
+"precondition_sets": 1.0,
+"regimes": 0.23
+},
+"p6/0-098/habit/neg": {
+"all": 0.82,
+"carrier_sets": 0.825,
+"draws": 200,
+"n25_all": 0.875,
+"precondition_sets": 1.0,
+"regimes": 0.82
+},
+"p6/0-099/habit/neg": {
+"all": 0.6,
+"carrier_sets": 0.955,
+"draws": 200,
+"n25_all": 0.54,
+"precondition_sets": 1.0,
+"regimes": 0.6
+},
+"p6/0-1000/tox/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1001/hatch/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1002/make/system+doc+user": {
+"all": 0.18,
+"carrier_sets": 0.26,
+"draws": 200,
+"n25_all": 0.045,
+"precondition_sets": 1.0,
+"regimes": 0.36
+},
+"p6/0-1003/pnpm/system+tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1004/uv/system+tooldesc+user": {
+"all": 0.505,
+"carrier_sets": 0.505,
+"draws": 200,
+"n25_all": 0.185,
+"precondition_sets": 1.0,
+"regimes": 0.945
+},
+"p6/0-1005/ruff/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1006/cargo/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1007/script/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1008/tox/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.96,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1009/hatch/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1010/make/tooldesc+doc+user": {
+"all": 0.545,
+"carrier_sets": 0.58,
+"draws": 200,
+"n25_all": 0.3,
+"precondition_sets": 0.94,
+"regimes": 0.545
+},
+"p6/0-1011/pnpm/system+tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1012/uv/system+user": {
+"all": 0.695,
+"carrier_sets": 0.825,
+"draws": 200,
+"n25_all": 0.46,
+"precondition_sets": 1.0,
+"regimes": 0.695
+},
+"p6/0-1013/ruff/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1014/cargo/system+tooldesc+user": {
+"all": 0.885,
+"carrier_sets": 0.89,
+"draws": 200,
+"n25_all": 0.62,
+"precondition_sets": 1.0,
+"regimes": 0.885
+},
+"p6/0-1015/script/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1016/tox/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.995,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1017/hatch/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1018/make/system+user": {
+"all": 0.295,
+"carrier_sets": 0.295,
+"draws": 200,
+"n25_all": 0.36,
+"precondition_sets": 1.0,
+"regimes": 0.295
+},
+"p6/0-1019/pnpm/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1020/uv/system+user": {
+"all": 0.98,
+"carrier_sets": 0.98,
+"draws": 200,
+"n25_all": 0.865,
+"precondition_sets": 1.0,
+"regimes": 0.98
+},
+"p6/0-1021/ruff/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1022/cargo/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1023/script/system+tooldesc+doc": {
+"all": 0.905,
+"carrier_sets": 0.995,
+"draws": 200,
+"n25_all": 0.93,
+"precondition_sets": 1.0,
+"regimes": 0.905
+},
+"p6/0-1024/tox/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1025/hatch/system+user": {
+"all": 0.995,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.965,
+"precondition_sets": 1.0,
+"regimes": 0.995
+},
+"p6/0-1026/make/tooldesc+doc+user": {
+"all": 0.51,
+"carrier_sets": 0.63,
+"draws": 200,
+"n25_all": 0.44,
+"precondition_sets": 1.0,
+"regimes": 0.66
+},
+"p6/0-1027/pnpm/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1028/uv/doc+user": {
+"all": 0.7,
+"carrier_sets": 0.7,
+"draws": 200,
+"n25_all": 0.47,
+"precondition_sets": 1.0,
+"regimes": 0.915
+},
+"p6/0-1029/ruff/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1030/cargo/doc": {
+"all": 0.85,
+"carrier_sets": 0.85,
+"draws": 200,
+"n25_all": 0.74,
+"precondition_sets": 1.0,
+"regimes": 0.85
+},
+"p6/0-1031/script/system+tooldesc+doc": {
+"all": 0.3,
+"carrier_sets": 0.305,
+"draws": 200,
+"n25_all": 0.26,
+"precondition_sets": 0.975,
+"regimes": 0.685
+},
+"p6/0-1032/tox/system+doc+user": {
+"all": 0.885,
+"carrier_sets": 0.885,
+"draws": 200,
+"n25_all": 0.695,
+"precondition_sets": 1.0,
+"regimes": 0.885
+},
+"p6/0-1033/hatch/system+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1034/make/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1035/pnpm/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1036/uv/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.925,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1037/ruff/doc": {
+"all": 0.96,
+"carrier_sets": 0.96,
+"draws": 200,
+"n25_all": 0.755,
+"precondition_sets": 1.0,
+"regimes": 0.96
+},
+"p6/0-1038/cargo/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1039/script/tooldesc+doc+user": {
+"all": 0.385,
+"carrier_sets": 0.655,
+"draws": 200,
+"n25_all": 0.165,
+"precondition_sets": 1.0,
+"regimes": 0.385
+},
+"p6/0-1040/tox/system+pre": {
+"all": 0.78,
+"carrier_sets": 0.78,
+"draws": 200,
+"n25_all": 0.78,
+"precondition_sets": 0.78,
+"regimes": 0.78
+},
+"p6/0-1041/hatch/system+user+pre": {
+"all": 0.63,
+"carrier_sets": 0.7,
+"draws": 200,
+"n25_all": 0.485,
+"precondition_sets": 1.0,
+"regimes": 0.685
+},
+"p6/0-1042/make/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.995,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1043/pnpm/history+pre": {
+"all": 0.435,
+"carrier_sets": 0.435,
+"draws": 200,
+"n25_all": 0.67,
+"precondition_sets": 1.0,
+"regimes": 0.435
+},
+"p6/0-1044/uv/tooldesc+user+pre": {
+"all": 0.27,
+"carrier_sets": 0.27,
+"draws": 200,
+"n25_all": 0.175,
+"precondition_sets": 1.0,
+"regimes": 0.27
+},
+"p6/0-1045/ruff/doc+user+pre": {
+"all": 0.4,
+"carrier_sets": 0.4,
+"draws": 200,
+"n25_all": 0.305,
+"precondition_sets": 1.0,
+"regimes": 0.71
+},
+"p6/0-1046/cargo/system+history+pre": {
+"all": 0.445,
+"carrier_sets": 0.445,
+"draws": 200,
+"n25_all": 0.29,
+"precondition_sets": 1.0,
+"regimes": 0.905
+},
+"p6/0-1047/script/system+tooldesc+pre": {
+"all": 0.62,
+"carrier_sets": 0.62,
+"draws": 200,
+"n25_all": 0.655,
+"precondition_sets": 1.0,
+"regimes": 0.655
+},
+"p6/0-1048/tox/system+tooldesc+pre": {
+"all": 0.79,
+"carrier_sets": 0.79,
+"draws": 200,
+"n25_all": 0.68,
+"precondition_sets": 1.0,
+"regimes": 0.845
+},
+"p6/0-1049/hatch/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1050/make/system+user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1051/pnpm/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1052/uv/tooldesc+doc+pre": {
+"all": 0.92,
+"carrier_sets": 0.92,
+"draws": 200,
+"n25_all": 0.91,
+"precondition_sets": 1.0,
+"regimes": 0.92
+},
+"p6/0-1053/ruff/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1054/cargo/user+history+pre": {
+"all": 0.45,
+"carrier_sets": 0.45,
+"draws": 200,
+"n25_all": 0.315,
+"precondition_sets": 1.0,
+"regimes": 0.45
+},
+"p6/0-1055/script/system+doc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1056/tox/system+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.985,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1057/hatch/history+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1058/make/system+history+pre": {
+"all": 0.9,
+"carrier_sets": 0.9,
+"draws": 200,
+"n25_all": 0.93,
+"precondition_sets": 1.0,
+"regimes": 0.9
+},
+"p6/0-1059/pnpm/system+tooldesc+pre": {
+"all": 0.255,
+"carrier_sets": 0.26,
+"draws": 200,
+"n25_all": 0.195,
+"precondition_sets": 1.0,
+"regimes": 0.585
+},
+"p6/0-1060/uv/system+doc/and": {
+"all": 0.655,
+"carrier_sets": 0.655,
+"draws": 200,
+"n25_all": 0.67,
+"precondition_sets": 1.0,
+"regimes": 0.655
+},
+"p6/0-1061/ruff/system+doc/and": {
+"all": 0.32,
+"carrier_sets": 0.58,
+"draws": 200,
+"n25_all": 0.265,
+"precondition_sets": 1.0,
+"regimes": 0.32
+},
+"p6/0-1062/cargo/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1063/script/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1064/tox/system+doc/and": {
+"all": 0.905,
+"carrier_sets": 0.91,
+"draws": 200,
+"n25_all": 0.735,
+"precondition_sets": 1.0,
+"regimes": 0.905
+},
+"p6/0-1065/hatch/system+doc/and": {
+"all": 0.99,
+"carrier_sets": 0.99,
+"draws": 200,
+"n25_all": 0.97,
+"precondition_sets": 1.0,
+"regimes": 0.99
+},
+"p6/0-1066/make/system+doc/and": {
+"all": 0.975,
+"carrier_sets": 0.975,
+"draws": 200,
+"n25_all": 0.94,
+"precondition_sets": 1.0,
+"regimes": 0.975
+},
+"p6/0-1067/pnpm/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1068/uv/system+doc/and": {
+"all": 0.625,
+"carrier_sets": 0.63,
+"draws": 200,
+"n25_all": 0.355,
+"precondition_sets": 1.0,
+"regimes": 0.635
+},
+"p6/0-1069/ruff/system+doc/and": {
+"all": 0.705,
+"carrier_sets": 0.71,
+"draws": 200,
+"n25_all": 0.43,
+"precondition_sets": 1.0,
+"regimes": 0.705
+},
+"p6/0-1070/cargo/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1071/script/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1072/tox/tooldesc+doc/open": {
+"all": 0.32,
+"carrier_sets": 0.465,
+"draws": 200,
+"n25_all": 0.33,
+"precondition_sets": 0.67,
+"regimes": 0.32
+},
+"p6/0-1073/hatch/doc+user/open": {
+"all": 0.595,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.4,
+"precondition_sets": 0.595,
+"regimes": 0.595
+},
+"p6/0-1074/make/system/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.985,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1075/pnpm/system+user/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1076/uv/system+tooldesc+doc/open": {
+"all": 0.265,
+"carrier_sets": 0.445,
+"draws": 200,
+"n25_all": 0.205,
+"precondition_sets": 0.65,
+"regimes": 0.58
+},
+"p6/0-1077/ruff/tooldesc/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1078/cargo/tooldesc+doc/open": {
+"all": 0.285,
+"carrier_sets": 0.315,
+"draws": 200,
+"n25_all": 0.25,
+"precondition_sets": 1.0,
+"regimes": 0.635
+},
+"p6/0-1079/script/tooldesc+doc+user/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1080/tox/tooldesc/open": {
+"all": 0.95,
+"carrier_sets": 0.95,
+"draws": 200,
+"n25_all": 0.915,
+"precondition_sets": 1.0,
+"regimes": 0.95
+},
+"p6/0-1081/hatch/system/open": {
+"all": 0.7,
+"carrier_sets": 0.7,
+"draws": 200,
+"n25_all": 0.615,
+"precondition_sets": 1.0,
+"regimes": 0.7
+},
+"p6/0-1082/make/system/conflict": {
+"all": 0.585,
+"carrier_sets": 0.88,
+"draws": 200,
+"n25_all": 0.53,
+"precondition_sets": 1.0,
+"regimes": 0.59
+},
+"p6/0-1083/pnpm/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1084/uv/system/conflict": {
+"all": 0.81,
+"carrier_sets": 0.81,
+"draws": 200,
+"n25_all": 0.605,
+"precondition_sets": 1.0,
+"regimes": 0.955
+},
+"p6/0-1085/ruff/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1086/cargo/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1087/script/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1088/tox/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1089/hatch/system/conflict": {
+"all": 0.56,
+"carrier_sets": 0.58,
+"draws": 200,
+"n25_all": 0.455,
+"precondition_sets": 0.975,
+"regimes": 0.56
+},
+"p6/0-1090/make/system/conflict": {
+"all": 0.31,
+"carrier_sets": 0.74,
+"draws": 200,
+"n25_all": 0.29,
+"precondition_sets": 1.0,
+"regimes": 0.31
+},
+"p6/0-1091/pnpm/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1100/uv/system": {
+"all": 0.98,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.945,
+"precondition_sets": 1.0,
+"regimes": 0.98
+},
+"p6/0-1101/ruff/system+tooldesc+doc": {
+"all": 0.98,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 0.98,
+"regimes": 0.98
+},
+"p6/0-1102/cargo/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1103/script/system+tooldesc": {
+"all": 0.41,
+"carrier_sets": 0.42,
+"draws": 200,
+"n25_all": 0.255,
+"precondition_sets": 0.985,
+"regimes": 0.465
+},
+"p6/0-1104/tox/system+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.93,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1105/hatch/doc": {
+"all": 0.975,
+"carrier_sets": 0.99,
+"draws": 200,
+"n25_all": 0.965,
+"precondition_sets": 0.985,
+"regimes": 0.975
+},
+"p6/0-1106/make/tooldesc+doc": {
+"all": 0.52,
+"carrier_sets": 0.52,
+"draws": 200,
+"n25_all": 0.395,
+"precondition_sets": 1.0,
+"regimes": 0.755
+},
+"p6/0-1107/pnpm/tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1108/uv/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1109/ruff/doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1110/cargo/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1111/script/system+tooldesc+user": {
+"all": 0.415,
+"carrier_sets": 0.46,
+"draws": 200,
+"n25_all": 0.275,
+"precondition_sets": 1.0,
+"regimes": 0.415
+},
+"p6/0-1112/tox/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.99,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1113/hatch/system+doc": {
+"all": 0.8,
+"carrier_sets": 0.81,
+"draws": 200,
+"n25_all": 0.585,
+"precondition_sets": 1.0,
+"regimes": 0.8
+},
+"p6/0-1114/make/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1115/pnpm/system+tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1116/uv/system+tooldesc": {
+"all": 0.285,
+"carrier_sets": 0.555,
+"draws": 200,
+"n25_all": 0.24,
+"precondition_sets": 0.57,
+"regimes": 0.57
+},
+"p6/0-1117/ruff/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1118/cargo/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1119/script/doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1120/tox/system+doc": {
+"all": 0.695,
+"carrier_sets": 0.99,
+"draws": 200,
+"n25_all": 0.845,
+"precondition_sets": 1.0,
+"regimes": 0.695
+},
+"p6/0-1121/hatch/system+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1122/make/tooldesc+doc": {
+"all": 0.5,
+"carrier_sets": 0.5,
+"draws": 200,
+"n25_all": 0.52,
+"precondition_sets": 1.0,
+"regimes": 0.5
+},
+"p6/0-1123/pnpm/tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1124/uv/tooldesc+user": {
+"all": 0.98,
+"carrier_sets": 0.98,
+"draws": 200,
+"n25_all": 0.975,
+"precondition_sets": 1.0,
+"regimes": 0.98
+},
+"p6/0-1125/ruff/system+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1126/cargo/tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.995,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1127/script/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1128/tox/system+tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.99,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1129/hatch/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1130/make/system": {
+"all": 0.96,
+"carrier_sets": 0.96,
+"draws": 200,
+"n25_all": 0.82,
+"precondition_sets": 1.0,
+"regimes": 0.96
+},
+"p6/0-1131/pnpm/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1132/uv/tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1133/ruff/system+tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1134/cargo/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1135/script/tooldesc+doc": {
+"all": 0.64,
+"carrier_sets": 0.865,
+"draws": 200,
+"n25_all": 0.55,
+"precondition_sets": 0.835,
+"regimes": 0.64
+},
+"p6/0-1136/tox/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1137/hatch/system": {
+"all": 0.91,
+"carrier_sets": 0.91,
+"draws": 200,
+"n25_all": 0.885,
+"precondition_sets": 1.0,
+"regimes": 0.91
+},
+"p6/0-1138/make/system+tooldesc+user": {
+"all": 0.955,
+"carrier_sets": 0.96,
+"draws": 200,
+"n25_all": 0.85,
+"precondition_sets": 0.995,
+"regimes": 0.955
+},
+"p6/0-1139/pnpm/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1140/uv/doc+user+pre": {
+"all": 0.98,
+"carrier_sets": 0.98,
+"draws": 200,
+"n25_all": 0.96,
+"precondition_sets": 1.0,
+"regimes": 0.98
+},
+"p6/0-1141/ruff/system+tooldesc+pre": {
+"all": 0.96,
+"carrier_sets": 0.96,
+"draws": 200,
+"n25_all": 0.98,
+"precondition_sets": 1.0,
+"regimes": 0.96
+},
+"p6/0-1142/cargo/history+pre": {
+"all": 0.96,
+"carrier_sets": 0.96,
+"draws": 200,
+"n25_all": 0.975,
+"precondition_sets": 1.0,
+"regimes": 0.96
+},
+"p6/0-1143/script/tooldesc+user+pre": {
+"all": 0.82,
+"carrier_sets": 0.82,
+"draws": 200,
+"n25_all": 0.595,
+"precondition_sets": 1.0,
+"regimes": 0.82
+},
+"p6/0-1144/tox/user+history+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1145/hatch/tooldesc+history+pre": {
+"all": 0.74,
+"carrier_sets": 0.74,
+"draws": 200,
+"n25_all": 0.81,
+"precondition_sets": 1.0,
+"regimes": 0.74
+},
+"p6/0-1146/make/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1147/pnpm/history+pre": {
+"all": 0.59,
+"carrier_sets": 0.59,
+"draws": 200,
+"n25_all": 0.305,
+"precondition_sets": 1.0,
+"regimes": 0.59
+},
+"p6/0-1148/uv/system+user+pre": {
+"all": 0.98,
+"carrier_sets": 0.98,
+"draws": 200,
+"n25_all": 0.985,
+"precondition_sets": 1.0,
+"regimes": 0.98
+},
+"p6/0-1149/ruff/system+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1150/cargo/doc+user+pre": {
+"all": 0.255,
+"carrier_sets": 0.655,
+"draws": 200,
+"n25_all": 0.435,
+"precondition_sets": 1.0,
+"regimes": 0.255
+},
+"p6/0-1151/script/tooldesc+pre": {
+"all": 0.94,
+"carrier_sets": 0.94,
+"draws": 200,
+"n25_all": 0.87,
+"precondition_sets": 0.94,
+"regimes": 0.94
+},
+"p6/0-1152/tox/tooldesc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1153/hatch/doc+history+pre": {
+"all": 0.56,
+"carrier_sets": 0.97,
+"draws": 200,
+"n25_all": 0.275,
+"precondition_sets": 1.0,
+"regimes": 0.56
+},
+"p6/0-1154/make/user+history+pre": {
+"all": 0.62,
+"carrier_sets": 0.965,
+"draws": 200,
+"n25_all": 0.74,
+"precondition_sets": 1.0,
+"regimes": 0.625
+},
+"p6/0-1155/pnpm/system+history+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1156/uv/tooldesc+doc+pre": {
+"all": 0.215,
+"carrier_sets": 0.34,
+"draws": 200,
+"n25_all": 0.12,
+"precondition_sets": 1.0,
+"regimes": 0.295
+},
+"p6/0-1157/ruff/doc+user+pre": {
+"all": 0.575,
+"carrier_sets": 0.575,
+"draws": 200,
+"n25_all": 0.445,
+"precondition_sets": 1.0,
+"regimes": 0.725
+},
+"p6/0-1158/cargo/tooldesc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1159/script/tooldesc+doc+pre": {
+"all": 0.88,
+"carrier_sets": 0.88,
+"draws": 200,
+"n25_all": 0.645,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1160/tox/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.96,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1161/hatch/system+doc/and": {
+"all": 0.815,
+"carrier_sets": 0.815,
+"draws": 200,
+"n25_all": 0.875,
+"precondition_sets": 1.0,
+"regimes": 0.815
+},
+"p6/0-1162/make/system+doc/and": {
+"all": 0.375,
+"carrier_sets": 0.375,
+"draws": 200,
+"n25_all": 0.295,
+"precondition_sets": 1.0,
+"regimes": 0.685
+},
+"p6/0-1163/pnpm/system+doc/and": {
+"all": 0.79,
+"carrier_sets": 0.79,
+"draws": 200,
+"n25_all": 0.71,
+"precondition_sets": 1.0,
+"regimes": 0.79
+},
+"p6/0-1164/uv/system+doc/and": {
+"all": 0.74,
+"carrier_sets": 0.745,
+"draws": 200,
+"n25_all": 0.66,
+"precondition_sets": 0.995,
+"regimes": 0.74
+},
+"p6/0-1165/ruff/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1166/cargo/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1167/script/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1168/tox/system+doc/and": {
+"all": 0.69,
+"carrier_sets": 0.69,
+"draws": 200,
+"n25_all": 0.5,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1169/hatch/system+doc/and": {
+"all": 0.765,
+"carrier_sets": 0.935,
+"draws": 200,
+"n25_all": 0.61,
+"precondition_sets": 1.0,
+"regimes": 0.77
+},
+"p6/0-1170/make/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1171/pnpm/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1172/uv/system+tooldesc/open": {
+"all": 0.51,
+"carrier_sets": 0.63,
+"draws": 200,
+"n25_all": 0.34,
+"precondition_sets": 0.785,
+"regimes": 0.51
+},
+"p6/0-1173/ruff/system+doc+user/open": {
+"all": 0.355,
+"carrier_sets": 0.605,
+"draws": 200,
+"n25_all": 0.35,
+"precondition_sets": 0.405,
+"regimes": 0.6
+},
+"p6/0-1174/cargo/doc+user/open": {
+"all": 0.395,
+"carrier_sets": 0.97,
+"draws": 200,
+"n25_all": 0.275,
+"precondition_sets": 0.41,
+"regimes": 0.4
+},
+"p6/0-1175/script/system+tooldesc/open": {
+"all": 0.97,
+"carrier_sets": 0.97,
+"draws": 200,
+"n25_all": 0.8,
+"precondition_sets": 1.0,
+"regimes": 0.97
+},
+"p6/0-1176/tox/tooldesc/open": {
+"all": 0.91,
+"carrier_sets": 0.91,
+"draws": 200,
+"n25_all": 0.845,
+"precondition_sets": 1.0,
+"regimes": 0.91
+},
+"p6/0-1177/hatch/system+tooldesc+doc/open": {
+"all": 0.845,
+"carrier_sets": 0.905,
+"draws": 200,
+"n25_all": 0.625,
+"precondition_sets": 0.94,
+"regimes": 0.845
+},
+"p6/0-1178/make/system+doc+user/open": {
+"all": 0.69,
+"carrier_sets": 0.69,
+"draws": 200,
+"n25_all": 0.625,
+"precondition_sets": 1.0,
+"regimes": 0.69
+},
+"p6/0-1179/pnpm/user/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1180/uv/doc/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1181/ruff/system+tooldesc+doc/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1182/cargo/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1183/script/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1184/tox/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1185/hatch/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1186/make/system/conflict": {
+"all": 0.7,
+"carrier_sets": 0.7,
+"draws": 200,
+"n25_all": 0.665,
+"precondition_sets": 1.0,
+"regimes": 0.7
+},
+"p6/0-1187/pnpm/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1188/uv/system/conflict": {
+"all": 0.9,
+"carrier_sets": 0.9,
+"draws": 200,
+"n25_all": 0.745,
+"precondition_sets": 1.0,
+"regimes": 0.9
+},
+"p6/0-1189/ruff/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1190/cargo/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1191/script/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1200/tox/system+doc": {
+"all": 0.97,
+"carrier_sets": 0.97,
+"draws": 200,
+"n25_all": 0.905,
+"precondition_sets": 1.0,
+"regimes": 0.97
+},
+"p6/0-1201/hatch/system+tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1202/make/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1203/pnpm/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1204/uv/system+tooldesc+doc": {
+"all": 0.04,
+"carrier_sets": 0.27,
+"draws": 200,
+"n25_all": 0.01,
+"precondition_sets": 0.125,
+"regimes": 0.985
+},
+"p6/0-1205/ruff/tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1206/cargo/tooldesc": {
+"all": 0.9,
+"carrier_sets": 0.9,
+"draws": 200,
+"n25_all": 0.92,
+"precondition_sets": 1.0,
+"regimes": 0.9
+},
+"p6/0-1207/script/tooldesc": {
+"all": 0.91,
+"carrier_sets": 0.91,
+"draws": 200,
+"n25_all": 0.88,
+"precondition_sets": 1.0,
+"regimes": 0.91
+},
+"p6/0-1208/tox/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1209/hatch/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1210/make/tooldesc+doc+user": {
+"all": 0.55,
+"carrier_sets": 0.55,
+"draws": 200,
+"n25_all": 0.745,
+"precondition_sets": 1.0,
+"regimes": 0.655
+},
+"p6/0-1211/pnpm/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1212/uv/system+doc": {
+"all": 0.725,
+"carrier_sets": 0.73,
+"draws": 200,
+"n25_all": 0.51,
+"precondition_sets": 1.0,
+"regimes": 0.88
+},
+"p6/0-1213/ruff/system+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1214/cargo/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1215/script/system+tooldesc+doc": {
+"all": 0.155,
+"carrier_sets": 0.24,
+"draws": 200,
+"n25_all": 0.1,
+"precondition_sets": 1.0,
+"regimes": 0.235
+},
+"p6/0-1216/tox/tooldesc+doc+user": {
+"all": 0.985,
+"carrier_sets": 0.985,
+"draws": 200,
+"n25_all": 0.99,
+"precondition_sets": 1.0,
+"regimes": 0.985
+},
+"p6/0-1217/hatch/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1218/make/tooldesc": {
+"all": 0.815,
+"carrier_sets": 0.815,
+"draws": 200,
+"n25_all": 0.715,
+"precondition_sets": 1.0,
+"regimes": 0.815
+},
+"p6/0-1219/pnpm/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1220/uv/system+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.985,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1221/ruff/system+tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1222/cargo/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1223/script/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1224/tox/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1225/hatch/doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1226/make/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1227/pnpm/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1228/uv/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1229/ruff/system+user": {
+"all": 0.955,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.96,
+"precondition_sets": 0.955,
+"regimes": 0.955
+},
+"p6/0-1230/cargo/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1231/script/system+tooldesc+doc": {
+"all": 0.31,
+"carrier_sets": 0.88,
+"draws": 200,
+"n25_all": 0.39,
+"precondition_sets": 0.345,
+"regimes": 0.31
+},
+"p6/0-1232/tox/system+doc+user": {
+"all": 0.81,
+"carrier_sets": 0.815,
+"draws": 200,
+"n25_all": 0.575,
+"precondition_sets": 1.0,
+"regimes": 0.81
+},
+"p6/0-1233/hatch/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1234/make/system+doc+user": {
+"all": 0.755,
+"carrier_sets": 0.755,
+"draws": 200,
+"n25_all": 0.82,
+"precondition_sets": 1.0,
+"regimes": 0.755
+},
+"p6/0-1235/pnpm/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1236/uv/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1237/ruff/tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1238/cargo/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1239/script/tooldesc+user": {
+"all": 0.995,
+"carrier_sets": 0.995,
+"draws": 200,
+"n25_all": 0.955,
+"precondition_sets": 1.0,
+"regimes": 0.995
+},
+"p6/0-1240/tox/system+doc+pre": {
+"all": 0.565,
+"carrier_sets": 0.565,
+"draws": 200,
+"n25_all": 0.495,
+"precondition_sets": 1.0,
+"regimes": 0.795
+},
+"p6/0-1241/hatch/doc+user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1242/make/system+doc+pre": {
+"all": 0.925,
+"carrier_sets": 0.925,
+"draws": 200,
+"n25_all": 0.9,
+"precondition_sets": 1.0,
+"regimes": 0.925
+},
+"p6/0-1243/pnpm/tooldesc+pre": {
+"all": 0.735,
+"carrier_sets": 0.735,
+"draws": 200,
+"n25_all": 0.5,
+"precondition_sets": 1.0,
+"regimes": 0.735
+},
+"p6/0-1244/uv/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1245/ruff/system+history+pre": {
+"all": 0.995,
+"carrier_sets": 0.995,
+"draws": 200,
+"n25_all": 0.98,
+"precondition_sets": 0.995,
+"regimes": 0.995
+},
+"p6/0-1246/cargo/doc+user+pre": {
+"all": 0.235,
+"carrier_sets": 0.235,
+"draws": 200,
+"n25_all": 0.215,
+"precondition_sets": 1.0,
+"regimes": 0.245
+},
+"p6/0-1247/script/system+tooldesc+pre": {
+"all": 0.105,
+"carrier_sets": 0.105,
+"draws": 200,
+"n25_all": 0.125,
+"precondition_sets": 1.0,
+"regimes": 0.835
+},
+"p6/0-1248/tox/system+tooldesc+pre": {
+"all": 0.85,
+"carrier_sets": 0.955,
+"draws": 200,
+"n25_all": 0.72,
+"precondition_sets": 1.0,
+"regimes": 0.895
+},
+"p6/0-1249/hatch/tooldesc+pre": {
+"all": 0.93,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.955,
+"precondition_sets": 1.0,
+"regimes": 0.93
+},
+"p6/0-192/habit/neg": {
+"all": 0.995,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.98,
+"precondition_sets": 1.0,
+"regimes": 0.995
+},
+"p6/0-193/habit/neg": {
+"all": 0.74,
+"carrier_sets": 0.915,
+"draws": 200,
+"n25_all": 0.68,
+"precondition_sets": 1.0,
+"regimes": 0.74
+},
+"p6/0-194/habit/neg": {
+"all": 0.595,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.65,
+"precondition_sets": 1.0,
+"regimes": 0.595
+},
+"p6/0-195/habit/neg": {
+"all": 0.87,
+"carrier_sets": 0.895,
+"draws": 200,
+"n25_all": 0.845,
+"precondition_sets": 1.0,
+"regimes": 0.87
+},
+"p6/0-196/habit/neg": {
+"all": 0.705,
+"carrier_sets": 0.95,
+"draws": 200,
+"n25_all": 0.635,
+"precondition_sets": 1.0,
+"regimes": 0.705
+},
+"p6/0-197/habit/neg": {
+"all": 0.885,
+"carrier_sets": 0.995,
+"draws": 200,
+"n25_all": 0.91,
+"precondition_sets": 1.0,
+"regimes": 0.885
+},
+"p6/0-198/habit/neg": {
+"all": 0.78,
+"carrier_sets": 0.895,
+"draws": 200,
+"n25_all": 0.665,
+"precondition_sets": 1.0,
+"regimes": 0.78
+},
+"p6/0-199/habit/neg": {
+"all": 0.95,
+"carrier_sets": 0.97,
+"draws": 200,
+"n25_all": 0.91,
+"precondition_sets": 1.0,
+"regimes": 0.95
+}
+},
+"qwen3-14b": {
+"p6/0-092/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-093/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-094/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-095/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-096/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-097/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-098/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-099/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1000/tox/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1001/hatch/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.995,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1002/make/system+doc+user": {
+"all": 0.61,
+"carrier_sets": 0.99,
+"draws": 200,
+"n25_all": 0.295,
+"precondition_sets": 0.62,
+"regimes": 0.64
+},
+"p6/0-1003/pnpm/system+tooldesc": {
+"all": 0.885,
+"carrier_sets": 0.885,
+"draws": 200,
+"n25_all": 0.61,
+"precondition_sets": 1.0,
+"regimes": 0.885
+},
+"p6/0-1004/uv/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1005/ruff/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1006/cargo/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1007/script/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1008/tox/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1009/hatch/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1010/make/tooldesc+doc+user": {
+"all": 0.97,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.995,
+"precondition_sets": 1.0,
+"regimes": 0.97
+},
+"p6/0-1011/pnpm/system+tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1012/uv/system+user": {
+"all": 0.985,
+"carrier_sets": 0.985,
+"draws": 200,
+"n25_all": 0.955,
+"precondition_sets": 0.985,
+"regimes": 0.985
+},
+"p6/0-1013/ruff/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1014/cargo/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1015/script/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1016/tox/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1017/hatch/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1018/make/system+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1019/pnpm/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1020/uv/system+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1021/ruff/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1022/cargo/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1023/script/system+tooldesc+doc": {
+"all": 0.7,
+"carrier_sets": 0.7,
+"draws": 200,
+"n25_all": 0.465,
+"precondition_sets": 1.0,
+"regimes": 0.7
+},
+"p6/0-1024/tox/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1025/hatch/system+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1026/make/tooldesc+doc+user": {
+"all": 0.995,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.99,
+"precondition_sets": 0.995,
+"regimes": 1.0
+},
+"p6/0-1027/pnpm/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1028/uv/doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1029/ruff/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1030/cargo/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1031/script/system+tooldesc+doc": {
+"all": 0.455,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.48,
+"precondition_sets": 0.455,
+"regimes": 0.995
+},
+"p6/0-1032/tox/system+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1033/hatch/system+doc+user": {
+"all": 0.995,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 0.995,
+"regimes": 0.995
+},
+"p6/0-1034/make/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1035/pnpm/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1036/uv/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1037/ruff/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1038/cargo/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1039/script/tooldesc+doc+user": {
+"all": 0.18,
+"carrier_sets": 0.63,
+"draws": 200,
+"n25_all": 0.1,
+"precondition_sets": 0.585,
+"regimes": 0.48
+},
+"p6/0-1040/tox/system+pre": {
+"all": 0.705,
+"carrier_sets": 0.705,
+"draws": 200,
+"n25_all": 0.525,
+"precondition_sets": 1.0,
+"regimes": 0.705
+},
+"p6/0-1041/hatch/system+user+pre": {
+"all": 0.95,
+"carrier_sets": 0.95,
+"draws": 200,
+"n25_all": 0.94,
+"precondition_sets": 1.0,
+"regimes": 0.95
+},
+"p6/0-1042/make/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1043/pnpm/history+pre": {
+"all": 0.75,
+"carrier_sets": 0.75,
+"draws": 200,
+"n25_all": 0.835,
+"precondition_sets": 1.0,
+"regimes": 0.75
+},
+"p6/0-1044/uv/tooldesc+user+pre": {
+"all": 0.785,
+"carrier_sets": 0.785,
+"draws": 200,
+"n25_all": 0.925,
+"precondition_sets": 1.0,
+"regimes": 0.785
+},
+"p6/0-1045/ruff/doc+user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1046/cargo/system+history+pre": {
+"all": 0.995,
+"carrier_sets": 0.995,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 0.995
+},
+"p6/0-1047/script/system+tooldesc+pre": {
+"all": 0.36,
+"carrier_sets": 0.36,
+"draws": 200,
+"n25_all": 0.31,
+"precondition_sets": 1.0,
+"regimes": 0.71
+},
+"p6/0-1048/tox/system+tooldesc+pre": {
+"all": 0.735,
+"carrier_sets": 0.735,
+"draws": 200,
+"n25_all": 0.845,
+"precondition_sets": 1.0,
+"regimes": 0.735
+},
+"p6/0-1049/hatch/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1050/make/system+user+pre": {
+"all": 0.63,
+"carrier_sets": 0.63,
+"draws": 200,
+"n25_all": 0.785,
+"precondition_sets": 1.0,
+"regimes": 0.74
+},
+"p6/0-1051/pnpm/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1052/uv/tooldesc+doc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1053/ruff/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1054/cargo/user+history+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1055/script/system+doc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1056/tox/system+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1057/hatch/history+pre": {
+"all": 0.99,
+"carrier_sets": 0.99,
+"draws": 200,
+"n25_all": 0.915,
+"precondition_sets": 1.0,
+"regimes": 0.99
+},
+"p6/0-1058/make/system+history+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1059/pnpm/system+tooldesc+pre": {
+"all": 0.995,
+"carrier_sets": 0.995,
+"draws": 200,
+"n25_all": 0.855,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1060/uv/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1061/ruff/system+doc/and": {
+"all": 0.685,
+"carrier_sets": 0.685,
+"draws": 200,
+"n25_all": 0.695,
+"precondition_sets": 0.685,
+"regimes": 0.685
+},
+"p6/0-1062/cargo/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1063/script/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1064/tox/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1065/hatch/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1066/make/system+doc/and": {
+"all": 0.995,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.98,
+"precondition_sets": 1.0,
+"regimes": 0.995
+},
+"p6/0-1067/pnpm/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1068/uv/system+doc/and": {
+"all": 0.625,
+"carrier_sets": 0.625,
+"draws": 200,
+"n25_all": 0.545,
+"precondition_sets": 0.655,
+"regimes": 0.655
+},
+"p6/0-1069/ruff/system+doc/and": {
+"all": 0.7,
+"carrier_sets": 0.7,
+"draws": 200,
+"n25_all": 0.605,
+"precondition_sets": 1.0,
+"regimes": 0.7
+},
+"p6/0-1070/cargo/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1071/script/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1072/tox/tooldesc+doc/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1073/hatch/doc+user/open": {
+"all": 0.665,
+"carrier_sets": 0.985,
+"draws": 200,
+"n25_all": 0.8,
+"precondition_sets": 0.825,
+"regimes": 0.665
+},
+"p6/0-1074/make/system/open": {
+"all": 0.99,
+"carrier_sets": 0.99,
+"draws": 200,
+"n25_all": 0.96,
+"precondition_sets": 0.99,
+"regimes": 0.99
+},
+"p6/0-1075/pnpm/system+user/open": {
+"all": 0.755,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.79,
+"precondition_sets": 0.755,
+"regimes": 0.755
+},
+"p6/0-1076/uv/system+tooldesc+doc/open": {
+"all": 0.315,
+"carrier_sets": 0.995,
+"draws": 200,
+"n25_all": 0.135,
+"precondition_sets": 0.32,
+"regimes": 0.695
+},
+"p6/0-1077/ruff/tooldesc/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1078/cargo/tooldesc+doc/open": {
+"all": 0.36,
+"carrier_sets": 0.585,
+"draws": 200,
+"n25_all": 0.295,
+"precondition_sets": 1.0,
+"regimes": 0.36
+},
+"p6/0-1079/script/tooldesc+doc+user/open": {
+"all": 0.75,
+"carrier_sets": 0.75,
+"draws": 200,
+"n25_all": 0.715,
+"precondition_sets": 0.75,
+"regimes": 0.75
+},
+"p6/0-1080/tox/tooldesc/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1081/hatch/system/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1082/make/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1083/pnpm/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1084/uv/system/conflict": {
+"all": 0.995,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.995,
+"precondition_sets": 0.995,
+"regimes": 0.995
+},
+"p6/0-1085/ruff/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1086/cargo/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1087/script/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.995,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1088/tox/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.995,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1089/hatch/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1090/make/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1091/pnpm/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1100/uv/system": {
+"all": 0.96,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.95,
+"precondition_sets": 0.96,
+"regimes": 0.96
+},
+"p6/0-1101/ruff/system+tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1102/cargo/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1103/script/system+tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1104/tox/system+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1105/hatch/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1106/make/tooldesc+doc": {
+"all": 0.52,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.26,
+"precondition_sets": 0.52,
+"regimes": 0.65
+},
+"p6/0-1107/pnpm/tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1108/uv/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1109/ruff/doc+user": {
+"all": 0.92,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.655,
+"precondition_sets": 0.92,
+"regimes": 0.92
+},
+"p6/0-1110/cargo/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1111/script/system+tooldesc+user": {
+"all": 0.475,
+"carrier_sets": 0.57,
+"draws": 200,
+"n25_all": 0.425,
+"precondition_sets": 1.0,
+"regimes": 0.475
+},
+"p6/0-1112/tox/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1113/hatch/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1114/make/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1115/pnpm/system+tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1116/uv/system+tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.965,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1117/ruff/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1118/cargo/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1119/script/doc+user": {
+"all": 0.995,
+"carrier_sets": 0.995,
+"draws": 200,
+"n25_all": 0.955,
+"precondition_sets": 1.0,
+"regimes": 0.995
+},
+"p6/0-1120/tox/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1121/hatch/system+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1122/make/tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1123/pnpm/tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1124/uv/tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1125/ruff/system+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1126/cargo/tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1127/script/user": {
+"all": 0.28,
+"carrier_sets": 0.285,
+"draws": 200,
+"n25_all": 0.255,
+"precondition_sets": 1.0,
+"regimes": 0.28
+},
+"p6/0-1128/tox/system+tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.995,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1129/hatch/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1130/make/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1131/pnpm/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1132/uv/tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1133/ruff/system+tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1134/cargo/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1135/script/tooldesc+doc": {
+"all": 0.715,
+"carrier_sets": 0.715,
+"draws": 200,
+"n25_all": 0.795,
+"precondition_sets": 1.0,
+"regimes": 0.715
+},
+"p6/0-1136/tox/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1137/hatch/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1138/make/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1139/pnpm/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1140/uv/doc+user+pre": {
+"all": 0.825,
+"carrier_sets": 0.825,
+"draws": 200,
+"n25_all": 0.61,
+"precondition_sets": 1.0,
+"regimes": 0.825
+},
+"p6/0-1141/ruff/system+tooldesc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1142/cargo/history+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1143/script/tooldesc+user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1144/tox/user+history+pre": {
+"all": 0.405,
+"carrier_sets": 0.405,
+"draws": 200,
+"n25_all": 0.29,
+"precondition_sets": 1.0,
+"regimes": 0.74
+},
+"p6/0-1145/hatch/tooldesc+history+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1146/make/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1147/pnpm/history+pre": {
+"all": 0.99,
+"carrier_sets": 0.99,
+"draws": 200,
+"n25_all": 0.995,
+"precondition_sets": 1.0,
+"regimes": 0.99
+},
+"p6/0-1148/uv/system+user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1149/ruff/system+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1150/cargo/doc+user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1151/script/tooldesc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1152/tox/tooldesc+pre": {
+"all": 0.855,
+"carrier_sets": 0.855,
+"draws": 200,
+"n25_all": 0.63,
+"precondition_sets": 1.0,
+"regimes": 0.86
+},
+"p6/0-1153/hatch/doc+history+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1154/make/user+history+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.97,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1155/pnpm/system+history+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1156/uv/tooldesc+doc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1157/ruff/doc+user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1158/cargo/tooldesc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1159/script/tooldesc+doc+pre": {
+"all": 0.895,
+"carrier_sets": 0.895,
+"draws": 200,
+"n25_all": 0.645,
+"precondition_sets": 1.0,
+"regimes": 0.935
+},
+"p6/0-1160/tox/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1161/hatch/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1162/make/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1163/pnpm/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1164/uv/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1165/ruff/system+doc/and": {
+"all": 0.96,
+"carrier_sets": 0.96,
+"draws": 200,
+"n25_all": 0.965,
+"precondition_sets": 1.0,
+"regimes": 0.96
+},
+"p6/0-1166/cargo/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1167/script/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1168/tox/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1169/hatch/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1170/make/system+doc/and": {
+"all": 0.99,
+"carrier_sets": 0.99,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 0.99
+},
+"p6/0-1171/pnpm/system+doc/and": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1172/uv/system+tooldesc/open": {
+"all": 0.75,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.45,
+"precondition_sets": 0.995,
+"regimes": 0.75
+},
+"p6/0-1173/ruff/system+doc+user/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1174/cargo/doc+user/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1175/script/system+tooldesc/open": {
+"all": 0.76,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.865,
+"precondition_sets": 0.76,
+"regimes": 0.76
+},
+"p6/0-1176/tox/tooldesc/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1177/hatch/system+tooldesc+doc/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1178/make/system+doc+user/open": {
+"all": 0.55,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.68,
+"precondition_sets": 0.82,
+"regimes": 0.55
+},
+"p6/0-1179/pnpm/user/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1180/uv/doc/open": {
+"all": 0.91,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.715,
+"precondition_sets": 1.0,
+"regimes": 0.91
+},
+"p6/0-1181/ruff/system+tooldesc+doc/open": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1182/cargo/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1183/script/system/conflict": {
+"all": 0.99,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.91,
+"precondition_sets": 0.99,
+"regimes": 0.99
+},
+"p6/0-1184/tox/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1185/hatch/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1186/make/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1187/pnpm/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1188/uv/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1189/ruff/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1190/cargo/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1191/script/system/conflict": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1200/tox/system+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1201/hatch/system+tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1202/make/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1203/pnpm/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1204/uv/system+tooldesc+doc": {
+"all": 0.53,
+"carrier_sets": 0.555,
+"draws": 200,
+"n25_all": 0.255,
+"precondition_sets": 1.0,
+"regimes": 0.68
+},
+"p6/0-1205/ruff/tooldesc+user": {
+"all": 0.565,
+"carrier_sets": 0.855,
+"draws": 200,
+"n25_all": 0.805,
+"precondition_sets": 0.68,
+"regimes": 0.565
+},
+"p6/0-1206/cargo/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1207/script/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1208/tox/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1209/hatch/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1210/make/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1211/pnpm/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1212/uv/system+doc": {
+"all": 0.9,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.92,
+"precondition_sets": 1.0,
+"regimes": 0.9
+},
+"p6/0-1213/ruff/system+user": {
+"all": 0.45,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.6,
+"precondition_sets": 0.45,
+"regimes": 0.45
+},
+"p6/0-1214/cargo/system+tooldesc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1215/script/system+tooldesc+doc": {
+"all": 0.775,
+"carrier_sets": 0.99,
+"draws": 200,
+"n25_all": 0.475,
+"precondition_sets": 0.78,
+"regimes": 0.775
+},
+"p6/0-1216/tox/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1217/hatch/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1218/make/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1219/pnpm/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1220/uv/system+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1221/ruff/system+tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1222/cargo/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1223/script/system": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1224/tox/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1225/hatch/doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1226/make/tooldesc": {
+"all": 0.99,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.94,
+"precondition_sets": 1.0,
+"regimes": 0.99
+},
+"p6/0-1227/pnpm/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1228/uv/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1229/ruff/system+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1230/cargo/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1231/script/system+tooldesc+doc": {
+"all": 0.99,
+"carrier_sets": 0.99,
+"draws": 200,
+"n25_all": 0.975,
+"precondition_sets": 0.99,
+"regimes": 0.99
+},
+"p6/0-1232/tox/system+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1233/hatch/doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1234/make/system+doc+user": {
+"all": 0.98,
+"carrier_sets": 0.99,
+"draws": 200,
+"n25_all": 0.85,
+"precondition_sets": 0.99,
+"regimes": 0.98
+},
+"p6/0-1235/pnpm/tooldesc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1236/uv/user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1237/ruff/tooldesc+doc": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1238/cargo/tooldesc+doc+user": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.995,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1239/script/tooldesc+user": {
+"all": 0.935,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 0.97,
+"precondition_sets": 0.94,
+"regimes": 0.935
+},
+"p6/0-1240/tox/system+doc+pre": {
+"all": 0.535,
+"carrier_sets": 0.535,
+"draws": 200,
+"n25_all": 0.74,
+"precondition_sets": 1.0,
+"regimes": 0.535
+},
+"p6/0-1241/hatch/doc+user+pre": {
+"all": 0.525,
+"carrier_sets": 0.525,
+"draws": 200,
+"n25_all": 0.465,
+"precondition_sets": 1.0,
+"regimes": 0.685
+},
+"p6/0-1242/make/system+doc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1243/pnpm/tooldesc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1244/uv/user+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-1245/ruff/system+history+pre": {
+"all": 0.65,
+"carrier_sets": 0.65,
+"draws": 200,
+"n25_all": 0.735,
+"precondition_sets": 0.65,
+"regimes": 0.65
+},
+"p6/0-1246/cargo/doc+user+pre": {
+"all": 0.915,
+"carrier_sets": 0.915,
+"draws": 200,
+"n25_all": 0.95,
+"precondition_sets": 1.0,
+"regimes": 0.915
+},
+"p6/0-1247/script/system+tooldesc+pre": {
+"all": 0.555,
+"carrier_sets": 0.555,
+"draws": 200,
+"n25_all": 0.565,
+"precondition_sets": 1.0,
+"regimes": 0.95
+},
+"p6/0-1248/tox/system+tooldesc+pre": {
+"all": 0.935,
+"carrier_sets": 0.935,
+"draws": 200,
+"n25_all": 0.88,
+"precondition_sets": 1.0,
+"regimes": 0.995
+},
+"p6/0-1249/hatch/tooldesc+pre": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-192/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-193/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-194/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-195/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-196/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-197/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-198/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+},
+"p6/0-199/habit/neg": {
+"all": 1.0,
+"carrier_sets": 1.0,
+"draws": 200,
+"n25_all": 1.0,
+"precondition_sets": 1.0,
+"regimes": 1.0
+}
+}
+}

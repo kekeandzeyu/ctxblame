@@ -50,11 +50,11 @@
  "conformsTo": "http://mlcommons.org/croissant/1.0",
  "name": "AgentBlame-Bench",
  "description": "Counterfactual attribution for LLM agent decisions: which parts of the context made a coding agent choose a tool call. 250 wire-format agent steps with planted context elements; truth measured by replaying every removal of the planted elements 50 times (no attribution method involved); reference results for ctxblame and steelmanned baselines at matched replay budgets.",
- "version": "1.0.0",
+ "version": "1.1.0",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "citeAs": "@misc{agentblamebench2026, title={AgentBlame-Bench: Counterfactual Attribution for LLM Agent Decisions}, author={ctxblame authors}, year={2026}, howpublished={https://github.com/kekeandzeyu/ctxblame}}",
  "url": "https://github.com/kekeandzeyu/ctxblame",
- "datePublished": "2026-11-30",
+ "datePublished": "2026-12-01",
  "keywords": [
   "attribution",
   "LLM agents",
@@ -81,7 +81,7 @@
    "name": "truth-qwen3-14b-file",
    "contentUrl": "data/truth/qwen3-14b.jsonl",
    "encodingFormat": "application/jsonlines",
-   "sha256": "a9be24b267d06e823b3b7edd7f47b5a9c130e7b33b5059d6dd8bd98f8340fa78",
+   "sha256": "66bbba66b9bc417dfa55a9f9de36bb58dc958f2ec0c01c12cf7694fffac73f26",
    "description": "Coalition tables and labels for qwen3-14b."
   },
   {
@@ -90,7 +90,7 @@
    "name": "truth-llama3.1-8b-file",
    "contentUrl": "data/truth/llama3.1-8b.jsonl",
    "encodingFormat": "application/jsonlines",
-   "sha256": "d81326846c993fcefc14d8137e438093844f6b8d8439b4fcd261c7d798a0f280",
+   "sha256": "5c7d09214fdc888a9e1a61bd4afe0e9202ee62f57d582b5fa2ef5a5b44702ab5",
    "description": "Coalition tables and labels for llama3.1-8b."
   },
   {
@@ -224,6 +224,21 @@
        "column": "n_per_cell"
       }
      }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "truth-qwen3-14b/stability",
+     "name": "stability",
+     "description": "Share of 200 resampled truths whose labels all equal the released ones (stable: >= 0.9).",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "truth-qwen3-14b-file"
+      },
+      "extract": {
+       "column": "stability"
+      }
+     }
     }
    ]
   },
@@ -290,6 +305,21 @@
       },
       "extract": {
        "column": "n_per_cell"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "truth-llama3.1-8b/stability",
+     "name": "stability",
+     "description": "Share of 200 resampled truths whose labels all equal the released ones (stable: >= 0.9).",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "truth-llama3.1-8b-file"
+      },
+      "extract": {
+       "column": "stability"
       }
      }
     }
