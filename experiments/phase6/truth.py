@@ -110,7 +110,8 @@ class Truth:
 
 
 def _minimal(sets: list[frozenset]) -> list[frozenset]:
-    return sorted((s for s in sets if not any(t < s for t in sets)), key=lambda s: (len(s), sorted(s)))
+    unique = set(sets)
+    return sorted((s for s in unique if not any(t < s for t in unique)), key=lambda s: (len(s), sorted(s)))
 
 
 def label(elements: list[str], kinds: dict[str, str], cells: dict[frozenset, Cell],

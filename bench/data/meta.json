@@ -1,6 +1,6 @@
 {
  "name": "AgentBlame-Bench",
- "version": "1.1",
+ "version": "1.1.1",
  "cases": 250,
  "generator": "experiments/phase6/cases6.py phase6_cases(n=250, seed=0)",
  "chunker": "ctxblame 0.2.2 (chunk_request; units as experiments/phase7/baselines.py)",
@@ -37,18 +37,18 @@
     "max_tokens": 1024
    },
    "regimes": {
-    "and": 24,
+    "and": 9,
     "e_coupled": 66,
-    "mixed": 42,
+    "mixed": 25,
     "negative": 13,
     "no_decision": 31,
     "non_monotone": 23,
-    "or": 68,
+    "or": 85,
     "precondition_gated": 23,
     "probe_interaction": 26,
-    "single": 72
+    "single": 87
    },
-   "stable_cases": 212
+   "stable_cases": 214
   },
   "llama3.1-8b": {
    "weights": "meta-llama/Llama-3.1-8B-Instruct",
@@ -61,18 +61,18 @@
     "max_tokens": 1024
    },
    "regimes": {
-    "and": 36,
+    "and": 24,
     "e_coupled": 38,
-    "mixed": 45,
+    "mixed": 42,
     "negative": 13,
     "no_decision": 45,
     "non_monotone": 22,
-    "or": 54,
+    "or": 57,
     "precondition_gated": 15,
     "probe_interaction": 30,
-    "single": 57
+    "single": 69
    },
-   "stable_cases": 160
+   "stable_cases": 161
   }
  },
  "reference": {

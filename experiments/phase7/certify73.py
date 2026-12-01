@@ -45,7 +45,7 @@ sys.path.insert(0, str(HERE))
 import score as bscore  # noqa: E402
 from negatives import decision_ok  # noqa: E402
 
-from ctxblame.design import split_certify  # noqa: E402
+from ctxblame.design import partition_bundles, split_certify  # noqa: E402
 
 P7 = HERE / "results"
 MODELS = ("qwen3-14b", "llama3.1-8b")
@@ -55,17 +55,24 @@ ALPHA = 0.05
 REFS = ("lasso_fq0.5_M256", "lasso_fq0.5+q0.5_M256", "lasso_fq0.5_M128", "ctxblame")
 
 
-def certified(families: list, d: int, k: int) -> tuple[list[int], list[int]]:
-    """The engine's own certification (``design.split_certify``): one Holm family over the
-    top k of every ranking."""
+def certified(families: list, d: int, k: int, parent: list[int] | None = None) -> tuple[list[list[int]], list[list[int]]]:
+    """The engine's own certification (``design.split_certify``) plus Phase 7.4 Boolean
+    bundle partitioning (``design.partition_bundles``) on the held-out rows."""
     claims, _ = split_certify(families, d, k, "lasso", ALPHA)
-    return ([c.unit for c in claims if c.certified and c.what == "choice"],
-            [c.unit for c in claims if c.certified and c.what == "action"])
+    choice_u = [c.unit for c in claims if c.certified and c.what == "choice"]
+    pre_u = [c.unit for c in claims if c.certified and c.what == "action"]
+    choice_test = next((t for w, _, _, t in families if w == "choice"), [])
+    action_test = next((t for w, _, _, t in families if w == "action"), [])
+    c_bundles, _ = partition_bundles(choice_u, choice_test, parent, what="choice")
+    p_bundles, _ = partition_bundles(pre_u, action_test, parent, what="action") if pre_u and action_test else (
+        [[u] for u in pre_u], {}
+    )
+    return c_bundles, p_bundles
 
 
 def reports(path: str) -> list[dict]:
     raw = json.loads(Path(path).read_text())
-    b, d = raw.get("base", 0), len(raw["units"])
+    b, d, parent = raw.get("base", 0), len(raw["units"]), raw.get("parent")
     fq, q = raw["designs"]["fq0.5"]["rows"][b:], raw["designs"]["q0.5"]["rows"][b:]
     ok = decision_ok(raw)
     out = []
@@ -77,16 +84,16 @@ def reports(path: str) -> list[dict]:
                 elif design in ("split:fq+q", "split:fq3+q1"):
                     hf, hq = (m // 4, m // 4) if design == "split:fq+q" else (3 * m // 8, m // 8)
                     causes, pre = certified([("choice", True, fq[:hf], fq[hf:2 * hf]),
-                                             ("action", False, q[:hq], q[hq:2 * hq])], d, k)
+                                             ("action", False, q[:hq], q[hq:2 * hq])], d, k, parent)
                     rep = {"causes": causes, "preconditions": pre}
                 else:
                     h = m // 2
-                    causes, _ = certified([("choice", True, fq[:h], fq[h:2 * h])], d, k)
+                    causes, _ = certified([("choice", True, fq[:h], fq[h:2 * h])], d, k, parent)
                     rep = {"causes": causes, "preconditions": []}
-                ids = lambda xs: [{"members": [{"id": raw["units"][i]} for i in xs]}] if xs else []  # noqa: E731
+                bundles = lambda bs: [{"members": [{"id": raw["units"][i]} for i in grp]} for grp in bs]  # noqa: E731
                 if "result" not in rep:
                     rep = {"result": "causes" if rep["causes"] else "not_in_context",
-                           "causes": ids(rep["causes"]), "preconditions": ids(rep["preconditions"])}
+                           "causes": bundles(rep["causes"]), "preconditions": bundles(rep["preconditions"])}
                 out.append({"case": raw["case"], "seed": 0, "method": f"{design}:k{k}:M{m}",
                             "report": {**rep, "replays": m + raw.get("base", 0)}})
     return out

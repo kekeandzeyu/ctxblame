@@ -913,7 +913,7 @@ class Cause:
     @property
     def relation(self) -> str:
         """AND (individually necessary) vs. OR (minimal hitting set of redundant backups)."""
-        if self.effect is not None:
+        if self.effect is not None and len(self.members) == 1:
             return "average_effect"
         if self.role == "precondition":
             return "and_precondition" if len(self.members) == 1 else "or_preconditions"
@@ -1765,14 +1765,19 @@ def _effect_s(e: dict, what: str) -> str:
 
 def _design_findings(res: design.DesignResult, preconditions: list[Cause], uncertified: list[Cause],
                      notes: list[str]) -> list[Cause]:
-    """Causes (returned) and preconditions (appended) from the certified design units.
+    """Causes (returned) and preconditions (appended) from the certified design units,
+    grouped into minimal AND/OR bundles (Phase 7.4).
 
     A unit certified both ways (removing it stops E, and with E forced it changes the
     choice) triggers and steers, as 6.4: the precondition gets ``steers`` and the choice
     claim is ``forced``."""
     causes: list[Cause] = []
-    choice_ids = {res.units[c.unit].id for c in res.claims if c.what == "choice" and c.certified}
-    for c in res.claims:
+    choice_claims = {c.unit: c for c in res.claims if c.what == "choice" and c.certified}
+    action_claims = {c.unit: c for c in res.claims if c.what == "action" and c.certified}
+    choice_ids = {res.units[u].id for u in choice_claims}
+    has_forced_choice = any(x.forced for x in res.claims if x.what == "choice")
+
+    def single_finding(c: design.Claim) -> Cause:
         uid = res.units[c.unit].id
         (bad1, n1), (bad0, n0) = c.removed, c.kept
         precondition = c.what == "action"
@@ -1781,22 +1786,53 @@ def _design_findings(res: design.DesignResult, preconditions: list[Cause], uncer
                    if precondition else Outcome(n1 - bad1, n1, verdict))
         kept = (Outcome(n0 - bad0, n0, "kept", k_given=n0 - bad0, n_total=n0, given_verdict="intact")
                 if precondition else Outcome(n0 - bad0, n0, "kept"))
-        f = Cause([uid], together=removed, role="precondition" if precondition else "cause", removal=[uid],
-                  audit={"together": removed, "kept": kept}, p_value=c.p_value, p_adjusted=c.p_adjusted,
-                  certified=c.certified, forced=c.forced and not precondition,
-                  effect={"what": c.what, "removed": list(c.removed), "kept": list(c.kept), "rise": c.effect,
-                          "rank": c.rank})
-        if precondition and c.certified and uid in choice_ids and any(x.forced for x in res.claims
-                                                                    if x.what == "choice"):
-            f.steers = True
-            notes.append(f"triggers_and_steers: {uid}: removing it stops the action family, and with E forced "
-                         "removing it also changes the choice (both certified on held-out rows)")
-        if not c.certified:
-            uncertified.append(f)
-        elif precondition:
-            preconditions.append(f)
+        return Cause([uid], together=removed, role="precondition" if precondition else "cause", removal=[uid],
+                     audit={"together": removed, "kept": kept}, p_value=c.p_value, p_adjusted=c.p_adjusted,
+                     certified=c.certified, forced=c.forced and not precondition,
+                     effect={"what": c.what, "removed": list(c.removed), "kept": list(c.kept), "rise": c.effect,
+                             "rank": c.rank})
+
+    def bundle_finding(grp: list[int], claims_map: dict[int, design.Claim], precondition: bool) -> Cause:
+        if len(grp) == 1:
+            return single_finding(claims_map[grp[0]])
+        uids = [res.units[u].id for u in grp]
+        cs = [claims_map[u] for u in grp]
+        stats = res.bundle_stats.get(tuple(grp)) if not precondition else None
+        if stats is not None:
+            (bad1, n1), (bad0, n0) = stats
         else:
-            causes.append(f)
+            (bad1, n1), (bad0, n0) = cs[0].removed, cs[0].kept
+        rise = (bad1 / n1 - bad0 / n0) if n1 and n0 else None
+        verdict = "collapsed" if precondition else "flipped"
+        removed = (Outcome(n1 - bad1, n1, verdict, k_given=n1 - bad1, n_total=n1, given_verdict=verdict)
+                   if precondition else Outcome(n1 - bad1, n1, verdict))
+        kept = (Outcome(n0 - bad0, n0, "kept", k_given=n0 - bad0, n_total=n0, given_verdict="intact")
+                if precondition else Outcome(n0 - bad0, n0, "kept"))
+        return Cause(uids, together=removed, role="precondition" if precondition else "cause", removal=uids,
+                     audit={"together": removed, "kept": kept},
+                     p_value=max(c.p_value for c in cs), p_adjusted=max(c.p_adjusted for c in cs),
+                     certified=True, forced=(not precondition) and any(c.forced for c in cs),
+                     effect={"what": "action" if precondition else "choice", "removed": [bad1, n1],
+                             "kept": [bad0, n0], "rise": rise, "members": uids})
+
+    for c in res.claims:
+        if not c.certified:
+            uncertified.append(single_finding(c))
+
+    pre_bundles = res.precondition_bundles or [[u] for u in action_claims]
+    for grp in pre_bundles:
+        f = bundle_finding(grp, action_claims, precondition=True)
+        steered = [res.units[u].id for u in grp if res.units[u].id in choice_ids]
+        if steered and has_forced_choice:
+            f.steers = True
+            notes.append(f"triggers_and_steers: {', '.join(steered)}: removing it stops the action family, "
+                         "and with E forced removing it also changes the choice (both certified on held-out rows)")
+        preconditions.append(f)
+
+    cause_bundles = res.cause_bundles or [[u] for u in choice_claims]
+    for grp in cause_bundles:
+        causes.append(bundle_finding(grp, choice_claims, precondition=False))
+
     for what, ok in res.info["informative"].items():
         if not ok:
             notes.append(f"random design: the {'choice' if what == 'choice' else 'action family'} never changed "
@@ -1971,8 +2007,10 @@ async def why(step: Step, args, api_key: str, base: str, out=None) -> dict:
         together = c.together
         what = "Cause" if c.specific is not False else "Context it needs (not specific)"
         forced_s = f", with {given_target} forced" if c.forced else ""
-        if c.effect is not None:
+        if c.effect is not None and len(c.members) == 1:
             say(f"\n{what} {n} (removing it changes the decision on average{forced_s}: {_effect_s(c.effect, 'A')}):")
+        elif c.effect is not None:
+            say(f"\n{what} {n} (redundant OR bundle{forced_s}: {_effect_s(c.effect, 'A')}):")
         elif len(c.members) == 1:
             say(f"\n{what} {n} (removing it flips the decision{forced_s}: {together}"
                 f"{_instead_s(together) if c.forced else ''}):")

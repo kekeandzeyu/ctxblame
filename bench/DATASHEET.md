@@ -1,4 +1,4 @@
-# Datasheet: AgentBlame-Bench v1.1
+# Datasheet: AgentBlame-Bench v1.1.1
 
 Following *Datasheets for Datasets* (Gebru et al., 2021). Machine-readable
 metadata: [`croissant.json`](croissant.json) (Croissant 1.0, validated with
@@ -53,10 +53,10 @@ the action can still be read. Labels are derived from the cells
 
 | regime (cases) | Qwen3-14B | Llama-3.1-8B |
 |---|---:|---:|
-| single | 72 | 57 |
-| or | 68 | 54 |
-| and | 24 | 36 |
-| mixed | 42 | 45 |
+| single | 87 | 69 |
+| or | 85 | 57 |
+| and | 9 | 24 |
+| mixed | 25 | 42 |
 | precondition_gated | 23 | 15 |
 | e_coupled | 66 | 38 |
 | negative | 13 | 13 |
@@ -69,16 +69,16 @@ Wilson intervals; a cell whose interval straddles the threshold is `ambiguous`
 (about 1.2 / 2.0 of ~19 cells per case).
 
 **Label reliability** (Phase 9.3, `experiments/phase9`): relabelled from 200
-posterior redraws of every cell, the labels agree on average on 94% (Qwen) / 84%
-(Llama) of draws; 85% / 64% of cases are stable in at least 90% of draws. The
+posterior redraws of every cell (`reliability_v1_1_1.md`), the labels agree on average on
+94% (Qwen) / 85% (Llama) of draws; 86% / 64% of cases are stable in at least 90% of draws. The
 fragile regimes are `probe_interaction`, `non_monotone`, `mixed` and `e_coupled`.
 Truth noise moves the reference F1 scores by 1–3 points. The truth is per model: on
 cases both models decide, their regimes agree on 54%. Since v1.1 every truth row
 carries its `stability` (the share of the 200 draws whose labels all agree) and
-`stability_detail` (per label, and the same at N = 25 replies per cell); 212 / 160
-cases are stable (at least 0.9), and `score.py --stable` scores only those. On the
+`stability_detail` (per label, and the same at N = 25 replies per cell); in v1.1.1,
+214 / 161 cases are stable (at least 0.9), and `score.py --stable` scores only those. On the
 stable cases the reference gaps shrink: ctxblame minus `lasso:fq0.5:M256` is
-−5.5 pp (Qwen) and −10.0 pp (Llama), against −10.4 / −18.3 pp on all cases.
+−6.0 pp (Qwen) and −9.9 pp (Llama), against −10.4 / −18.3 pp on all cases.
 
 **Reference results** (`data/reference/<model>/<method>.jsonl`): ctxblame v0.2.2
 (3 seeds) and 76 baseline configurations (Banzhaf, Lasso, a group-testing decoder
@@ -140,10 +140,10 @@ about real users' repositories.
 In the ctxblame repository (`bench/`), and planned as a dataset repository on
 Hugging Face with the same files.
 
-**License.** Code (`bench/*.py`): MIT, as the repository. Data: **to be decided by
-the owner**; the metadata currently proposes CC BY 4.0. The data contains no model
-text, only replay counts and unit ids; Llama 3.1 outputs are covered by the Llama 3.1
-Community License, Qwen3 outputs by Apache 2.0.
+**License.**
+- **Code** (`bench/*.py`, `src/`, `experiments/`): [MIT License](../LICENSE).
+- **Prompt templates, case definitions, and annotations** (`bench/data/cases.jsonl`, labels, reference unit-id reports): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Model-derived transition counts & attribution notice:** The release distributes no model-generated text—only integer transition counts `(n, k_given, k)` and unit identifiers. **Built with Llama:** the integer transition counts `(n, k_given, k)` measured on Meta Llama-3.1-8B-Instruct (`data/truth/llama3.1-8b.jsonl`) are subject to the [Llama 3.1 Community License Agreement](https://www.llama.com/llama3_1/license/) (Meta Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved). Integer transition counts measured on Qwen3-14B (`data/truth/qwen3-14b.jsonl`) derive from a model released under Apache 2.0.
 
 ## Maintenance
 
@@ -156,3 +156,4 @@ issue tracker.
 |---|---|---|
 | 1.0 | 2026-11-30 | first release: 250 cases, two models, reference results |
 | 1.1 | 2026-12-01 | per-case truth `stability` (Phase 9.3), stable-subset scoring |
+| 1.1.1 | 2026-12-01 | erratum: deduplicate `truth["carrier_sets"]` across unforced + forced flips (`truth._minimal`), fixing `single`/`or` cases previously mislabelled as `and`/`mixed`; recomputed `stability_v1_1_1.json` (overall `Element-F1` unchanged); finalized MIT + CC BY 4.0 + Llama 3.1 Community License attribution notice |

@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE))
 
 import score  # noqa: E402
 
-REGIMES = ("single", "or", "and", "mixed", "precondition_gated", "e_coupled", "non_monotone")
+REGIMES = ("single", "or", "and", "mixed", "multi_set", "precondition_gated", "e_coupled", "non_monotone")
 
 
 def budget(method: str) -> int:
@@ -54,9 +54,11 @@ def main() -> int:
         print(f"Stable cases (labels survive >= {score.STABLE:.0%} of resampled truths, v1.1): "
               f"{meta['models'][model]['stable_cases']} of {len(truth)}.\n")
         stable = set(score.load_truth(model, stable=score.STABLE))
-        cols = ("f1", "precond", "negative_ok", "abstain_ok", "probe_fp", "precond_blamed", "other_target", "replays")
-        head = ("F1", "F1 (stable cases)", "precond. separated", "negatives correct", "abstained (no_decision)",
-                "neutral probe blamed", "precond. blamed", "explains another decision", "replays")
+        cols = ("f1", "set_f1", "set_exact", "strict_precision", "unplanted", "precond", "negative_ok",
+                "abstain_ok", "probe_fp", "precond_blamed", "other_target", "replays")
+        head = ("F1", "F1 (stable cases)", "Set-F1", "Set-Exact", "Strict-Prec", "unplanted members",
+                "precond. separated", "negatives correct", "abstained (no_decision)", "neutral probe blamed",
+                "precond. blamed", "explains another decision", "replays")
         print("| method | cases | " + " | ".join(head) + " |\n|---|---:|" + "---:|" * len(head))
         for m in shown:
             s = summ[m]["all"]
@@ -67,6 +69,10 @@ def main() -> int:
         for m in shown:
             g = summ[m]
             print(f"| `{m}` | " + " | ".join(score.pct(g.get(r, {}).get("f1")) for r in REGIMES) + " |")
+        print("\nSet-Exact by regime:\n\n| method | " + " | ".join(REGIMES) + " |\n|---|" + "---:|" * len(REGIMES))
+        for m in shown:
+            g = summ[m]
+            print(f"| `{m}` | " + " | ".join(score.pct(g.get(r, {}).get("set_exact")) for r in REGIMES) + " |")
         print("\nctxblame against the best baseline at each budget (F1, paired over cases, 95% bootstrap):\n")
         print("| budget | best baseline | cases | baseline | ctxblame | ctxblame − baseline |\n|---:|---|---:|---:|---:|---:|")
         for b in (64, 128, 256, 512):
