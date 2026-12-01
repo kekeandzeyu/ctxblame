@@ -70,3 +70,6 @@ Host, port, and password are given per session by the user. Never write them int
      - [docs/WRITEUP.md](docs/WRITEUP.md) — `v0.2` technical writeup and empirical findings.
      - [docs/ROADMAP.md](docs/ROADMAP.md) — next-stage research, benchmark, and `v0.3` engineering plan (do not create duplicate `PLAN.md` or `PEER_REVIEW.md` files).
      - [experiments/phase3/RESULTS.md](experiments/phase3/RESULTS.md) — Phase 3–4 benchmark tables and reproduction commands.
+4. **Executor Stop & Escalation Gates:**
+   - Follow the execution order, budget ceilings, and stop gates in [docs/ROADMAP.md](docs/ROADMAP.md) (`§4–§5`).
+   - **Stop and report to the user (for advisor review) instead of improvising** whenever: (a) a quantitative gate misses (e.g. `> 1 pp` `Element-F1` drop, `Set-Exact` target missed, `> 3 pp` fresh-seed drift, or empirical contradiction of the combined A + B thesis), (b) existing `bench v1.1` `Element-F1` numbers or FWER (`α = 0.05`) guarantees would change, or (c) any paid API call (`--budget 7.0` max) or remote GPU run is ready to launch.

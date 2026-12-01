@@ -317,54 +317,87 @@ with `v0.2`.
     - The default: 94% / 86%, −1.0 / −2.5 pp. It also separates preconditions in 57% /
       79% of cases.
     - Both answer 100% of negatives correctly and beat the adaptive engine by +9 / +16 pp.
-  - Next: the end-to-end GPU confirmation (`run_p73.sh`, 3 seeds × 2 models). Then make
-    `--design random` the v0.3 default and add it to the leaderboard.
+  - Next: 7.4 Boolean bundle partitioning below, then the end-to-end GPU confirmation
+    (`run_p73.sh`, 3 seeds × 2 models), making `--design random` the v0.3 default and adding
+    it to the leaderboard.
+- [ ] **7.4 Boolean `AND`/`OR` bundle partitioning for `--design random`** ($0 offline +
+  optional ≤ 20 confirmation replays).
+  *Motivation (measured 2026-12-01 on `bench/data/`):* 1D marginal estimators (`Lasso`,
+  `Banzhaf`, and ungrouped `design.py`) output a flat score per unit and cannot distinguish
+  redundant `OR` backups (`[['c1', 'c2']]`) from independent `AND` causes (`[['c1'], ['c2']]`):
+  - Wrapped as a single bundle (`export.py`), `lasso:fq0.5:M256` recovers `OR` sets
+    (`94% / 83%` `Set-Exact` on Qwen / Llama) but collapses on `AND` (`54% / 22%`, and `0%`
+    whenever `len(carrier_sets) >= 2`) and `mixed` (`33% / 7%`), where `ctxblame` scores
+    `86% / 59%` and `53% / 17%`.
+  - Emitted as separate singletons (`design.py`), individual bundles fail to flip `OR`
+    cases (`0%` single-bundle sufficiency).
+  *Plan:* Partition the certified candidate units (`k ≤ 4`) into minimal `AND` vs `OR`
+  bundles using held-out co-removal outcomes (plus at most ≤ 20 direct confirmation replays
+  when held-out subcells are too sparse).
+  **Gate:** `Set-Exact` beats `lasso:fq0.5:M256` on `AND` and `mixed` (≥ 80% on Qwen `AND`)
+  on `sim73.py` / `7.1` replays while staying within 1 pp of `7.3`'s `Element-F1` and
+  preserving `α = 0.05` FWER under the null.
 
 **Gate:** baseline table on Phase 6 suite; propositions written with proofs and
-matched by the measured curves. **Venue decision here:** if the gate separation
-holds against tuned group testing → main track (method + theory); otherwise →
-NeurIPS Datasets & Benchmarks with `AgentBlame-Bench` as the contribution.
-*After 7.1 and 7.1b the separation does not hold: a checked non-adaptive design
-matches or beats the v0.2 search on every measured axis. The default route is now
-Datasets & Benchmarks, unless certification can be shown to matter (e.g. false
-causes on wild traces, Phase 8) in a way the benchmark does not yet measure.*
-*7.3 (2026-12-01): with held-out certification, certified reports no longer cost F1
-(within 1 pp of the best checked baseline on the 7.1 replays with `--forced-share 1`,
-2.5 pp with precondition separation). ctxblame v0.3 is
-therefore a design plus certification tool, not a search. The paper stays D&B.*
+matched by the measured curves. **Venue & thesis decision (revised 2026-12-01):**
+- **Combined A + B thesis:**
+  1. *Marginal unit identification (Route A):* Non-adaptive random designs (`fq0.5` +
+     Lasso + the 10-replay decision check) beat adaptive `ddmin` by `+10` to `+18 pp`
+     `Element-F1` at lower replay cost because `tool_choice` eliminates forceable
+     precondition gates and `ddmin` breaks on the `11%` non-monotone cases (`7.1`–`7.2`).
+  2. *Combinatorial structure & statistical certification (Route B):* 1D linear surrogates
+     are blind to Boolean `AND` vs `OR` minimal carrier sets (`54% / 22%` `Set-Exact` on
+     `AND`, `0%` on multi-set cases) and lack finite-sample post-selection error guarantees,
+     while `self_explain_full` hallucinates `1.02 / 0.63` unplanted units per case.
+     `ctxblame v0.3` (`7.3` + `7.4`) unifies randomized design, sample-split Fisher/Holm
+     FWER certification, and Boolean bundle partitioning.
+- **Preprint & venue target:** Post a public **arXiv** preprint first (`cs.AI` / `cs.SE` /
+  `cs.CL`), then submit to arXiv-compatible venues without pre-submission preprint freezes:
+  **COLM 2027** (primary spring target) and **NeurIPS 2027 Datasets & Benchmarks** (or
+  **ASE 2027** for the software-debugging angle). Avoid ACL ARR's 1-month anonymity freeze
+  window. Strip `kekeandzeyu/ctxblame` and identifying paths from double-blind submission
+  PDFs and review archives.
 
-### Phase 8 — External validity: wild traces and one closed API
+### Phase 8 — External validity: compact wild traces and closed-API validation (tight-budget revision, 2026-12-01)
 
 - [x] **8.1 `ctxblame wrap -- <cmd>`** (prerequisite): ephemeral proxy port and
   `ANTHROPIC_BASE_URL` / `OPENAI_BASE_URL` injection. *Done:* one proxy per
   format on a free port, one shared trace; base URLs already set become the
   upstreams; the command's exit code is passed through (`src/ctxblame/wrap.py`,
   `tests/test_wrap.py`).
-- [ ] **8.2 Tier 2 wild steps.** 50–100 wire-captured steps from 2 harnesses
-  (start with one open-model harness, e.g. OpenHands, then Claude Code) on a
-  SWE-bench Verified subset, with **decision types beyond the test command**:
-  which file to edit, whether to run a check before a risky command, which tool
-  to use.
-- [ ] **8.3 Ground-truth-free metrics** on held-out fresh replays: conditional
-  flip rate of the blamed set (↑), precondition collateral damage (↓),
-  leave-one-in member sufficiency (↑), flips vs. replays/tokens.
-- [ ] **8.4 `ctxblame verify --replace-text`** and the single-shot fix study:
-  editing the full minimal OR bundle vs. the top-1 LOO / surrogate chunk.
-- [ ] **8.5 Closed API (needs explicit approval, est. $25–40 under `--budget`):**
-  30 stratified steps on one Claude model with `cache_control` pinning and one
-  OpenAI/DeepSeek model; real billed cost and cache-read share.
+- [ ] **8.2 Tier 2 wild steps (25–30 steps, est. ¥5–10 RMB domestic API).** Capture
+  wire-exact traces via `ctxblame wrap` around a real coding harness (e.g. Aider,
+  OpenHands, or multi-task `agent.py` over `DeepSeek-V3` / `Qwen` API) on 10–15 real
+  repository / SWE-bench Lite bugs, stratified across **three decision types beyond
+  bash test flags**:
+  1. *File selection* (`edit_file` target choice);
+  2. *Intent-level / unforceable `E`* (e.g. inspect before edit vs. run command, where
+     `tool_choice` cannot force `E`, directly testing adaptive gate protection outside
+     forceable `bash` templates);
+  3. *Repository toolchain convention*.
+- [ ] **8.3 Interventional sufficiency (`Fix-Rate`)** evaluated directly on the `9.5`
+  wild truth tables and `bench` coalition tables ($0 extra replays once `9.5` is run):
+  single-bundle flip rate (↑), precondition collateral damage (↓), and `unplanted` blame.
+- [ ] **8.4 `ctxblame verify --replace-text`** *(deferred to post-paper `v0.3` unless
+  needed for an SE submission)*.
+- [ ] **8.5 Closed-API & cache-billing validation (merged with 9.6; hard cap
+  `--budget 7.0`, est. $6–$8 USD out of $10 ceiling — requires explicit user approval
+  before launch):** 12–15 stratified steps (including long contexts) replayed on
+  **Anthropic Claude 3.5 Haiku** (`/v1/messages`, zero logprobs so `ContextCite` is
+  strictly `N/A`), reporting real provider-billed USD and `cache_read_input_tokens`
+  share with vs. without `pin_cache_breakpoints` + suffix-first ordering.
 
-**Gate:** wild results reported with CIs; paid spend logged in the ledger.
+**Gate:** wild results reported with CIs; closed-API run stays strictly under `--budget 7.0`
+with spend logged in `.ctxblame/spend.jsonl`.
 
-### Phase 9 — `AgentBlame-Bench` (Datasets & Benchmarks route, decided 2026-11-30)
+### Phase 9 — `AgentBlame-Bench` (`v1.1` → `v1.2` & paper)
 
-The contribution is the benchmark: wire-exact agent requests with planted elements,
-truth measured by exhaustive coalition tables (independent of any method), the
-regimes that break attribution methods (OR, AND, precondition gate, `e_coupled`,
-no stable decision), and reference results for ctxblame and steelmanned baselines
-at matched replay budgets. 7.1/7.1b become the paper's main baseline study. 7.2 is
-cut to an analysis section: the group-testing framing and the measured gate curve
-(with the $P(E \mid \text{precondition removed}) > 0$ term), no separation theorem.
+The benchmark + empirical analysis + certified `v0.3` design form one cohesive story:
+wire-exact agent requests, interventional $2^m$ truth tables independent of any method,
+dual-level evaluation (`Element-F1` for marginal recall/precision and `Set-Exact` /
+`Fix-Rate` for Boolean `AND`/`OR` structure), steelmanned baselines (`7.1`/`7.1b`),
+group-testing and non-monotonicity diagnostics (`7.2`), wild steps with measured truth
+(`8.2`/`9.5`), and one real closed-API validation slice (`8.5`).
 
 - [x] **9.1 Truth labels for release** ($0). A `no_decision` regime: base
   $P(A) < 1/2$ over the 50 full-context replays (ctxblame's own stop rule). The
@@ -417,47 +450,90 @@ cut to an analysis section: the group-testing framing and the measured gate curv
     leaderboard has a stable-subset F1 column. Cases, cells, labels and reference
     reports are unchanged. On stable cases, ctxblame minus `lasso:fq0.5:M256` shrinks
     to −5.5 / −10.0 pp.*
-- [ ] **9.4 Breadth** (GPU, one VM session): 2–3 more open models from other
-  families or sizes that fit one 32 GB GPU. Per model: tables (~1 h at N = 50,
-  ~30 min at N = 25, which 9.3 shows is enough), ctxblame
-  3 seeds (~1.2 h), checked baselines at the best designs only (`fq0.5`, `q0.5`;
-  ~2 h). Ships as release v1.2, with the ContextCite re-run of the cases 7.1 lost and
-  the v0.3 engine (`--design random`) as a reference method.
-- [ ] **9.5 Real steps with measured truth** (GPU): from 8.2's wild steps, choose
-  candidate elements (the union of what ctxblame and the baselines report, plus
-  annotated rule lines) and run coalition tables over them. This answers "synthetic
-  only".
-- [ ] **9.6 Closed API** (paid, needs approval): a small truth subset on one Claude
-  model, with fewer cells or a smaller N, priced before any spend.
-- [ ] **9.7 Paper:** D&B draft from WRITEUP, Phase 6 and Phases 7.1/7.1b.
+- [ ] **9.3b Dual-level scorer, `unplanted` specificity, and license ($0, offline):**
+  - Upgrade `bench/score.py` and `bench/leaderboard.py` (keeping `Element-F1` identical
+    for backward compatibility with `v1.1` tests) to add:
+    1. **`Set-Exact` and `Fix-Rate`** over `truth["carrier_sets"]` and the stored $2^m$
+       cells so `AND` vs `OR` recovery and single-bundle sufficiency are scored directly;
+    2. **`unplanted members`** (already computed in `score.py`, previously omitted from
+       `LEADERBOARD.md`) plus strict unit precision counting unplanted causes, exposing
+       noisy methods (`self_explain_full`: `1.02` unplanted/case on Qwen vs `0.06–0.09`
+       for `Lasso`/`ctxblame`).
+  - Add HTTP retry logic to `experiments/phase7/baselines.py` (`ContextCite` prefill
+    client) ahead of the GPU session.
+  - Record license in `bench/DATASHEET.md` and `croissant.json`: code `MIT`; benchmark
+    cases/annotations `CC BY 4.0` with a standard Llama 3.1 Community License attribution
+    notice for the Llama-3.1-8B integer transition counts `(n, k_given, k)` (no model
+    text is distributed).
+- [ ] **9.4 Cross-family breadth** (single GPU session, ~3.5 h on 1× RTX 5090):
+  - Re-run only the missing `35` (Qwen) and `55` (Llama) `ContextCite` cases with retries
+    (~20 min) so `LEADERBOARD.md` has complete `250/250` coverage.
+  - Add **1 open model from a third model family** that fits one 32 GB GPU (e.g.
+    `GLM-4-9B`, `Gemma-3-12B`, or `Mistral-Small-24B`): `N = 25` tables (~30 min,
+    validated by `9.3`), `ctxblame` (`v0.2.2` + `v0.3` `--design random`), and core
+    checked designs (`fq0.5`, `q0.5` at `M ≤ 256`; no 5-`q` × 512 sweep). Ships in
+    `bench v1.2`.
+- [ ] **9.5 Wild steps with measured truth** (same GPU session, ~3 h on 1× RTX 5090):
+  on the `25–30` captured wild steps from `8.2`, take candidate elements ($m \le 4$:
+  union of reported causes plus annotated rule/context spans, ≤ 16 cells × `N = 25` ≈
+  400 replays/step) and measure interventional coalition tables, directly testing
+  `intent-level E` and multi-file decisions beyond synthetic `bash` templates.
+- [ ] **9.6 Closed-API slice:** merged into `8.5` above (`--budget 7.0` hard cap).
+- [ ] **9.7 Paper & Preprint ($0):** 8–9 page LaTeX paper (`paper/`) presenting the
+  combined A + B story, reproducible table/figure scripts, public **arXiv** release,
+  and an anonymized submission package for **COLM 2027 / NeurIPS 2027 D&B**.
 
 **Gate:** the package installs and scores offline from a clean checkout, the
-datasheet and Croissant file validate, and the reference numbers reproduce.
+datasheet and Croissant file validate, and every table/figure in `paper/` regenerates
+from committed artifacts.
 
 ### After the paper — `v0.3` adoption
 
 `ctxblame import` for Claude Code / OpenCode transcripts (best effort, marked
-reconstructed), `--chain` case studies, and release notes.
+reconstructed), `ctxblame verify --replace-text`, `--chain` case studies, and release notes.
 
-## 4. Order of work
+## 4. Budget-Constrained Execution Order (revised 2026-12-01)
 
-Phase 5 first: 5.1 corrupts every Claude Code trace, and 5.3 is required
-before any accuracy number can carry an error guarantee. Phases 6 and 7 can
-overlap once the Phase 6 pilot fixes the case format. Phase 8 waits for the
-Phase 7 venue decision, because it is the most expensive and its framing
-depends on it.
+Total remaining compute/API target: **~¥45–50 RMB** (domestic API trace capture + one
+~8–9 h `1× RTX 5090` session) + **$6–$8 USD** (hard-capped closed-API validation).
 
-*After the venue decision (2026-11-30, D&B):* 9.1 → 9.2 → 9.3 offline first. Then
-one GPU session for 9.4, the 7.3 confirmation run, the ContextCite re-run of the
-cases 7.1 lost (with retries) and 8.2/9.5 together. 9.6 is
-priced and needs approval. 7.3 (the v0.3 engine) runs alongside as engineering.
+1. **Step 1 — `$0` Offline Package (`9.3b` + `7.4`):**
+   - Dual-level metrics (`Element-F1` + `Set-Exact` / `Fix-Rate` + `unplanted`) in
+     `bench/score.py` and `bench/leaderboard.py`;
+   - Boolean `AND`/`OR` bundle partitioning in `src/ctxblame/design.py` (`7.4`), verified
+     on `7.1` replays and `sim73.py`;
+   - HTTP retries in `experiments/phase7/baselines.py` (`ContextCite` prefill client);
+   - `CC BY 4.0` + Llama 3.1 attribution notice in `bench/DATASHEET.md` and `croissant.json`.
+2. **Step 2 — Wild Trace Capture + Single GPU Session (~¥45–50 RMB total):**
+   - `8.2`: capture `25–30` multi-decision wild steps (`file selection`, `intent-level E`,
+     `convention`) via `ctxblame wrap` over cheap domestic API (`¥5–10 RMB`);
+   - One `1× RTX 5090` session (~8–9 h, `¥35–40 RMB`) running four jobs back-to-back:
+     (a) missing `35 + 55` `ContextCite` cases (~20 min),
+     (b) `experiments/phase7/run_p73.sh` end-to-end `v0.3` confirmation (`3 seeds × 2 models`, ~1.5–2 h),
+     (c) `9.4` 3rd model family at `N = 25` + core designs (~3 h),
+     (d) `9.5` mini coalition tables (`m ≤ 4`, `N = 25`) on the `25–30` wild steps (~3 h);
+   - Export `AgentBlame-Bench v1.2` (`bench/export.py`).
+3. **Step 3 — Closed-API Validation (`8.5`, `$6–$8 USD`, `--budget 7.0`):**
+   - After explicit user approval, run 12–15 stratified steps on Claude 3.5 Haiku
+     (`/v1/messages`) to measure black-box attribution (`ContextCite` `N/A`) and real
+     billed `cache_control` savings.
+4. **Step 4 — Manuscript, arXiv & Submission (`9.7`, `$0`):**
+   - Draft `paper/` in LaTeX, verify all numbers against `bench/` and `experiments/`,
+     prepare public **arXiv** release first, then build anonymized review artifacts.
 
-*Offline work done (2026-12-01):* 7.2, the 7.3 engine, and bench v1.1. Next is the GPU
-session:
-1. 7.3 confirmation (`experiments/phase7/run_p73.sh`).
-2. 9.4 models (→ bench v1.2).
-3. The ContextCite re-run.
-4. 8.2/9.5.
+## 5. Escalation & Stop Gates (Multi-Agent Protocol)
 
-The ContextCite re-run still needs retries added to its prefill client. 9.6 and 9.7
-follow.
+An executing coding agent MUST **stop immediately, summarize measured evidence, and wait
+for user / research-advisor review** rather than improvising changes whenever:
+
+1. **Gate miss or empirical reversal:** any step misses its quantitative gate (e.g. `7.4`
+   loses `> 1 pp` `Element-F1` or fails to reach `≥ 80%` Qwen `AND` `Set-Exact`;
+   `run_p73.sh` fresh seeds diverge from `certify73.py` by `> 3 pp`; wild `intent-level E`
+   results contradict the `7.2` gate hypothesis).
+2. **Statistical or benchmark invariance:** a change alters existing `bench v1.1`
+   `Element-F1` numbers, breaks `tests/test_bench.py`, or pushes null false-certificate
+   rates above `α = 0.05`.
+3. **Spend or scope boundary:** before starting **any** paid API command or remote GPU
+   job, if projected GPU wall time exceeds `9 h` on `1× RTX 5090`, if paid API spend
+   approaches `$7.00`, or if an issue suggests altering the combined A + B paper thesis
+   or adding runtime dependencies.
