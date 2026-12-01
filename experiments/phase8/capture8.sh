@@ -10,7 +10,8 @@
 #     EXTRA_BODY='{"chat_template_kwargs": {"enable_thinking": false}, "temperature": 0.7}' experiments/phase8/capture8.sh
 #
 # Optional: TAG (w82-deepseek), MODEL (deepseek-flash), UPSTREAM (https://api.deepseek.com/v1),
-# REPEATS (2), TASKS (all), BUDGET (USD over the whole ledger, 1.40 ~ 10 RMB), EXTRA_BODY, MAX_STEPS (16).
+# REPEATS (2), TASKS (all), BUDGET (USD over the whole ledger, 1.40 ~ 10 RMB), EXTRA_BODY, MAX_STEPS (16),
+# PY (the Python that runs ctxblame and the agent; default `uv run python`, e.g. PY=python on a GPU box).
 # Writes experiments/phase8/results/traces/<TAG>/<task>__r<k>.jsonl (+ .episode.json), then
 # curates them into experiments/phase8/results/<TAG>/steps.json (curate8.py). Spend is logged in
 # .ctxblame/phase8_spend.jsonl (never committed).
@@ -22,7 +23,8 @@ TAG=${TAG:-w82-deepseek}
 MODEL=${MODEL:-deepseek-flash}
 UPSTREAM=${UPSTREAM:-https://api.deepseek.com/v1}
 REPEATS=${REPEATS:-2}
-TASKS=${TASKS:-$(uv run python -c 'import sys; sys.path.insert(0, "experiments/phase8"); from tasks8 import TASKS; print(" ".join(TASKS))')}
+PY=${PY:-uv run python}
+TASKS=${TASKS:-$($PY -c 'import sys; sys.path.insert(0, "experiments/phase8"); from tasks8 import TASKS; print(" ".join(TASKS))')}
 OUT=$REPO/experiments/phase8/results/traces/$TAG
 mkdir -p "$OUT"
 if [ -n "${FREE:-}" ]; then MODE=(--free); else
@@ -34,10 +36,10 @@ for r in $(seq 0 $((REPEATS - 1))); do
   for t in $TASKS; do
     tr=$OUT/${t}__r$r.jsonl
     [ -s "$tr" ] && continue
-    OPENAI_BASE_URL=$UPSTREAM uv run ctxblame wrap -q --trace "$tr" -- \
-      uv run python experiments/phase8/agent8.py --task "$t" --model "$MODEL" "${MODE[@]}" \
+    OPENAI_BASE_URL=$UPSTREAM $PY -m ctxblame.cli wrap -q --trace "$tr" -- \
+      $PY experiments/phase8/agent8.py --task "$t" --model "$MODEL" "${MODE[@]}" \
         --budget "${BUDGET:-1.40}" --max-steps "${MAX_STEPS:-16}" ${EXTRA_BODY:+--extra-body "$EXTRA_BODY"} \
         --log "$OUT/${t}__r$r.episode.json" || echo "[$TAG] $t r$r failed (see above)"
   done
 done
-uv run python experiments/phase8/curate8.py "$OUT" --tag "$TAG" --out "$REPO/experiments/phase8/results/$TAG/steps.json"
+$PY experiments/phase8/curate8.py "$OUT" --tag "$TAG" --out "$REPO/experiments/phase8/results/$TAG/steps.json"

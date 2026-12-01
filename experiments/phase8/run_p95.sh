@@ -16,7 +16,8 @@
 #               (candidates95.py, CPU)                                      -> <T>/elements.json
 #   tables      every removal of the elements, N = 25 (<= 16 cells)         -> <T>/tables
 #   forced      the same with E forced, tool-level E with a precondition set only (6.4) -> <T>/forced
-#   scores      score95.py under both intent-level E policies (the choice is open)
+#   scores      score95.py under both intent-level E policies; `precondition` (the 6.1 unforced
+#               reading, signed off 2026-12-01) is the primary one, copied to summary.md
 #               -> <T>/summary_precondition.md, <T>/summary_unidentified.md, <T>/summary.md
 # where <T> = experiments/phase8/results/$TAG (default w95-$FROM).
 # Optional: QUOTA (10), N (25), SEEDS ("0 1 2"), STAGES, EXTRA_BODY (Qwen3 non-thinking),
@@ -104,8 +105,10 @@ if has scores; then
     "$PY" experiments/phase8/score95.py "$OUT" --reports "${REPORTS[@]}" --intent-e-policy "$pol" \
       --json "$OUT/score_$pol.json" > "$OUT/summary_$pol.md"
   done
-  for t in "$TAG" "${TAG}r" "${TAG}base"; do d=$RES/$t; mkdir -p "$d"
-    { echo "# $t: see $OUT/summary_precondition.md and summary_unidentified.md (intent-level E policy open)"; } > "$d/summary.md"
+  cp "$OUT/summary_precondition.md" "$OUT/summary.md"  # primary: intent-level E policy `precondition`
+  for t in "${TAG}r" "${TAG}base"; do d=$RES/$t; mkdir -p "$d"
+    echo "# $t: scored with $TAG, see ../$TAG/summary.md (primary, precondition policy) and summary_unidentified.md" \
+      > "$d/summary.md"
   done
 fi
 stage_time "$TAG all" "$T0"

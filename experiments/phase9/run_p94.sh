@@ -19,7 +19,8 @@
 #
 # Defaults are for Mistral-Nemo; override for another family:
 #   NAME (served name, Mistral-Nemo-12B), FROM (results tag stem, mistral-nemo-12b),
-#   TOOL_PARSER (mistral), SERVE_ARGS (HF tokenizer + config, the patched template, FP8 weights),
+#   TOOL_PARSER (mistral), SERVE_ARGS (HF tokenizer + config, the patched template, online FP8 where
+#   fp8_args says so), FP8 (auto | 1 | 0),
 #   EXTRA_BODY (the model card's temperature 0.3), N (25), SEEDS ("0 1 2"), STAGES (all),
 #   PARALLEL (8), BCONC (32), CONC (tables, 128), PY, PORT, SKIP_SERVE, CUDA_VISIBLE_DEVICES.
 set -euo pipefail
@@ -38,8 +39,13 @@ export TOOL_PARSER=${TOOL_PARSER:-mistral}
 # which truncates tool call ids to their last 9 characters and rejects non-alphanumeric ones
 # ("call_1000_1" -> "ll_1000_1"). The HF tokenizer renders the committed template instead, which
 # maps ids to 9 alphanumeric characters itself. --config-format hf / --load-format safetensors keep
-# vLLM on the HF files (params.json would win otherwise); FP8 leaves ~19 GB for the KV cache.
-SERVE_ARGS=${SERVE_ARGS:-"--tokenizer-mode hf --config-format hf --load-format safetensors --quantization fp8 --chat-template $REPO/experiments/phase9/mistral_nemo_tool_template.jinja"}
+# vLLM on the HF files (params.json would win otherwise). Online FP8 only where it is needed and
+# runs (fp8_args, gpu_lib.sh): on a 32 GB RTX 5090 it leaves ~19 GB for the KV cache; an A100 (SM80)
+# serves the BF16 weights as they are. FP8=1 / FP8=0 overrides the detection.
+# shellcheck source=gpu_lib.sh
+. "$HERE/gpu_lib.sh"
+SERVE_ARGS=${SERVE_ARGS:-"--tokenizer-mode hf --config-format hf --load-format safetensors $(fp8_args) --chat-template $REPO/experiments/phase9/mistral_nemo_tool_template.jinja"}
+SERVE_ARGS=${SERVE_ARGS//  / }
 EXTRA_BODY=${EXTRA_BODY:-'{"temperature": 0.3}'}
 RES=$REPO/experiments/phase9/results
 OUT=$RES/$TAG
@@ -51,8 +57,7 @@ PORT=${PORT:-8000}
 export SERVE_ARGS
 mkdir -p "$OUT" "$LOGS"
 cd "$REPO"
-# shellcheck source=gpu_lib.sh
-. "$HERE/gpu_lib.sh"
+echo "[$TAG] serve args: $SERVE_ARGS"
 for t in "$TAG" "${TAG}r" "${TAG}base" "${TAG}chk"; do echo $$ > "$LOGS/driver_$t.pid"; done  # vm_status.sh
 has() { [[ " $STAGES " == *" $1 "* ]]; }
 COMMON=(--base-url "http://127.0.0.1:$PORT/v1" --model "$NAME" --free --no-thinking-param --extra-body "$EXTRA_BODY")
