@@ -38,6 +38,7 @@ import os
 import sys
 import zlib
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 from itertools import combinations
 from pathlib import Path
 
@@ -238,15 +239,18 @@ def select_cc(X: np.ndarray, y: np.ndarray, rng: np.random.Generator, perms: int
     return null_select(lasso_stats(X, permuted(y, perms, rng)))
 
 
-def _one(path: str) -> list[dict]:
+def _one(path: str, budgets: tuple[int, ...] = BUDGETS) -> list[dict]:
     raw = json.loads(Path(path).read_text())
-    return [{"case": raw["case"], "method": m, "report": r} for m, r in case_reports(raw, seed=zlib.crc32(raw["case"].encode()))]
+    return [{"case": raw["case"], "method": m, "report": r}
+            for m, r in case_reports(raw, budgets=budgets, seed=zlib.crc32(raw["case"].encode()))]
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("seed_dirs", type=Path, nargs="+")
     ap.add_argument("--jobs", type=int, default=0, help="worker processes (default: all cores)")
+    ap.add_argument("--budgets", type=int, nargs="+", default=list(BUDGETS),
+                    help="replay budgets M (default %(default)s); 9.4 records 256 rows, so 64 128 256")
     a = ap.parse_args(argv)
     for sd in a.seed_dirs:
         files = sorted(str(p) for p in (sd / "raw").glob("*.json"))
@@ -254,7 +258,7 @@ def main(argv=None) -> int:
             print(f"no raw data in {sd}/raw", file=sys.stderr)
             return 1
         with ProcessPoolExecutor(a.jobs or None) as ex:
-            rows = [r for rs in ex.map(_one, files, chunksize=4) for r in rs]
+            rows = [r for rs in ex.map(partial(_one, budgets=tuple(a.budgets)), files, chunksize=4) for r in rs]
         (sd / "benchmark.json").write_text(json.dumps(rows))
         print(f"{sd}: {len(files)} cases, {len({r['method'] for r in rows})} methods -> {sd / 'benchmark.json'}")
     return 0

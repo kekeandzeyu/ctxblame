@@ -24,6 +24,17 @@ One JSON per case in ``<out>/raw/``; finished cases are skipped.
     python experiments/phase7/baselines.py --tables experiments/phase6/results/qwen3-14b/tables \\
         --model Qwen3-14B --free --no-thinking-param --extra-body '{...}' --seed 0 \\
         --out experiments/phase7/results/p71-qwen3-14b/seed0
+
+``--resume-cc-from <finished seed dir>`` (9.4) collects ContextCite only, and only for
+the cases whose ``contextcite`` entry failed or is missing there. Every other raw file is
+copied byte for byte into the fresh ``<out>/raw/``; a filled-in file keeps its designs,
+call and units, and records the failed entry under ``contextcite_resumed``. The masks are
+the ones the original run would have drawn (same seed), and the reply scored is the
+original run's representative call. The source directory is never written to.
+
+    python experiments/phase7/baselines.py --resume-cc-from experiments/phase7/results/p71-qwen3-14b/seed0 \\
+        --model Qwen3-14B --free --no-thinking-param --extra-body '{...}' --seed 0 \\
+        --out experiments/phase7/results/p94cc-qwen3-14b/seed0
 """
 
 from __future__ import annotations
@@ -33,6 +44,7 @@ import asyncio
 import json
 import random
 import re
+import shutil
 import sys
 import time
 from collections import Counter
@@ -391,8 +403,122 @@ def _fname(name: str) -> str:
     return name.replace("/", "__") + ".json"
 
 
+def suite_cases(args) -> list[TableCase]:
+    """The Phase 6 suite, or the curated wild steps of ``--wild-steps`` (8.2 / 9.5)."""
+    if getattr(args, "wild_steps", None):
+        sys.path.insert(0, str(HERE.parent / "phase8"))
+        from wild import wild_table_cases
+        return wild_table_cases(args.wild_steps)
+    return phase6_cases(args.cases, args.case_seed)
+
+
+# ------------------------------------------------------------------ 9.4: ContextCite for the cases a run lost
+
+def cc_ok(raw: dict) -> bool:
+    return bool((raw.get("contextcite") or {}).get("rows"))
+
+
+def cc_missing(raw: dict) -> bool:
+    """The case has a representative call (so ContextCite applies) but no ContextCite rows."""
+    return raw.get("call") is not None and not cc_ok(raw)
+
+
+async def _server_version(session: ClientSession, base: str) -> str | None:
+    try:
+        async with session.get(_root(base.rstrip("/")) + "/version") as r:
+            return (await r.json()).get("version") if r.status == 200 else None
+    except (ClientError, asyncio.TimeoutError, OSError, ValueError):
+        return None
+
+
+async def resume_cc(args) -> int:
+    src = args.resume_cc_from / "raw"
+    out = args.out / "raw"
+    if not src.is_dir():
+        print(f"no raw data at {src}", file=sys.stderr)
+        return 2
+    if out.resolve() == src.resolve() or args.out.resolve() == args.resume_cc_from.resolve():
+        print("--out must be a fresh directory, not the run being resumed", file=sys.stderr)
+        return 2
+    m = re.fullmatch(r"seed(\d+)", args.resume_cc_from.name)
+    if m and int(m.group(1)) != args.seed:
+        print(f"--seed {args.seed} differs from the source run ({args.resume_cc_from.name}): the masks would "
+              f"not be the ones that run drew", file=sys.stderr)
+        return 2
+    out.mkdir(parents=True, exist_ok=True)
+    by_name = {tc.name: tc for tc in suite_cases(args)}
+    todo: list[tuple[Path, dict]] = []
+    copied = kept = na = 0
+    for p in sorted(src.glob("*.json")):
+        dst = out / p.name
+        if dst.exists():
+            kept += 1
+            continue
+        raw = json.loads(p.read_text())
+        if not cc_missing(raw):
+            shutil.copyfile(p, dst)  # byte for byte: nothing about this case changes
+            copied += 1
+            na += raw.get("call") is None
+            continue
+        if args.only and not any(o in raw["case"] or o == raw.get("design") for o in args.only):
+            continue
+        todo.append((p, raw))
+    if args.limit:
+        todo = todo[:args.limit]
+    print(f"resume-cc from {src}: {copied} copied ({na} without a call), {kept} already in {out}, "
+          f"{len(todo)} to fill", flush=True)
+    t0, done, failed = time.time(), 0, 0
+    sem = asyncio.Semaphore(args.parallel_cases)
+    async with ClientSession(timeout=ClientTimeout(total=900, sock_connect=30)) as session:
+        version = await _server_version(session, args.base_url)
+
+        async def one(p: Path, raw: dict) -> None:
+            nonlocal done, failed
+            async with sem:
+                tc = by_name.get(raw["case"])
+                if tc is None:
+                    print(f"ERROR {raw['case']}: not in the suite", flush=True)
+                    failed += 1
+                    return
+                cs = Case(tc, args)
+                if [u.id for u in cs.units] != raw["units"]:
+                    print(f"ERROR {raw['case']}: units differ from the source run", flush=True)
+                    failed += 1
+                    return
+                call = ToolCall(raw["call"][0], raw["call"][1])
+                c0 = time.time()
+                try:
+                    cc = await run_contextcite(cs, call, args, session, args.seed)
+                except Exception as e:  # noqa: BLE001 - leave this case out; a rerun retries it
+                    print(f"ERROR {raw['case']}: {type(e).__name__}: {e}"[:300], flush=True)
+                    failed += 1
+                    return
+                filled = {**raw, "contextcite": cc,
+                          "contextcite_resumed": {"from": str(p), "previous": raw.get("contextcite"),
+                                                  "seconds": round(time.time() - c0, 1), "vllm": version}}
+                (out / p.name).write_text(json.dumps(filled, default=str))
+                done += 1
+                print(f"done {raw['case']:48s} cc={len(cc['rows'])} failed_masks={cc['failed']} "
+                      f"{time.time() - c0:.1f}s [{done}/{len(todo)}, {time.time() - t0:.0f}s]", flush=True)
+
+        await asyncio.gather(*(one(p, r) for p, r in todo))
+    manifest = {"source": str(args.resume_cc_from), "seed": args.seed, "model": args.model,
+                "extra_body": args.extra_body, "cc_masks": args.cc_masks, "vllm": version,
+                "filled": sorted(r["case"] for p, r in todo if (out / p.name).exists()),
+                "still_missing": sorted(r["case"] for p, r in todo if not (out / p.name).exists())}
+    prev = args.out / "resume_cc.json"
+    if prev.exists():  # a restarted run: keep what earlier passes filled
+        old = json.loads(prev.read_text())
+        manifest["filled"] = sorted(set(old.get("filled", [])) | set(manifest["filled"]))
+    prev.write_text(json.dumps(manifest, indent=1))
+    print(f"finished {done}/{len(todo)} in {time.time() - t0:.0f}s ({failed} failed)", flush=True)
+    return 0 if done == len(todo) else 1
+
+
 async def main_async(args) -> int:
-    cases = phase6_cases(args.cases, args.case_seed)
+    if args.resume_cc_from:
+        return await resume_cc(args)
+    cases = suite_cases(args)
     if args.tables:  # exactly the tabled cases
         tabled = {p.name for p in args.tables.glob("*.json")}
         cases = [c for c in cases if _fname(c.name) in tabled]
@@ -464,6 +590,11 @@ def main(argv=None) -> int:
     ap.add_argument("--budget", type=float, default=1.0)
     ap.add_argument("--ledger", type=Path, default=REPO / ".ctxblame" / "phase7_spend.jsonl")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--resume-cc-from", type=Path, default=None, metavar="SEED_DIR",
+                    help="9.4: a finished seed dir; collect ContextCite only for its cases whose entry failed, "
+                         "copy every other raw file into --out (a fresh dir) unchanged")
+    ap.add_argument("--wild-steps", type=Path, default=None, metavar="STEPS_JSON",
+                    help="8.2/9.5: run on the curated wild steps (experiments/phase8) instead of the Phase 6 suite")
     return asyncio.run(main_async(ap.parse_args(argv)))
 
 

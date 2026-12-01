@@ -58,6 +58,34 @@ replays, never on another model's.
 - Moved to v1.2 (with the 9.4 models): the ContextCite re-run of the cases 7.1 lost,
   and the v0.3 engine as a reference method.
 
+## Step 2B prep (2026-12-01, offline, $0)
+
+Scripts for the single GPU session, all tested against fake servers (`tests/test_p94.py`,
+`tests/test_phase8.py`). Nothing has run on a GPU yet.
+
+- `run_gpu_batch.sh`: the whole session, resumable. It chains ContextCite for the cases p71
+  lost, `run_p73.sh` on both models, the third family (`run_p94.sh`) and the wild steps
+  (`phase8/run_p95.sh`). A stage whose milestone exists is skipped. `PLAN=1` prints the stages
+  and the estimated GPU hours.
+- 9.4, missing ContextCite: `phase7/run_cc_resume.sh` → `baselines.py --resume-cc-from`
+  (only the lost cases, into a fresh `p94cc-<model>`; every other raw file is a byte copy),
+  then `phase7/merge_cc.py`. The merge keeps every non-cc row of p71 as it was:
+  re-estimating would redraw their permutation nulls, which share a random stream with cc.
+  It adds the cc rows the original run would have written. Checked on the p71 data:
+  estimator drift 0, and the cc rows are identical.
+  `phase7/checked.py` reproduces `p71b` from `p71` exactly (both models).
+- 9.4, third family: `run_p94.sh`, Mistral-Nemo-Instruct-2407 (12B, Apache 2.0, FP8 online).
+  - vLLM 0.34's `tokenizer_mode=auto` picks `mistral_common` for this repository. That
+    truncates tool call ids to their last 9 characters and rejects non-alphanumeric ones (our
+    `call_1000_1`), so the model is served with `--tokenizer-mode hf` and
+    `mistral_nemo_tool_template.jinja`. The template is vLLM's own Mistral template, patched:
+    ids are mapped to 9 alphanumeric characters, there is no role-alternation exception, and
+    a None content renders as "".
+  - On HF tokenizers the `mistral` parser enforces a named `tool_choice` with a guided JSON
+    schema (`[{"name": <tool>, "arguments": …}]`, pre-v11 branch), so 6.4 forcing works.
+  - `preflight.py` checks all of this on the live server before any table is replayed.
+  - The template renders all 250 cases and every single-chunk ablation.
+
 ## Commands
 
 ```sh

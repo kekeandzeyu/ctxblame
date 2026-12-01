@@ -17,15 +17,17 @@ LOGS=${LOGS:-$REPO/../logs}
 RES=$REPO/experiments/phase3/results
 RES6=$REPO/experiments/phase6/results
 RES7=$REPO/experiments/phase7/results
+RES8=$REPO/experiments/phase8/results
+RES9=$REPO/experiments/phase9/results
 P=${1:-}
 PORT=${PORT:-8000}
 
 up() { "$@" > /dev/null 2>&1 && echo up || echo DOWN; }
-job=$(up pgrep -f "run_model.sh|run_p5.sh|run_p6.sh|run_p7.sh")
-bench=$(up pgrep -f "(benchmark|oracle|tables|baselines|estimate)\.py.*results/$P")
+job=$(up pgrep -f "run_model.sh|run_p5.sh|run_p6.sh|run_p7.sh|run_p73.sh|run_cc_resume.sh|run_p94.sh|run_p95.sh|run_gpu_batch.sh")
+bench=$(up pgrep -f "(benchmark|oracle|tables|baselines|estimate|prescreen95|preflight)\.py.*results/$P")
 vllm=$(up curl -sf -m 10 "http://127.0.0.1:$PORT/v1/models")
 gpu=$(nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits 2>/dev/null | tr -d ' ' | paste -sd ';' -)  # per GPU
-berr=$(cat "$LOGS"/bench_"$P"*.log "$LOGS"/oracle_"$P"*.log "$LOGS"/tables_"$P"*.log "$LOGS"/base_"$P"*.log 2>/dev/null | grep -ciE "traceback|exception|error")
+berr=$(cat "$LOGS"/bench_"$P"*.log "$LOGS"/oracle_"$P"*.log "$LOGS"/tables_"$P"*.log "$LOGS"/base_"$P"*.log "$LOGS"/prescreen_"$P"*.log 2>/dev/null | grep -ciE "traceback|exception|error")
 # a malformed tool call from the model is logged by vLLM's tool parser as an ERROR
 # traceback but returned as text (HTTP 200, scored as "no tool call"): count apart
 verr=$(cat "$LOGS"/vllm_"$P"*.log 2>/dev/null | grep -E "ERROR|Traceback" | grep -vc "tool_parser")
@@ -34,7 +36,7 @@ echo "job=$job bench=$bench vllm=$vllm gpu=${gpu:-none} benchErr=$berr vllmErr=$
 
 echo "-- seeds finished (benchmark.json) / cases started per running log"
 incomplete=0; dead=0
-for d in "$RES"/"$P"*/ "$RES6"/"$P"*/ "$RES7"/"$P"*/; do
+for d in "$RES"/"$P"*/ "$RES6"/"$P"*/ "$RES7"/"$P"*/ "$RES8"/"$P"*/ "$RES9"/"$P"*/; do
   [ -d "$d" ] || continue
   t=$(basename "$d"); done_=$(ls "$d"/seed*/benchmark.json 2>/dev/null | wc -l)
   # a tag this box started (it has a bench log here) but has not summarized

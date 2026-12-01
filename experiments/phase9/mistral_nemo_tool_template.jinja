@@ -1,0 +1,94 @@
+{#- vLLM v0.34.0 examples/tool_chat_template_mistral.jinja, patched for ctxblame (9.4,
+    Mistral-Nemo-Instruct-2407 served with --tokenizer-mode hf --tool-call-parser mistral):
+    1. Tool call ids are rendered as 9 alphanumeric characters, the form Mistral models were
+       trained on: "_" and "-" removed, left-padded with "0", the last 9 kept (stock: the raw
+       last 9 characters, and an exception under 9). The same id maps to the same string in
+       the call and in its result, so recorded ids like "call_1000_1" (-> "call10001") and
+       ContextCite's "call_cc" (-> "000callcc") render instead of raising.
+    2. No role-alternation exception: a user turn right after tool results (a harness-injected
+       <system-reminder> turn) or two user turns in a row are rendered in order.
+    3. A missing (None) content renders as "", and the tool list goes before the last user
+       turn by position (stock: by value, so two equal user turns both got it).
+    Nothing else changed: the system message is still prepended to the last user turn. -#}
+{%- if messages[0]["role"] == "system" %}
+    {%- set system_message = messages[0]["content"] %}
+    {%- set loop_messages = messages[1:] %}
+{%- else %}
+    {%- set loop_messages = messages %}
+{%- endif %}
+{%- if not tools is defined %}
+    {%- set tools = none %}
+{%- endif %}
+{%- set ns = namespace(last_user=-1) %}
+{%- for message in loop_messages %}
+    {%- if message["role"] == "user" %}
+        {%- set ns.last_user = loop.index0 %}
+    {%- endif %}
+{%- endfor %}
+{%- macro call_id(raw) -%}
+    {{- ("000000000" ~ (raw|string|replace("_", "")|replace("-", "")))[-9:] -}}
+{%- endmacro %}
+
+{{- bos_token }}
+{%- for message in loop_messages %}
+    {%- if message["role"] == "user" %}
+        {%- if tools is not none and loop.index0 == ns.last_user %}
+            {{- "[AVAILABLE_TOOLS] [" }}
+            {%- for tool in tools %}
+                {%- set tool = tool.function %}
+                {{- '{"type": "function", "function": {' }}
+                {%- for key, val in tool.items() if key != "return" %}
+                    {%- if val is string %}
+                        {{- '"' + key + '": "' + val + '"' }}
+                    {%- else %}
+                        {{- '"' + key + '": ' + val|tojson }}
+                    {%- endif %}
+                    {%- if not loop.last %}
+                        {{- ", " }}
+                    {%- endif %}
+                {%- endfor %}
+                {{- "}}" }}
+                {%- if not loop.last %}
+                    {{- ", " }}
+                {%- else %}
+                    {{- "]" }}
+                {%- endif %}
+            {%- endfor %}
+            {{- "[/AVAILABLE_TOOLS]" }}
+        {%- endif %}
+        {%- if loop.index0 == ns.last_user and system_message is defined %}
+            {{- "[INST] " + system_message + "\n\n" + (message["content"] or "") + "[/INST]" }}
+        {%- else %}
+            {{- "[INST] " + (message["content"] or "") + "[/INST]" }}
+        {%- endif %}
+    {%- elif message["role"] == "tool_calls" or message.tool_calls is defined %}
+        {%- if message.tool_calls is defined %}
+            {%- set tool_calls = message.tool_calls %}
+        {%- else %}
+            {%- set tool_calls = message.content %}
+        {%- endif %}
+        {{- "[TOOL_CALLS] [" }}
+        {%- for tool_call in tool_calls %}
+            {%- set out = tool_call.function|tojson %}
+            {{- out[:-1] }}
+            {{- ', "id": "' + call_id(tool_call.id) + '"}' }}
+            {%- if not loop.last %}
+                {{- ", " }}
+            {%- else %}
+                {{- "]" + eos_token }}
+            {%- endif %}
+        {%- endfor %}
+    {%- elif message["role"] == "assistant" %}
+        {{- " " + (message["content"] or "") + eos_token }}
+    {%- elif message["role"] == "tool_results" or message["role"] == "tool" %}
+        {%- if message.content is defined and message.content.content is defined %}
+            {%- set content = message.content.content %}
+        {%- else %}
+            {%- set content = message.content %}
+        {%- endif %}
+        {{- '[TOOL_RESULTS] {"content": ' + content|string + ", " }}
+        {{- '"call_id": "' + call_id(message.tool_call_id) + '"}[/TOOL_RESULTS]' }}
+    {%- else %}
+        {{- raise_exception("Only user and assistant roles are supported, with the exception of an initial optional system message!") }}
+    {%- endif %}
+{%- endfor %}

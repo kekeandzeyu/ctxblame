@@ -386,6 +386,9 @@ matched by the measured curves. **Venue & thesis decision (revised 2026-12-01):*
      `tool_choice` cannot force `E`, directly testing adaptive gate protection outside
      forceable `bash` templates);
   3. *Repository toolchain convention*.
+  *Prep done offline (2026-12-01, [experiments/phase8](../experiments/phase8/README.md)):* 12 mini-repos
+  (4 per type), `agent8.py` under `ctxblame wrap`, and `curate8.py`. Nothing has been captured
+  yet; the capture needs approval of the paid run.
 - [ ] **8.3 Interventional sufficiency (`Fix-Rate`)** evaluated directly on the `9.5`
   wild truth tables and `bench` coalition tables ($0 extra replays once `9.5` is run):
   single-bundle flip rate (↑), precondition collateral damage (↓), and `unplanted` blame.
@@ -488,11 +491,17 @@ group-testing and non-monotonicity diagnostics (`7.2`), wild steps with measured
     validated by `9.3`), `ctxblame` (`v0.2.2` + `v0.3` `--design random`), and core
     checked designs (`fq0.5`, `q0.5` at `M ≤ 256`; no 5-`q` × 512 sweep). Ships in
     `bench v1.2`.
+  - *Prep done offline (2026-12-01, [experiments/phase9](../experiments/phase9/README.md#step-2b-prep-2026-12-01-offline-0)):*
+    `run_cc_resume.sh` + `merge_cc.py`, and `run_p94.sh` with Mistral-Nemo-12B (HF tokenizer
+    and a patched template for vLLM 0.34's 9-character tool ids), checked by `preflight.py`.
 - [ ] **9.5 Wild steps with measured truth** (same GPU session, ~3 h on 1× RTX 5090):
   on the `25–30` captured wild steps from `8.2`, take candidate elements ($m \le 4$:
   union of reported causes plus annotated rule/context spans, ≤ 16 cells × `N = 25` ≈
   400 replays/step) and measure interventional coalition tables, directly testing
   `intent-level E` and multi-file decisions beyond synthetic `bash` templates.
+  *Prep done offline (2026-12-01):* `prescreen95.py`, `candidates95.py`, wild tables in
+  `tables.py`, `score95.py` (bench scorer) and `run_p95.sh`. Open: how intent-level E steps
+  are scored when an element collapses E (`--intent-e-policy`, for advisor review).
 - [ ] **9.6 Closed-API slice:** merged into `8.5` above (`--budget 7.0` hard cap).
 - [ ] **9.7 Paper & Preprint ($0):** 8–9 page LaTeX paper (`paper/`) presenting the
   combined A + B story, reproducible table/figure scripts, public **arXiv** release,
