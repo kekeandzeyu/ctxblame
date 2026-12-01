@@ -45,17 +45,25 @@ regimes agree on 54%, their carrier sets on 57% and their precondition sets on 8
 context differently, so a method has to be scored on the truth of the model it
 replays, never on another model's.
 
-### Planned for release v1.1 (with the 9.4 models)
+### Release v1.1 (2026-12-01)
 
-- A per-case `stability` field (the share of resampled draws that agree) and
-  leaderboard columns on the stable subset (≥ 90%).
-- The ContextCite re-run of the cases 7.1 lost.
+- A per-case `stability` field (the share of resampled draws whose labels all agree)
+  and `stability_detail` (per label, and at N = 25), from
+  [`results/stability.json`](results/stability.json) (`reliability.py --stability`, the
+  same draws as `reliability.md`, which the rerun reproduces byte for byte).
+- `bench/score.py --stable` and a stable-subset F1 column in the leaderboard: 212
+  (Qwen) / 160 (Llama) of 250 cases are stable. There, ctxblame minus
+  `lasso:fq0.5:M256` is −5.5 pp [−9.5, −2.0] and −10.0 pp [−15.6, −4.8] (all cases:
+  −10.4 / −18.3 pp). Much of the adaptive search's deficit sits on fragile cases.
+- Moved to v1.2 (with the 9.4 models): the ContextCite re-run of the cases 7.1 lost,
+  and the v0.3 engine as a reference method.
 
 ## Commands
 
 ```sh
-uv run python experiments/phase9/reliability.py --boot 200 \
-  --json experiments/phase9/results/reliability.json > experiments/phase9/results/reliability.md
+uv run python experiments/phase9/reliability.py --boot 200 --json experiments/phase9/results/reliability.json \
+  --stability experiments/phase9/results/stability.json > experiments/phase9/results/reliability.md
+uv run python bench/export.py && uv run python bench/leaderboard.py > bench/LEADERBOARD.md   # release v1.1
 ```
 
 Tests: `tests/test_phase9.py`.

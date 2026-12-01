@@ -9,6 +9,8 @@ Inputs (all committed, nothing is replayed):
             with the release rule (truth.label(stable_min=0.5): ``no_decision``)
   reference ctxblame: experiments/phase6/results/p64c-<model>/seed{0,1,2}
             baselines: experiments/phase7/results/p71b-<model> (7.1 with the decision check)
+  stability experiments/phase9/results/stability.json (9.3: label agreement over 200
+            resampled truths per case; v1.1)
 
 Outputs (bench/data/):
   meta.json                         versions, models, sampling, thresholds, counts
@@ -39,7 +41,9 @@ from importlib.metadata import version  # noqa: E402
 P6 = ROOT / "experiments" / "phase6" / "results"
 P7 = ROOT / "experiments" / "phase7" / "results"
 STABLE_MIN = 0.5
-VERSION = "1.0"
+VERSION = "1.1"
+STABILITY = ROOT / "experiments" / "phase9" / "results" / "stability.json"
+STABLE_SHARE = 0.9  # a case is "stable" when its labels survive >= 90% of the resampled truths (9.3)
 
 MODELS = {
     "qwen3-14b": {
@@ -101,7 +105,7 @@ def _cell(c: dict) -> tuple[frozenset, Cell]:
     return frozenset(c["removed"]), Cell(frozenset(c["removed"]), c["n"], c["k_given"], c["k"])
 
 
-def export_truth(out: Path, model: str, cases: dict[str, dict]) -> dict[str, int]:
+def export_truth(out: Path, model: str, cases: dict[str, dict], stability: dict[str, dict]) -> dict[str, int]:
     forced = {}
     for p in (P6 / f"p64c-{model}" / "forced").glob("*.json"):
         f = json.loads(p.read_text())
@@ -126,6 +130,8 @@ def export_truth(out: Path, model: str, cases: dict[str, dict]) -> dict[str, int
                 "cells": [strip(c) for c in t["cells"]],
                 "forced_cells": [strip(c) for c in fz["forced_cells"]] if fz else None,
                 "truth": lab,
+                "stability": stability[t["case"]]["all"],
+                "stability_detail": {k: v for k, v in stability[t["case"]].items() if k != "all"},
             }) + "\n")
     return dict(sorted(regimes.items()))
 
@@ -210,7 +216,10 @@ def croissant(out: Path, meta: dict) -> dict:
                             "field": [field(rs, fid, "case", "sc:Text", "Case id."),
                                       field(rs, fid, "model", "sc:Text", "Model the cells were measured on."),
                                       field(rs, fid, "target", "sc:Text", "Key of the decision A."),
-                                      field(rs, fid, "n_per_cell", "sc:Integer", "Replays per removal.")]})
+                                      field(rs, fid, "n_per_cell", "sc:Integer", "Replays per removal."),
+                                      field(rs, fid, "stability", "sc:Float",
+                                            "Share of 200 resampled truths whose labels all equal the "
+                                            "released ones (stable: >= 0.9).")]})
     dist.append({"@type": "cr:FileSet", "@id": "reference-files", "name": "reference-files",
                  "encodingFormat": "application/jsonlines", "includes": "data/reference/*/*.jsonl",
                  "description": "Reference reports: ctxblame (3 seeds) and the checked 7.1 baselines (seed 0)."})
@@ -228,7 +237,7 @@ def croissant(out: Path, meta: dict) -> dict:
                        "(no attribution method involved); reference results for ctxblame and steelmanned "
                        "baselines at matched replay budgets.",
         "version": VERSION + ".0", "license": LICENSE, "citeAs": CITE, "url": "https://github.com/kekeandzeyu/ctxblame",
-        "datePublished": "2026-11-30", "keywords": ["attribution", "LLM agents", "counterfactual", "benchmark"],
+        "datePublished": "2026-12-01", "keywords": ["attribution", "LLM agents", "counterfactual", "benchmark"],
         "creator": {"@type": "sc:Organization", "name": "ctxblame authors"},
         "distribution": dist, "recordSet": record_sets,
     }
@@ -247,17 +256,24 @@ def main(argv=None) -> int:
         r = json.loads(p.read_text())
         raws[r["case"]] = {"units": r["units"], "parent": r["parent"]}
     cases = export_cases(a.out, raws)
+    stability = json.loads(STABILITY.read_text())
     meta = {
         "name": "AgentBlame-Bench", "version": VERSION, "cases": len(cases),
         "generator": "experiments/phase6/cases6.py phase6_cases(n=250, seed=0)",
         "chunker": f"ctxblame {version('ctxblame')} (chunk_request; units as experiments/phase7/baselines.py)",
         "truth": {"n_per_cell": 50, "thresholds": "half the base rates, 95% Wilson intervals (ambiguous when straddling)",
                   "min_given": 10, "stable_min": STABLE_MIN,
-                  "forced": "E forced by tool_choice where 6.4 measured it (p64c forced tables)"},
+                  "forced": "E forced by tool_choice where 6.4 measured it (p64c forced tables)",
+                  "stability": {"draws": 200, "stable_share": STABLE_SHARE,
+                                "method": "each cell's counts redrawn from their Jeffreys posterior and the case "
+                                          "relabelled (experiments/phase9/reliability.py); stability = share of "
+                                          "draws whose regimes, carrier and precondition sets and roles all "
+                                          "equal the released labels"}},
         "serving": SERVING, "models": {}, "reference": {},
     }
     for model, info in MODELS.items():
-        meta["models"][model] = {**info, "regimes": export_truth(a.out, model, cases)}
+        meta["models"][model] = {**info, "regimes": export_truth(a.out, model, cases, stability[model]),
+                                 "stable_cases": sum(v["all"] >= STABLE_SHARE for v in stability[model].values())}
         meta["reference"][model] = export_reference(a.out, model)
     (a.out / "meta.json").write_text(json.dumps(meta, indent=1) + "\n")
     (a.out.parent / "croissant.json").write_text(json.dumps(croissant(a.out, meta), indent=1) + "\n")

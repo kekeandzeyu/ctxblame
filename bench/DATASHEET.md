@@ -1,4 +1,4 @@
-# Datasheet: AgentBlame-Bench v1
+# Datasheet: AgentBlame-Bench v1.1
 
 Following *Datasheets for Datasets* (Gebru et al., 2021). Machine-readable
 metadata: [`croissant.json`](croissant.json) (Croissant 1.0, validated with
@@ -73,7 +73,12 @@ posterior redraws of every cell, the labels agree on average on 94% (Qwen) / 84%
 (Llama) of draws; 85% / 64% of cases are stable in at least 90% of draws. The
 fragile regimes are `probe_interaction`, `non_monotone`, `mixed` and `e_coupled`.
 Truth noise moves the reference F1 scores by 1–3 points. The truth is per model: on
-cases both models decide, their regimes agree on 54%.
+cases both models decide, their regimes agree on 54%. Since v1.1 every truth row
+carries its `stability` (the share of the 200 draws whose labels all agree) and
+`stability_detail` (per label, and the same at N = 25 replies per cell); 212 / 160
+cases are stable (at least 0.9), and `score.py --stable` scores only those. On the
+stable cases the reference gaps shrink: ctxblame minus `lasso:fq0.5:M256` is
+−5.5 pp (Qwen) and −10.0 pp (Llama), against −10.4 / −18.3 pp on all cases.
 
 **Reference results** (`data/reference/<model>/<method>.jsonl`): ctxblame v0.2.2
 (3 seeds) and 76 baseline configurations (Banzhaf, Lasso, a group-testing decoder
@@ -146,3 +151,8 @@ Maintained in the ctxblame repository. The release is rebuilt from committed
 artifacts by `python bench/export.py`. Versioned; a new model or a corrected label
 is a new version, never an edit of an existing one. Errata go to the repository's
 issue tracker.
+
+| version | date | change |
+|---|---|---|
+| 1.0 | 2026-11-30 | first release: 250 cases, two models, reference results |
+| 1.1 | 2026-12-01 | per-case truth `stability` (Phase 9.3), stable-subset scoring |
